@@ -1,0 +1,230 @@
+{
+  "now": "2026-11-18T21:20:00+08:00",
+  "total": 20,
+  "passed": 20,
+  "accuracy": 1.0,
+  "threshold": 17,
+  "verdict": "PASS",
+  "rows": [
+    {
+      "n": 1,
+      "text": "明天下午三点提醒我交数据库作业",
+      "expect": "todo_add",
+      "got": "todo_add",
+      "title": "交数据库作业",
+      "when": "2026-11-19T15:00:00+08:00",
+      "reply": "好，明天下午三点提醒你交作业",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 2,
+      "text": "记一下周五上午十点去校医院体检",
+      "expect": "todo_add",
+      "got": "todo_add",
+      "title": "去校医院体检",
+      "when": "2026-11-20T10:00:00+08:00",
+      "reply": "好，周五十点体检记下了",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 3,
+      "text": "帮我记住今天要做完 UI 规范",
+      "expect": "todo_add",
+      "got": "todo_add",
+      "title": "做完 UI 规范",
+      "when": "2026-11-18T23:59:00+08:00",
+      "reply": "好，今天做完 UI 规范，记下了",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 4,
+      "text": "后天晚上八点给妈妈打个电话",
+      "expect": "todo_add",
+      "got": "todo_add",
+      "title": "给妈妈打电话",
+      "when": "2026-11-20T20:00:00+08:00",
+      "reply": "好，后天晚八点提醒你打电话",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 5,
+      "text": "下周一要交数据库期中报告，别忘了",
+      "expect": "todo_add",
+      "got": "todo_add",
+      "title": "交数据库期中报告",
+      "when": "2026-11-23T09:00:00+08:00",
+      "reply": "记下了，下周一交数据库报告",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 6,
+      "text": "提醒我下午两点取快递",
+      "expect": "todo_add",
+      "got": "todo_add",
+      "title": "取快递",
+      "when": "2026-11-19T14:00:00+08:00",
+      "reply": "好，明天下午两点提醒你取快递",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 7,
+      "text": "设一个明早七点的闹钟",
+      "expect": "alarm_set",
+      "got": "alarm_set",
+      "title": "",
+      "when": "2026-11-19T07:00:00+08:00",
+      "reply": "好嘞，明早七点叫你",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 8,
+      "text": "每天早上八点叫我起床",
+      "expect": "alarm_set",
+      "got": "alarm_set",
+      "title": "起床",
+      "when": "2026-11-19T08:00:00+08:00",
+      "reply": "好嘞，每天八点叫你起床",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 9,
+      "text": "数据库作业做完了",
+      "expect": "todo_done",
+      "got": "todo_done",
+      "title": "数据库作业",
+      "when": null,
+      "reply": "好嘞，数据库作业勾掉啦",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 10,
+      "text": "买电池这件事完成了吗，帮我勾掉",
+      "expect": "todo_done",
+      "got": "todo_done",
+      "title": "买电池",
+      "when": null,
+      "reply": "好嘞，买电池给你勾掉啦",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 11,
+      "text": "我今天还有什么待办",
+      "expect": "todo_list",
+      "got": "todo_list",
+      "title": "",
+      "when": null,
+      "reply": "看看今天还剩啥待办",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 12,
+      "text": "看看我的任务列表",
+      "expect": "todo_list",
+      "got": "todo_list",
+      "title": "",
+      "when": null,
+      "reply": "好，看看你的待办",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 13,
+      "text": "今天天气怎么样",
+      "expect": "query_weather",
+      "got": "query_weather",
+      "title": "",
+      "when": null,
+      "reply": "帮你看看今天天气",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 14,
+      "text": "明天会下雨吗",
+      "expect": "query_weather",
+      "got": "query_weather",
+      "title": "",
+      "when": null,
+      "reply": "帮你看看明天天气",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 15,
+      "text": "我明天有什么安排",
+      "expect": "query_schedule",
+      "got": "query_schedule",
+      "title": "",
+      "when": null,
+      "reply": "看看你明天有啥安排",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 16,
+      "text": "这周还有什么课程",
+      "expect": "query_schedule",
+      "got": "query_schedule",
+      "title": "",
+      "when": null,
+      "reply": "看看这周剩下的课",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 17,
+      "text": "你觉得我今天该先干哪件事",
+      "expect": "chitchat",
+      "got": "chitchat",
+      "title": "",
+      "when": null,
+      "reply": "要不先看看待办，我帮你排个序？",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 18,
+      "text": "给我讲个笑话吧",
+      "expect": "chitchat",
+      "got": "chitchat",
+      "title": "",
+      "when": null,
+      "reply": "好嘞，来听个笑话～",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 19,
+      "text": "帮我把数学作业拍照整理成一份 markdown 笔记",
+      "expect": "hermes_task",
+      "got": "hermes_task",
+      "title": "把数学作业拍照整理成 markdown 笔记",
+      "when": null,
+      "reply": "好，我来整理成笔记",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "n": 20,
+      "text": "把音量调到百分之四十",
+      "expect": "control",
+      "got": "control",
+      "title": "",
+      "when": null,
+      "reply": "好嘞，音量调到40%",
+      "ok": true,
+      "problems": []
+    }
+  ]
+}

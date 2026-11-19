@@ -1,0 +1,35 @@
+{
+  "command": "明天下午三点提醒我交数据库作业",
+  "asr_text": "明天下午三点提醒我交数据库作业。",
+  "intent": "todo_add",
+  "reply": "好，明天下午三点提醒你交作业",
+  "error": null,
+  "todo_id": 1,
+  "todos_in_db": [
+    {
+      "id": 1,
+      "title": "交数据库作业",
+      "due_at": "2026-11-19T15:00:00+08:00",
+      "done": 0
+    }
+  ],
+  "control_pushed": [
+    "ui.confirm",
+    "ui.prompt",
+    "ui.todo"
+  ],
+  "confirm": {
+    "type": "ui.confirm",
+    "id": "todo-1",
+    "when": "明天 15:00",
+    "what": "交数据库作业",
+    "ttl_ms": 5000
+  },
+  "audio_channel_json": [
+    "stt",
+    "tts",
+    "tts"
+  ],
+  "downlink_packets": 169,
+  "downlink_first_frame_bytes": 48
+}

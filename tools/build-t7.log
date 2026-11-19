@@ -1,0 +1,626 @@
+﻿[WARN] Ambiguous board config for lilygo/t-cameraplus-s3 (target=esp32s3), target-matched candidates=['CONFIG_BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_0_V1_1', 'CONFIG_BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_2'], selecting first: CONFIG_BOARD_TYPE_LILYGO_T_CAMERAPLUS_S3_V1_0_V1_1
+-- Minimal build - ON
+-- Building ESP-IDF components for target esp32s3
+NOTE: Skipping optional dependency: espressif/esp_h264
+NOTE: Skipping optional dependency: espressif/esp_ipa
+NOTE: Skipping optional dependency: espressif/ip101
+NOTE: Skipping optional dependency: espressif/esp_lcd_touch_cst9220
+NOTE: Skipping optional dependency: espressif/esp_lcd_jd9365
+NOTE: Skipping optional dependency: waveshare/esp_lcd_hx8394
+NOTE: Skipping optional dependency: waveshare/esp_lcd_st7703
+NOTE: Skipping optional dependency: espressif/esp_lcd_ili9881c
+NOTE: Skipping optional dependency: espressif/esp_lcd_ek79007
+NOTE: Skipping optional dependency: espressif/esp_hosted
+NOTE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTE: Skipping optional dependency: espfriends/servo_dog_ctrl
+NOTE: Skipping optional dependency: espressif/touch_slider_sensor
+NOTE: Skipping optional dependency: espressif/touch_button_sensor
+NOTE: Skipping optional dependency: kevincoooool/esp_lcd_st7102
+NOTE: Skipping optional dependency: espressif/freetype
+NOTE: Skipping optional dependency: espressif/libjpeg-turbo
+NOTE: Skipping optional dependency: espressif/libpng
+NOTE: Skipping optional dependency: espressif/lz4
+NOTE: 
+Following dependencies have new versions available:
+Dependency "espressif/esp_lcd_axs15231b": "2.1.1" -> "2.1.1~1"
+Consider running "idf.py update-dependencies" to update your lock file.
+NOTE: Processing 74 dependencies:
+NOTE: [1/74] 78/esp-ml307 (3.7.6)
+NOTE: [2/74] 78/esp-wifi-connect (3.3.3)
+NOTE: [3/74] 78/esp_lcd_nv3023 (1.0.1)
+NOTE: [4/74] 78/uart-eth-modem (0.7.1)
+NOTE: [5/74] 78/uart-uhci (0.4.1)
+NOTE: [6/74] 78/xiaozhi-fonts (2.0.0)
+NOTE: [7/74] cube32esp/xpowerslib (0.3.3)
+NOTE: [8/74] esphome/esp-hub75 (0.3.6)
+NOTE: [9/74] espressif/adc_battery_estimation (0.2.2)
+NOTE: [10/74] espressif/bmi270_sensor (0.1.2)
+NOTE: [11/74] espressif/bq27220 (0.2.0)
+NOTE: [12/74] espressif/button (4.2.3)
+NOTE: [13/74] espressif/cjson (1.7.19~2)
+NOTE: [14/74] espressif/cmake_utilities (0.5.0)
+NOTE: [15/74] espressif/dl_fft (0.8.0)
+NOTE: [16/74] espressif/esp-dsp (1.8.0)
+NOTE: [17/74] espressif/esp-sr (2.4.7)
+NOTE: [18/74] espressif/esp32-camera (2.1.9)
+NOTE: [19/74] espressif/esp_audio_codec (2.5.0)
+NOTE: [20/74] espressif/esp_audio_effects (1.3.0~1)
+NOTE: [21/74] espressif/esp_cam_sensor (2.7.0)
+NOTE: [22/74] espressif/esp_codec_dev (1.6.2)
+NOTE: [23/74] espressif/esp_image_effects (1.2.0)
+NOTE: [24/74] espressif/esp_io_expander (1.2.1)
+NOTE: [25/74] espressif/esp_io_expander_tca9554 (2.0.3)
+NOTE: [26/74] espressif/esp_io_expander_tca95xx_16bit (2.0.2)
+NOTE: [27/74] espressif/esp_jpeg (1.3.2)
+NOTE: [28/74] espressif/esp_lcd_axs15231b (2.1.1)
+NOTE: [29/74] espressif/esp_lcd_co5300 (2.2.0)
+NOTE: [30/74] espressif/esp_lcd_gc9a01 (2.0.4)
+NOTE: [31/74] espressif/esp_lcd_ili9341 (2.1.0)
+NOTE: [32/74] espressif/esp_lcd_panel_io_additions (1.0.1~1)
+NOTE: [33/74] espressif/esp_lcd_spd2010 (2.0.0~1)
+NOTE: [34/74] espressif/esp_lcd_st7701 (2.0.3)
+NOTE: [35/74] espressif/esp_lcd_st77916 (2.0.2)
+NOTE: [36/74] espressif/esp_lcd_st77922 (2.1.1)
+NOTE: [37/74] espressif/esp_lcd_st7796 (1.4.0)
+NOTE: [38/74] espressif/esp_lcd_touch (1.2.1)
+NOTE: [39/74] espressif/esp_lcd_touch_cst816s (1.1.2)
+NOTE: [40/74] espressif/esp_lcd_touch_ft5x06 (1.1.1)
+NOTE: [41/74] espressif/esp_lcd_touch_gt1151 (1.1.1)
+NOTE: [42/74] espressif/esp_lcd_touch_gt911 (1.2.1)
+NOTE: [43/74] espressif/esp_lcd_touch_st7123 (1.0.2)
+NOTE: [44/74] espressif/esp_lvgl_port (2.9.0)
+NOTE: [45/74] espressif/esp_mmap_assets (1.4.0)
+NOTE: [46/74] espressif/esp_new_jpeg (1.0.2)
+NOTE: [47/74] espressif/esp_sccb_intf (1.0.0)
+NOTE: [48/74] espressif/esp_video (2.6.0)
+NOTE: [49/74] espressif/freetype (2.15.0)
+NOTE: [50/74] espressif/gmf_fft (1.0.0)
+NOTE: [51/74] espressif/i2c_bus (1.5.2)
+NOTE: [52/74] espressif/iot_eth (1.1.0)
+NOTE: [53/74] espressif/iot_usbh_cdc (3.1.1)
+NOTE: [54/74] espressif/iot_usbh_rndis (0.3.1)
+NOTE: [55/74] espressif/knob (1.1.0)
+NOTE: [56/74] espressif/led_strip (3.0.3)
+NOTE: [57/74] espressif/mqtt (1.1.0)
+NOTE: [58/74] espressif/usb (1.6.1)
+NOTE: [59/74] espressif/usb_host_uvc (2.6.0)
+NOTE: [60/74] espressif2022/esp_emote_assets (0.1.2)
+NOTE: [61/74] espressif2022/esp_emote_expression (1.0.2)
+NOTE: [62/74] espressif2022/esp_emote_gfx (3.0.5)
+NOTE: [63/74] espressif2022/image_player (1.1.1)
+NOTE: [64/74] laride/heatshrink (0.4.1)
+NOTE: [65/74] lvgl/lvgl (9.5.0)
+NOTE: [66/74] m5stack/m5ioe1 (1.0.9)
+NOTE: [67/74] m5stack/m5pm1 (1.0.7)
+NOTE: [68/74] tny-robotics/sh1106-esp-idf (1.0.2)
+NOTE: [69/74] txp666/otto-emoji-gif-component (1.4.0)
+NOTE: [70/74] waveshare/custom_io_expander_ch32v003 (2.0.0)
+NOTE: [71/74] waveshare/esp_lcd_sh8601 (1.0.2)
+NOTE: [72/74] waveshare/esp_lcd_touch_cst9217 (1.0.4)
+NOTE: [73/74] wvirgil123/sscma_client (1.0.4)
+NOTE: [74/74] idf (6.1.1)
+-- CONFIG_ESP32P4_SELECTS_REV_LESS_V3 is 
+-- IDF_VERSION_MAJOR is 6
+-- IDF_VERSION_MINOR is 1
+-- IDF_VERSION_PATCH is 1
+-- TARGET_LIB_PATH is set to: esp32s3
+NOTE: Skipping optional dependency: espressif/ip101
+NOTE: Skipping optional dependency: espressif/esp_lcd_touch_cst9220
+NOTE: Skipping optional dependency: espressif/esp_lcd_jd9365
+NOTE: Skipping optional dependency: waveshare/esp_lcd_hx8394
+NOTE: Skipping optional dependency: waveshare/esp_lcd_st7703
+NOTE: Skipping optional dependency: espressif/esp_lcd_ili9881c
+NOTE: Skipping optional dependency: espressif/esp_lcd_ek79007
+NOTE: Skipping optional dependency: espressif/esp_hosted
+NOTE: Skipping optional dependency: espressif/esp_wifi_remote
+NOTE: Skipping optional dependency: espfriends/servo_dog_ctrl
+NOTE: Skipping optional dependency: espressif/touch_slider_sensor
+NOTE: Skipping optional dependency: espressif/touch_button_sensor
+NOTE: Skipping optional dependency: kevincoooool/esp_lcd_st7102
+NOTE: Skipping optional dependency: espressif/esp_h264
+NOTE: Skipping optional dependency: espressif/esp_ipa
+-- KCONFIG_REPORT_VERBOSITY not set, using default
+-- Project sdkconfig file C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/sdkconfig
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:58: SR_WN_WN9S_HILEXIN: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:62: SR_WN_WN9S_HIESP: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:66: SR_WN_WN9S_NIHAOXIAOZHI: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:70: SR_WN_WN9S_HIJASON: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:79: SR_WN_WN9_HILEXIN: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:83: SR_WN_WN9_HIESP: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:87: SR_WN_WN9L_JA_KONNICHIHAESP_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:91: SR_WN_WN9L_FR_BONJOURESP_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:95: SR_WN_WN9_NIHAOMIAOBAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:99: SR_WN_WN9_XIAOAITONGXUE: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:103: SR_WN_WN9L_XIAOAITONGXUE: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:107: SR_WN_WN9_NIHAOXIAOZHI_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:111: SR_WN_WN9L_NIHAOXIAOZHI_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:115: SR_WN_WN9_ALEXA: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:119: SR_WN_WN9_JARVIS_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:123: SR_WN_WN9_COMPUTER_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:127: SR_WN_WN9_HEYWILLOW_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:131: SR_WN_WN9_HIMFIVE: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:135: SR_WN_WN9_SOPHIA_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:139: SR_WN_WN9_HEYWANDA_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:143: SR_WN_WN9_HIJOLLY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:147: SR_WN_WN9_HIFAIRY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:151: SR_WN_WN9_HEYPRINTER_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:155: SR_WN_WN9_MYCROFT_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:159: SR_WN_WN9_HIJOY_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:163: SR_WN_WN9_HIJASON_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:167: SR_WN_WN9_ASTROLABE_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:171: SR_WN_WN9_HEYILY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:175: SR_WN_WN9_BLUECHIP_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:179: SR_WN_WN9_HIANDY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:183: SR_WN_WN9_HEYIVY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:187: SR_WN_WN9L_HISTACKCHAN_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:191: SR_WN_WN9_HEYKIRA_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:195: SR_WN_WN9L_HEYGIGI_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:199: SR_WN_WN9_XIAOLONGXIAOLONG_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:203: SR_WN_WN9_HIMIAOMIAO_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:207: SR_WN_WN9_MIAOMIAOTONGXUE_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:211: SR_WN_WN9_NIHAOXIAOXIN_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:215: SR_WN_WN9_XIAOMEITONGXUE_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:219: SR_WN_WN9_HILILI_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:223: SR_WN_WN9_HITELLY_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:227: SR_WN_WN9_XIAOBINXIAOBIN_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:231: SR_WN_WN9_HAIXIAOWU_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:235: SR_WN_WN9_XIAOYAXIAOYA_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:239: SR_WN_WN9_LINAIBAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:243: SR_WN_WN9_XIAOSUROU_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:247: SR_WN_WN9_XIAOYUTONGXUE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:251: SR_WN_WN9_XIAOMINGTONGXUE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:255: SR_WN_WN9_XIAOKANGTONGXUE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:259: SR_WN_WN9_XIAOJIANXIAOJIAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:263: SR_WN_WN9_XIAOTEXIAOTE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:267: SR_WN_WN9_NIHAOXIAOYI_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:271: SR_WN_WN9_NIHAOBAIYING_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:275: SR_WN_WN9_NIHAODONGDONG_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:279: SR_WN_WN9_HIWALLE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:283: SR_WN_WN9_XIAOLUXIAOLU_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:287: SR_WN_WN9_NIHAOXIAOAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:291: SR_WN_WN9_NI3HAO3XIAO3MAI4_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:295: SR_WN_WN9_NI3HAO3XIAO3RUI4_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:299: SR_WN_WN9_HAI1XIAO3OU1_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:303: SR_WN_WN9_XIAO3JIA1XIAO3JIA1_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:307: SR_WN_WN9_XIAO3FENG1XIAO3FENG1_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:311: SR_WN_WN9_HAI1XIAO3XIANG4_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:315: SR_WN_WN9L_NI3HAO3XING1BAO3_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bootloader/Kconfig.projbuild:383: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bootloader/Kconfig.projbuild:423: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/common/Kconfig.in:180: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:75: Choice symbol BT_ENC_KEY_SIZE_CTRL_STD (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:81: Choice symbol BT_ENC_KEY_SIZE_CTRL_VSC (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:88: Choice symbol BT_ENC_KEY_SIZE_CTRL_NONE (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/host/nimble/Kconfig.in:1124: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/controller/esp32c3/Kconfig.in:649: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_hw_support\./lowpower/port/esp32p4/Kconfig.p4_rev3_mspi_workaround:6: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_mm/Kconfig:20: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_system\./port/soc/esp32s3/Kconfig.memory:21: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/sdkconfig.rename.esp32s3:4: duplicate rename mapping for CONFIG_BT_NIMBLE_COEX_PHY_CODED_TX_RX_TLIM_EN: previous target CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_EN, new target CONFIG_BT_CTRL_COEX_PHY_CODED_TX_RX_TLIM_EN - last mapping is used
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/sdkconfig.rename.esp32s3:5: duplicate rename mapping for CONFIG_BT_NIMBLE_COEX_PHY_CODED_TX_RX_TLIM_DIS: previous target CONFIG_BT_LE_COEX_PHY_CODED_TX_RX_TLIM_DIS, new target CONFIG_BT_CTRL_COEX_PHY_CODED_TX_RX_TLIM_DIS - last mapping is used
+Loading defaults file C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/sdkconfig.defaults...
+NOTE: C:\Users\LENOVO\AppData\Local\Temp\kconfgen_tmpqhhu_s9b:33: CONFIG_NEWLIB_NANO_FORMAT was replaced with CONFIG_LIBC_NEWLIB_NANO_FORMAT
+Loading defaults file C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/sdkconfig.defaults.esp32s3...
+Loading defaults file C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/xiaozhi-build.sdkconfig.defaults...
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/main/Kconfig.projbuild:877: Trying to set symbol USE_DEFAULT_MESSAGE_STYLE to n, but it is currently selected by choice DISPLAY_STYLE. For setting it to n, set another choice symbol to y instead.
+NOTE: Kconfig parser version: 1
+NOTE: Kconfig defaults policy: use sdkconfig
+NOTE: Status: Finished with notifications
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_libc/Kconfig:107: LIBC_NEWLIB_NANO_FORMAT has user-set value y from C:\Users\LENOVO\AppData\Local\Temp\kconfgen_tmpqhhu_s9b but is not visible (disabled dependency)
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/lvgl__lvgl/Kconfig:1229: LV_USE_CALENDAR_HEADER_ARROW has user-set value n from C:\Users\LENOVO\AppData\Local\Temp\kconfgen_tmpqhhu_s9b but is not visible (disabled dependency)
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/lvgl__lvgl/Kconfig:1233: LV_USE_CALENDAR_HEADER_DROPDOWN has user-set value n from C:\Users\LENOVO\AppData\Local\Temp\kconfgen_tmpqhhu_s9b but is not visible (disabled dependency)
+-- Compiler supported targets: xtensa-esp-elf
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- App "xiaozhi" version: 2.5.2
+-- Setting up mbedtls configuration
+-- Linkage type is PUBLIC
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_hal_wdt/esp32s3/rom.wdt.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_system/ld/esp32s3/memory.ld.in
+--   -> Preprocessing .in script: C:/esp/v6.1.1/esp-idf/components/esp_system/ld/esp32s3/memory.ld.in
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_system/ld/esp32s3/sections.ld.in
+--   -> Preprocessing .in script: C:/esp/v6.1.1/esp-idf/components/esp_system/ld/esp32s3/sections.ld.in
+--   -> Applying ldgen processing: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/esp-idf/esp_system/ld/sections.ld.in
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.bt_funcs.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_master.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_50.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_smp.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_dtm.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_test.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ble_scan.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libc.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_hal_regi2c/esp32s3/rom.regi2c.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- I2C_BUS: 1.5.2
+78/esp_wifi_connect: IDF_VERSION_MAJOR is 6
+78/esp_wifi_connect: idf_component_register for v6 used
+-- ESP_LCD_NV3023: 1.0.1
+-- IOT_ETH: 1.1.0
+-- ADC_BATTERY_ESTIMATION: 0.2.2
+-- BUTTON: 4.2.3
+-- CONFIG_ESP32P4_SELECTS_REV_LESS_V3 is 
+-- IDF_VERSION_MAJOR is 6
+-- IDF_VERSION_MINOR is 1
+-- IDF_VERSION_PATCH is 1
+-- TARGET_LIB_PATH is set to: esp32s3
+-- ESP_LCD_AXS15231B: 2.1.1
+-- ESP_LCD_CO5300: 2.2.0
+-- ESP_LCD_GC9A01: 2.0.4
+-- ESP_LCD_ILI9341: 2.1.0
+-- ESP_LCD_PANEL_IO_ADDITIONS: 1.0.1
+-- ESP_LCD_SPD2010: 2.0.0
+-- ESP_LCD_ST7701: 2.0.3
+-- ESP_LCD_ST77916: 2.0.2
+-- ESP_LCD_ST77922: 2.1.1
+-- ESP_LCD_ST7796: 1.4.0
+-- ESP_LCD_TOUCH_ST7123: 1.0.2
+-- LVGL version: 9.5.0
+-- ESP_MMAP_ASSETS: 1.4.0
+-- ESP_CAM_SENSOR: 2.7.0
+-- ESP_VIDEO: 2.6.0
+-- IOT_USBH_CDC: 3.1.1
+-- IOT_USBH_RNDIS: 0.3.1
+-- KNOB: 1.1.0
+-- Could NOT find PkgConfig (missing: PKG_CONFIG_EXECUTABLE) 
+-- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR) 
+-- Could NOT find PNG (missing: PNG_LIBRARY PNG_PNG_INCLUDE_DIR) 
+-- Could NOT find ZLIB (missing: ZLIB_LIBRARY ZLIB_INCLUDE_DIR) 
+-- ESP_EMOTE_EXPRESSION: 1.0.2
+-- Otto Emoji GIF Component: gifs only at C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/txp666__otto-emoji-gif-component/gifs
+-- ESP_LCD_SH8601: 1.0.2
+-- Default assets build configured: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/generated_assets.bin
+-- Generated default assets flash configured: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/generated_assets.bin -> assets partition
+CMake Warning at C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1.1/esp-idf/components/esp_wifi/wifi_apps/roaming_app/include'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+CMake Warning at C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1.1/esp-idf/components/esp_wifi/wifi_apps/roaming_app/src'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+CMake Warning at C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1.1/esp-idf/components/esp_wifi/wifi_apps/include/apps_private'
+  belongs to component esp_wifi but is being used by component
+  wpa_supplicant.  It is recommended to define the component dependency for
+  wpa_supplicant on the component esp_wifi, i.e.  'idf_component_register(...
+  PRIV_REQUIRES esp_wifi)' in the CMakeLists.txt of wpa_supplicant, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component esp_wifi.
+Call Stack (most recent call first):
+  C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+CMake Warning at C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1.1/esp-idf/components/wpa_supplicant/src' belongs to component
+  wpa_supplicant but is being used by component esp_wifi.  It is recommended
+  to define the component dependency for esp_wifi on the component
+  wpa_supplicant, i.e.  'idf_component_register(...  PRIV_REQUIRES
+  wpa_supplicant)' in the CMakeLists.txt of esp_wifi, and specify the
+  included directory as idf_component_register(...  PRIV_INCLUDE_DIRS <dir
+  relative to component>) in the CMakeLists.txt of component wpa_supplicant.
+Call Stack (most recent call first):
+  C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+CMake Warning at C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:106 (message):
+  Private include directory
+  'C:/esp/v6.1.1/esp-idf/components/wpa_supplicant/esp_supplicant/src'
+  belongs to component wpa_supplicant but is being used by component
+  esp_wifi.  It is recommended to define the component dependency for
+  esp_wifi on the component wpa_supplicant, i.e.  'idf_component_register(...
+  PRIV_REQUIRES wpa_supplicant)' in the CMakeLists.txt of esp_wifi, and
+  specify the included directory as idf_component_register(...
+  PRIV_INCLUDE_DIRS <dir relative to component>) in the CMakeLists.txt of
+  component wpa_supplicant.
+Call Stack (most recent call first):
+  C:/esp/v6.1.1/esp-idf/tools/cmake/component_validation.cmake:130 (__component_validation_check_include_dirs)
+  C:/esp/v6.1.1/esp-idf/CMakeLists.txt:356 (__component_validation_run_checks)
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+-- Component idf::espressif2022__esp_emote_expression will be linked with -Wl,--whole-archive
+-- Component idf::main will be linked with -Wl,--whole-archive
+-- Components: 78__esp-ml307 78__esp-wifi-connect 78__esp_lcd_nv3023 78__uart-eth-modem 78__uart-uhci 78__xiaozhi-fonts app_update bootloader bootloader_support bt console cube32esp__xpowerslib cxx driver efuse esp-tls esp_adc esp_app_format esp_blockdev esp_bootloader_format esp_coex esp_common esp_driver_bitscrambler esp_driver_cam esp_driver_dma esp_driver_gpio esp_driver_i2c esp_driver_i2s esp_driver_isp esp_driver_jpeg esp_driver_ledc esp_driver_parlio esp_driver_ppa esp_driver_rmt esp_driver_sd_intf esp_driver_sdmmc esp_driver_sdspi esp_driver_spi esp_driver_tsens esp_driver_uart esp_driver_usb_serial_jtag esp_eth esp_event esp_gdbstub esp_hal_ana_conv esp_hal_cam esp_hal_clock esp_hal_dma esp_hal_emac esp_hal_gpio esp_hal_gpspi esp_hal_i2c esp_hal_i2s esp_hal_jpeg esp_hal_lcd esp_hal_ledc esp_hal_mspi esp_hal_parlio esp_hal_pmu esp_hal_ppa esp_hal_regi2c esp_hal_rmt esp_hal_rtc_timer esp_hal_sd esp_hal_security esp_hal_systimer esp_hal_timg esp_hal_touch_sens esp_hal_twai esp_hal_uart esp_hal_usb esp_hal_wdt esp_http_server esp_hw_support esp_lcd esp_libc esp_mm esp_netif esp_netif_stack esp_partition esp_phy esp_pm esp_psram esp_ringbuf esp_rom esp_security esp_stdio esp_system esp_timer esp_usb_cdc_rom_console esp_wifi esphome__esp-hub75 espressif2022__esp_emote_assets espressif2022__esp_emote_expression espressif2022__esp_emote_gfx espressif2022__image_player espressif__adc_battery_estimation espressif__bmi270_sensor espressif__bq27220 espressif__button espressif__cjson espressif__cmake_utilities espressif__dl_fft espressif__esp-dsp espressif__esp-sr espressif__esp32-camera espressif__esp_audio_codec espressif__esp_audio_effects espressif__esp_cam_sensor espressif__esp_codec_dev espressif__esp_image_effects espressif__esp_io_expander espressif__esp_io_expander_tca9554 espressif__esp_io_expander_tca95xx_16bit espressif__esp_jpeg espressif__esp_lcd_axs15231b espressif__esp_lcd_co5300 espressif__esp_lcd_gc9a01 espressif__esp_lcd_ili9341 espressif__esp_lcd_panel_io_additions espressif__esp_lcd_spd2010 espressif__esp_lcd_st7701 espressif__esp_lcd_st77916 espressif__esp_lcd_st77922 espressif__esp_lcd_st7796 espressif__esp_lcd_touch espressif__esp_lcd_touch_cst816s espressif__esp_lcd_touch_ft5x06 espressif__esp_lcd_touch_gt1151 espressif__esp_lcd_touch_gt911 espressif__esp_lcd_touch_st7123 espressif__esp_lvgl_port espressif__esp_mmap_assets espressif__esp_new_jpeg espressif__esp_sccb_intf espressif__esp_video espressif__freetype espressif__gmf_fft espressif__i2c_bus espressif__iot_eth espressif__iot_usbh_cdc espressif__iot_usbh_rndis espressif__knob espressif__led_strip espressif__mqtt espressif__usb espressif__usb_host_uvc esptool_py fatfs freertos hal heap http_parser laride__heatshrink log lvgl__lvgl lwip m5stack__m5ioe1 m5stack__m5pm1 main mbedtls nvs_flash nvs_sec_provider partition_table pthread sdmmc soc spi_flash spiffs tcp_transport tny-robotics__sh1106-esp-idf txp666__otto-emoji-gif-component vfs waveshare__custom_io_expander_ch32v003 waveshare__esp_lcd_sh8601 waveshare__esp_lcd_touch_cst9217 wear_levelling wpa_supplicant wvirgil123__sscma_client xtensa
+-- Component paths: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__esp-ml307 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__esp-wifi-connect C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__esp_lcd_nv3023 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__uart-eth-modem C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__uart-uhci C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts C:/esp/v6.1.1/esp-idf/components/app_update C:/esp/v6.1.1/esp-idf/components/bootloader C:/esp/v6.1.1/esp-idf/components/bootloader_support C:/esp/v6.1.1/esp-idf/components/bt C:/esp/v6.1.1/esp-idf/components/console C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/cube32esp__xpowerslib C:/esp/v6.1.1/esp-idf/components/cxx C:/esp/v6.1.1/esp-idf/components/driver C:/esp/v6.1.1/esp-idf/components/efuse C:/esp/v6.1.1/esp-idf/components/esp-tls C:/esp/v6.1.1/esp-idf/components/esp_adc C:/esp/v6.1.1/esp-idf/components/esp_app_format C:/esp/v6.1.1/esp-idf/components/esp_blockdev C:/esp/v6.1.1/esp-idf/components/esp_bootloader_format C:/esp/v6.1.1/esp-idf/components/esp_coex C:/esp/v6.1.1/esp-idf/components/esp_common C:/esp/v6.1.1/esp-idf/components/esp_driver_bitscrambler C:/esp/v6.1.1/esp-idf/components/esp_driver_cam C:/esp/v6.1.1/esp-idf/components/esp_driver_dma C:/esp/v6.1.1/esp-idf/components/esp_driver_gpio C:/esp/v6.1.1/esp-idf/components/esp_driver_i2c C:/esp/v6.1.1/esp-idf/components/esp_driver_i2s C:/esp/v6.1.1/esp-idf/components/esp_driver_isp C:/esp/v6.1.1/esp-idf/components/esp_driver_jpeg C:/esp/v6.1.1/esp-idf/components/esp_driver_ledc C:/esp/v6.1.1/esp-idf/components/esp_driver_parlio C:/esp/v6.1.1/esp-idf/components/esp_driver_ppa C:/esp/v6.1.1/esp-idf/components/esp_driver_rmt C:/esp/v6.1.1/esp-idf/components/esp_driver_sd_intf C:/esp/v6.1.1/esp-idf/components/esp_driver_sdmmc C:/esp/v6.1.1/esp-idf/components/esp_driver_sdspi C:/esp/v6.1.1/esp-idf/components/esp_driver_spi C:/esp/v6.1.1/esp-idf/components/esp_driver_tsens C:/esp/v6.1.1/esp-idf/components/esp_driver_uart C:/esp/v6.1.1/esp-idf/components/esp_driver_usb_serial_jtag C:/esp/v6.1.1/esp-idf/components/esp_eth C:/esp/v6.1.1/esp-idf/components/esp_event C:/esp/v6.1.1/esp-idf/components/esp_gdbstub C:/esp/v6.1.1/esp-idf/components/esp_hal_ana_conv C:/esp/v6.1.1/esp-idf/components/esp_hal_cam C:/esp/v6.1.1/esp-idf/components/esp_hal_clock C:/esp/v6.1.1/esp-idf/components/esp_hal_dma C:/esp/v6.1.1/esp-idf/components/esp_hal_emac C:/esp/v6.1.1/esp-idf/components/esp_hal_gpio C:/esp/v6.1.1/esp-idf/components/esp_hal_gpspi C:/esp/v6.1.1/esp-idf/components/esp_hal_i2c C:/esp/v6.1.1/esp-idf/components/esp_hal_i2s C:/esp/v6.1.1/esp-idf/components/esp_hal_jpeg C:/esp/v6.1.1/esp-idf/components/esp_hal_lcd C:/esp/v6.1.1/esp-idf/components/esp_hal_ledc C:/esp/v6.1.1/esp-idf/components/esp_hal_mspi C:/esp/v6.1.1/esp-idf/components/esp_hal_parlio C:/esp/v6.1.1/esp-idf/components/esp_hal_pmu C:/esp/v6.1.1/esp-idf/components/esp_hal_ppa C:/esp/v6.1.1/esp-idf/components/esp_hal_regi2c C:/esp/v6.1.1/esp-idf/components/esp_hal_rmt C:/esp/v6.1.1/esp-idf/components/esp_hal_rtc_timer C:/esp/v6.1.1/esp-idf/components/esp_hal_sd C:/esp/v6.1.1/esp-idf/components/esp_hal_security C:/esp/v6.1.1/esp-idf/components/esp_hal_systimer C:/esp/v6.1.1/esp-idf/components/esp_hal_timg C:/esp/v6.1.1/esp-idf/components/esp_hal_touch_sens C:/esp/v6.1.1/esp-idf/components/esp_hal_twai C:/esp/v6.1.1/esp-idf/components/esp_hal_uart C:/esp/v6.1.1/esp-idf/components/esp_hal_usb C:/esp/v6.1.1/esp-idf/components/esp_hal_wdt C:/esp/v6.1.1/esp-idf/components/esp_http_server C:/esp/v6.1.1/esp-idf/components/esp_hw_support C:/esp/v6.1.1/esp-idf/components/esp_lcd C:/esp/v6.1.1/esp-idf/components/esp_libc C:/esp/v6.1.1/esp-idf/components/esp_mm C:/esp/v6.1.1/esp-idf/components/esp_netif C:/esp/v6.1.1/esp-idf/components/esp_netif_stack C:/esp/v6.1.1/esp-idf/components/esp_partition C:/esp/v6.1.1/esp-idf/components/esp_phy C:/esp/v6.1.1/esp-idf/components/esp_pm C:/esp/v6.1.1/esp-idf/components/esp_psram C:/esp/v6.1.1/esp-idf/components/esp_ringbuf C:/esp/v6.1.1/esp-idf/components/esp_rom C:/esp/v6.1.1/esp-idf/components/esp_security C:/esp/v6.1.1/esp-idf/components/esp_stdio C:/esp/v6.1.1/esp-idf/components/esp_system C:/esp/v6.1.1/esp-idf/components/esp_timer C:/esp/v6.1.1/esp-idf/components/esp_usb_cdc_rom_console C:/esp/v6.1.1/esp-idf/components/esp_wifi C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/esphome__esp-hub75 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif2022__esp_emote_assets C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif2022__esp_emote_expression C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif2022__esp_emote_gfx C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif2022__image_player C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__adc_battery_estimation C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__bmi270_sensor C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__bq27220 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__button C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__cjson C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__cmake_utilities C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__dl_fft C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-dsp C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp32-camera C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_audio_codec C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_audio_effects C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_cam_sensor C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_codec_dev C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_image_effects C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_io_expander C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_io_expander_tca9554 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_io_expander_tca95xx_16bit C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_jpeg C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_axs15231b C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_co5300 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_gc9a01 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_ili9341 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_panel_io_additions C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_spd2010 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_st7701 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_st77916 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_st77922 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_st7796 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_touch C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_touch_cst816s C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_touch_ft5x06 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_touch_gt1151 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_touch_gt911 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lcd_touch_st7123 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_lvgl_port C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_mmap_assets C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_new_jpeg C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_sccb_intf C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp_video C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__freetype C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__gmf_fft C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__i2c_bus C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__iot_eth C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__iot_usbh_cdc C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__iot_usbh_rndis C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__knob C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__led_strip C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__mqtt C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__usb C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__usb_host_uvc C:/esp/v6.1.1/esp-idf/components/esptool_py C:/esp/v6.1.1/esp-idf/components/fatfs C:/esp/v6.1.1/esp-idf/components/freertos C:/esp/v6.1.1/esp-idf/components/hal C:/esp/v6.1.1/esp-idf/components/heap C:/esp/v6.1.1/esp-idf/components/http_parser C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/laride__heatshrink C:/esp/v6.1.1/esp-idf/components/log C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/lvgl__lvgl C:/esp/v6.1.1/esp-idf/components/lwip C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/m5stack__m5ioe1 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/m5stack__m5pm1 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/main C:/esp/v6.1.1/esp-idf/components/mbedtls C:/esp/v6.1.1/esp-idf/components/nvs_flash C:/esp/v6.1.1/esp-idf/components/nvs_sec_provider C:/esp/v6.1.1/esp-idf/components/partition_table C:/esp/v6.1.1/esp-idf/components/pthread C:/esp/v6.1.1/esp-idf/components/sdmmc C:/esp/v6.1.1/esp-idf/components/soc C:/esp/v6.1.1/esp-idf/components/spi_flash C:/esp/v6.1.1/esp-idf/components/spiffs C:/esp/v6.1.1/esp-idf/components/tcp_transport C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/tny-robotics__sh1106-esp-idf C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/txp666__otto-emoji-gif-component C:/esp/v6.1.1/esp-idf/components/vfs C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/waveshare__custom_io_expander_ch32v003 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/waveshare__esp_lcd_sh8601 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/waveshare__esp_lcd_touch_cst9217 C:/esp/v6.1.1/esp-idf/components/wear_levelling C:/esp/v6.1.1/esp-idf/components/wpa_supplicant C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/wvirgil123__sscma_client C:/esp/v6.1.1/esp-idf/components/xtensa
+-- Configuring done (112.1s)
+-- Generating done (5.2s)
+-- Build files have been written to: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build
+Executing action: reconfigure
+Running cmake in directory C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build
+Executing "cmake -G Ninja -B C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe -DESP_PLATFORM=1 -DIDF_TARGET=esp32s3 -DSDKCONFIG_DEFAULTS=sdkconfig.defaults;build/xiaozhi-build.sdkconfig.defaults -DBOARD_NAME=esp32-s3-touch-amoled-2.16 -DCCACHE_ENABLE=False C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware"...
+[0/2] Re-checking globbed directories...
+[1/14] Building default assets.bin based on configuration
+Building default assets...
+  sdkconfig: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/sdkconfig
+  builtin_text_font: font_noto_sans_basic_30_4
+  emoji_collection: noto-color-emoji_64
+  output: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/generated_assets.bin
+  idf target: esp32s3
+  wakenet models: wn9_nihaoxiaozhi_tts (will be packaged)
+Starting to build assets...
+Copied directory: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/model\wakenet_model\wn9_nihaoxiaozhi_tts -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\srmodels\wn9_nihaoxiaozhi_tts
+Added wakenet model: wn9_nihaoxiaozhi_tts
+Generated: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\srmodels\srmodels.bin
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\srmodels\srmodels.bin -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\srmodels.bin
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\cbin\font_noto_sans_common_30_4.bin -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\font_noto_sans_common_30_4.bin
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\angry.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\angry.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\confident.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\confident.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\confused.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\confused.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\cool.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\cool.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\crying.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\crying.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\delicious.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\delicious.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\embarrassed.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\embarrassed.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\funny.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\funny.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\happy.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\happy.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\kissy.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\kissy.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\laughing.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\laughing.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\loving.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\loving.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\neutral.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\neutral.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\relaxed.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\relaxed.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\sad.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\sad.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\shocked.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\shocked.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\silly.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\silly.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\sleepy.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\sleepy.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\surprised.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\surprised.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\thinking.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\thinking.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/78__xiaozhi-fonts\png\noto-color-emoji_64\winking.png -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\winking.png
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/main/assets/extra\font_c1_44.bin -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\font_c1_44.bin
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/main/assets/extra\font_c2_30.bin -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\font_c2_30.bin
+Copied: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/main/assets/extra\font_c3_22.bin -> C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\font_c3_22.bin
+Processed 3 extra files from: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/main/assets/extra
+Generated: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\assets\index.json
+Generated: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build\temp_build\config.json
+
+All files have been merged into assets.bin
+
+Successfully generated assets.bin: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/generated_assets.bin
+
+Assets file size: 3571.63K (3657345 bytes)
+
+Build completed successfully!
+
+[2/14] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/app/fish_view.cc.obj
+[3/14] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/app/fish_pack.cc.obj
+[4/14] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/main.cc.obj
+[5/14] Building CXX object esp-idf/main/CMakeFiles/__idf_main.dir/ui/dafeiyu_ui.cc.obj
+[6/14] Linking C static library esp-idf\main\libmain.a
+[7/14] Performing build step for 'bootloader'
+[0/1] Re-running CMake...
+-- Minimal build - OFF
+-- Building ESP-IDF components for target esp32s3
+-- KCONFIG_REPORT_VERBOSITY not set, using default
+-- Project sdkconfig file C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/sdkconfig
+NOTE: C:/esp/v6.1.1/esp-idf/components/bootloader/Kconfig.projbuild:383: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bootloader/Kconfig.projbuild:423: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_hw_support\./lowpower/port/esp32p4/Kconfig.p4_rev3_mspi_workaround:6: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_system\./port/soc/esp32s3/Kconfig.memory:21: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+Default value for ESP_INT_WDT_TIMEOUT_MS in sdkconfig is 800 but it is 300 according to Kconfig.
+Using default value from sdkconfig (800).
+NOTE: Kconfig parser version: 1
+NOTE: Kconfig defaults policy: use sdkconfig
+NOTE: Status: Finished with notifications
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_system/Kconfig:281: ESP_INT_WDT_TIMEOUT_MS: Kconfig default value: 300, sdkconfig default value: 800, using 800 from sdkconfig
+-- Compiler supported targets: xtensa-esp-elf
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/soc/esp32s3/ld/esp32s3.peripherals.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_hal_regi2c/esp32s3/rom.regi2c.ld
+-- Bootloader project name: "bootloader" version: 1
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_hal_wdt/esp32s3/rom.wdt.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.api.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.bt_funcs.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libgcc.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.version.ld
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/esp_rom/esp32s3/ld/esp32s3.rom.libc.ld
+-- Components: bootloader bootloader_support efuse esp_app_format esp_blockdev esp_bootloader_format esp_common esp_hal_ana_conv esp_hal_clock esp_hal_dma esp_hal_gpio esp_hal_gpspi esp_hal_mspi esp_hal_pmu esp_hal_regi2c esp_hal_rtc_timer esp_hal_security esp_hal_systimer esp_hal_timg esp_hal_uart esp_hal_usb esp_hal_wdt esp_hw_support esp_libc esp_rom esp_security esp_stdio esp_system esptool_py freertos hal log main micro-ecc partition_table soc spi_flash xtensa
+-- Component paths: C:/esp/v6.1.1/esp-idf/components/bootloader C:/esp/v6.1.1/esp-idf/components/bootloader_support C:/esp/v6.1.1/esp-idf/components/efuse C:/esp/v6.1.1/esp-idf/components/esp_app_format C:/esp/v6.1.1/esp-idf/components/esp_blockdev C:/esp/v6.1.1/esp-idf/components/esp_bootloader_format C:/esp/v6.1.1/esp-idf/components/esp_common C:/esp/v6.1.1/esp-idf/components/esp_hal_ana_conv C:/esp/v6.1.1/esp-idf/components/esp_hal_clock C:/esp/v6.1.1/esp-idf/components/esp_hal_dma C:/esp/v6.1.1/esp-idf/components/esp_hal_gpio C:/esp/v6.1.1/esp-idf/components/esp_hal_gpspi C:/esp/v6.1.1/esp-idf/components/esp_hal_mspi C:/esp/v6.1.1/esp-idf/components/esp_hal_pmu C:/esp/v6.1.1/esp-idf/components/esp_hal_regi2c C:/esp/v6.1.1/esp-idf/components/esp_hal_rtc_timer C:/esp/v6.1.1/esp-idf/components/esp_hal_security C:/esp/v6.1.1/esp-idf/components/esp_hal_systimer C:/esp/v6.1.1/esp-idf/components/esp_hal_timg C:/esp/v6.1.1/esp-idf/components/esp_hal_uart C:/esp/v6.1.1/esp-idf/components/esp_hal_usb C:/esp/v6.1.1/esp-idf/components/esp_hal_wdt C:/esp/v6.1.1/esp-idf/components/esp_hw_support C:/esp/v6.1.1/esp-idf/components/esp_libc C:/esp/v6.1.1/esp-idf/components/esp_rom C:/esp/v6.1.1/esp-idf/components/esp_security C:/esp/v6.1.1/esp-idf/components/esp_stdio C:/esp/v6.1.1/esp-idf/components/esp_system C:/esp/v6.1.1/esp-idf/components/esptool_py C:/esp/v6.1.1/esp-idf/components/freertos C:/esp/v6.1.1/esp-idf/components/hal C:/esp/v6.1.1/esp-idf/components/log C:/esp/v6.1.1/esp-idf/components/bootloader/subproject/main C:/esp/v6.1.1/esp-idf/components/bootloader/subproject/components/micro-ecc C:/esp/v6.1.1/esp-idf/components/partition_table C:/esp/v6.1.1/esp-idf/components/soc C:/esp/v6.1.1/esp-idf/components/spi_flash C:/esp/v6.1.1/esp-idf/components/xtensa
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.memory.ld.in
+--   -> Preprocessing .in script: C:/esp/v6.1.1/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.memory.ld.in
+-- Adding linker script C:/esp/v6.1.1/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.sections.ld.in
+--   -> Preprocessing .in script: C:/esp/v6.1.1/esp-idf/components/bootloader/subproject/main/ld/esp32s3/bootloader.sections.ld.in
+-- Configuring done (22.9s)
+-- Generating done (0.6s)
+-- Build files have been written to: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/bootloader
+[1/2] C:\Windows\system32\cmd.exe /C "cd /D C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build\bootloader && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/esp/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/bootloader/bootloader.bin"
+Bootloader binary size 0x40a0 bytes. 0x3f60 bytes (50%) free.
+
+
+[8/14] No install step for 'bootloader'
+[9/14] Completed 'bootloader'
+[10/14] Generating esp-idf/esp_system/ld/sections.ld
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:58: SR_WN_WN9S_HILEXIN: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:62: SR_WN_WN9S_HIESP: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:66: SR_WN_WN9S_NIHAOXIAOZHI: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:70: SR_WN_WN9S_HIJASON: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:79: SR_WN_WN9_HILEXIN: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:83: SR_WN_WN9_HIESP: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:87: SR_WN_WN9L_JA_KONNICHIHAESP_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:91: SR_WN_WN9L_FR_BONJOURESP_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:95: SR_WN_WN9_NIHAOMIAOBAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:99: SR_WN_WN9_XIAOAITONGXUE: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:103: SR_WN_WN9L_XIAOAITONGXUE: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:107: SR_WN_WN9_NIHAOXIAOZHI_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:111: SR_WN_WN9L_NIHAOXIAOZHI_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:115: SR_WN_WN9_ALEXA: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:119: SR_WN_WN9_JARVIS_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:123: SR_WN_WN9_COMPUTER_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:127: SR_WN_WN9_HEYWILLOW_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:131: SR_WN_WN9_HIMFIVE: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:135: SR_WN_WN9_SOPHIA_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:139: SR_WN_WN9_HEYWANDA_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:143: SR_WN_WN9_HIJOLLY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:147: SR_WN_WN9_HIFAIRY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:151: SR_WN_WN9_HEYPRINTER_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:155: SR_WN_WN9_MYCROFT_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:159: SR_WN_WN9_HIJOY_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:163: SR_WN_WN9_HIJASON_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:167: SR_WN_WN9_ASTROLABE_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:171: SR_WN_WN9_HEYILY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:175: SR_WN_WN9_BLUECHIP_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:179: SR_WN_WN9_HIANDY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:183: SR_WN_WN9_HEYIVY_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:187: SR_WN_WN9L_HISTACKCHAN_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:191: SR_WN_WN9_HEYKIRA_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:195: SR_WN_WN9L_HEYGIGI_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:199: SR_WN_WN9_XIAOLONGXIAOLONG_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:203: SR_WN_WN9_HIMIAOMIAO_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:207: SR_WN_WN9_MIAOMIAOTONGXUE_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:211: SR_WN_WN9_NIHAOXIAOXIN_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:215: SR_WN_WN9_XIAOMEITONGXUE_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:219: SR_WN_WN9_HILILI_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:223: SR_WN_WN9_HITELLY_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:227: SR_WN_WN9_XIAOBINXIAOBIN_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:231: SR_WN_WN9_HAIXIAOWU_TTS: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:235: SR_WN_WN9_XIAOYAXIAOYA_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:239: SR_WN_WN9_LINAIBAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:243: SR_WN_WN9_XIAOSUROU_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:247: SR_WN_WN9_XIAOYUTONGXUE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:251: SR_WN_WN9_XIAOMINGTONGXUE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:255: SR_WN_WN9_XIAOKANGTONGXUE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:259: SR_WN_WN9_XIAOJIANXIAOJIAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:263: SR_WN_WN9_XIAOTEXIAOTE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:267: SR_WN_WN9_NIHAOXIAOYI_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:271: SR_WN_WN9_NIHAOBAIYING_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:275: SR_WN_WN9_NIHAODONGDONG_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:279: SR_WN_WN9_HIWALLE_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:283: SR_WN_WN9_XIAOLUXIAOLU_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:287: SR_WN_WN9_NIHAOXIAOAN_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:291: SR_WN_WN9_NI3HAO3XIAO3MAI4_TTS2: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:295: SR_WN_WN9_NI3HAO3XIAO3RUI4_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:299: SR_WN_WN9_HAI1XIAO3OU1_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:303: SR_WN_WN9_XIAO3JIA1XIAO3JIA1_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:307: SR_WN_WN9_XIAO3FENG1XIAO3FENG1_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:311: SR_WN_WN9_HAI1XIAO3XIANG4_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/managed_components/espressif__esp-sr/Kconfig.projbuild:315: SR_WN_WN9L_NI3HAO3XING1BAO3_TTS3: 'default False' is not a valid bool value (only 'y' and 'n' are allowed). Value is treated as 'n'.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bootloader/Kconfig.projbuild:383: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bootloader/Kconfig.projbuild:423: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/common/Kconfig.in:180: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:75: Choice symbol BT_ENC_KEY_SIZE_CTRL_STD (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:81: Choice symbol BT_ENC_KEY_SIZE_CTRL_VSC (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/host/bluedroid/Kconfig.in:88: Choice symbol BT_ENC_KEY_SIZE_CTRL_NONE (member of BT_ENC_KEY_SIZE_CTRL_ENABLED choice) is defined with a warning, which has no effect for choice symbols.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/host/nimble/Kconfig.in:1124: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/bt/controller/esp32c3/Kconfig.in:649: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_hw_support\./lowpower/port/esp32p4/Kconfig.p4_rev3_mspi_workaround:6: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_mm/Kconfig:20: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+NOTE: C:/esp/v6.1.1/esp-idf/components/esp_system\./port/soc/esp32s3/Kconfig.memory:21: Deprecation notice: hex literal '0' without '0x' prefix detected. In the next major version, hex literals will be required to have a '0x' prefix.
+
+NOTE: C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/main/Kconfig.projbuild:877: Trying to set symbol USE_DEFAULT_MESSAGE_STYLE to n, but it is currently selected by choice DISPLAY_STYLE. For setting it to n, set another choice symbol to y instead.
+
+[11/14] Linking CXX executable xiaozhi.elf
+[12/14] Generating binary image from built executable
+esptool v5.6.0
+
+Creating ESP32-S3 image...
+
+Merged 3 ELF sections.
+
+Successfully created ESP32-S3 image.
+
+Generated C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/xiaozhi.bin
+[13/14] C:\Windows\system32\cmd.exe /C "cd /D C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/esp/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/partition_table/partition-table.bin C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/xiaozhi.bin"
+xiaozhi.bin binary size 0x2ef540 bytes. Smallest app partition is 0x3f0000 bytes. 0x100ac0 bytes (25%) free.
+
+Executing action: all (aliases: build)
+Running ninja in directory C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build
+Executing "ninja all"...
+
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 16MB --flash-freq 80m 0x0 build\bootloader\bootloader.bin 0x8000 build\partition_table\partition-table.bin 0xd000 build\ota_data_initial.bin 0x20000 build\xiaozhi.bin 0x800000 build\generated_assets.bin
+or from the "C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build" directory
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash "@flash_args"
+[0/2] Re-checking globbed directories...
+[1/5] C:\Windows\system32\cmd.exe /C "cd /D C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/esp/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 partition --type app C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/partition_table/partition-table.bin C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/xiaozhi.bin"
+xiaozhi.bin binary size 0x2ef540 bytes. Smallest app partition is 0x3f0000 bytes. 0x100ac0 bytes (25%) free.
+
+[2/5] Performing build step for 'bootloader'
+[1/1] C:\Windows\system32\cmd.exe /C "cd /D C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build\bootloader && C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe C:/esp/v6.1.1/esp-idf/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x0 C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware/build/bootloader/bootloader.bin"
+
+Bootloader binary size 0x40a0 bytes. 0x3f60 bytes (50%) free.
+
+
+[3/5] No install step for 'bootloader'
+[4/5] Completed 'bootloader'
+esptool --chip esp32s3 merge-bin -o merged-binary.bin -f raw --flash-mode dio --flash-freq 80m --flash-size 16MB 0x0 bootloader/bootloader.bin 0x8000 partition_table/partition-table.bin 0xd000 ota_data_initial.bin 0x800000 generated_assets.bin 0x20000 xiaozhi.bin
+esptool v5.6.0
+HINT: Consider using --format hex to avoid flashing unused 0xFF padding between input regions.
+SHA digest in image updated.
+Wrote 0xb7ce81 bytes to file 'merged-binary.bin', ready to flash to offset 0x0.
+Adding "merge-bin"'s dependency "all" to list of commands with default set of options.
+Executing action: all (aliases: build)
+Running ninja in directory C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build
+Executing "ninja all"...
+Executing action: merge-bin
+Merged binary merged-binary.bin will be created in the build directory...
+Running merge-bin in directory C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build
+Executing "C:\Espressif\tools\python\v6.1.1\venv\Scripts\python.exe -m esptool --chip esp32s3 merge-bin -o merged-binary.bin -f raw @flash_args"...
+
+
+Project build complete. To flash, run:
+ idf.py flash
+or
+ idf.py -p PORT flash
+or
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-size 16MB --flash-freq 80m 0x0 build\bootloader\bootloader.bin 0x8000 build\partition_table\partition-table.bin 0xd000 build\ota_data_initial.bin 0x20000 build\xiaozhi.bin 0x800000 build\generated_assets.bin
+or from the "C:\Users\LENOVO\Desktop\deepseek-deskpet\firmware\build" directory
+ python -m esptool --chip esp32s3 -b 460800 --before default-reset --after hard-reset write-flash "@flash_args"
+Project Version: 2.5.2 (main\boards\waveshare\esp32-s3-touch-amoled-2.16\config.json)
+[INFO] Board config explicitly set in config.json: CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_16, skip auto-select.
+--------------------------------------------------------------------------------
+name: waveshare-esp32-s3-touch-amoled-2.16
+reported_name: esp32-s3-touch-amoled-2.16
+reported_type: esp32-s3-touch-amoled-2.16
+target: esp32s3
+manufacturer: waveshare
+sdkconfig_append: CONFIG_USE_WECHAT_MESSAGE_STYLE=n
+sdkconfig_append: CONFIG_BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_16=y
+sdkconfig_append: CONFIG_USE_DEVICE_AEC=y
+sdkconfig_append: CONFIG_LV_USE_FS_MEMFS=y
+[INFO] Reusing target esp32s3.

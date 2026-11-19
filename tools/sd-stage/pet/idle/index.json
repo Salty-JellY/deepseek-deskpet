@@ -1,0 +1,12 @@
+{
+  "state": "idle",
+  "frames": 2,
+  "width": 240,
+  "height": 240,
+  "fps": 15,
+  "loop": true,
+  "bytes": [
+    14774,
+    14774
+  ]
+}

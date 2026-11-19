@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# 虚拟环境
+.venv/
+
+# 本地数据库 / 密钥
+*.db
+*.db-wal
+*.db-shm
+.env
+
+# 日志
+*.log

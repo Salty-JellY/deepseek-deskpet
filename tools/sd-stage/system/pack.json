@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "generated_at": "2026-11-19T19:49:41",
+  "canvas": 240,
+  "fps": 15,
+  "states": {
+    "error": {
+      "frames": 1,
+      "bytes": 15140
+    },
+    "happy": {
+      "frames": 1,
+      "bytes": 14194
+    },
+    "idle": {
+      "frames": 2,
+      "bytes": 29548
+    },
+    "listen": {
+      "frames": 1,
+      "bytes": 15246
+    },
+    "sleep": {
+      "frames": 1,
+      "bytes": 12864
+    },
+    "speak": {
+      "frames": 2,
+      "bytes": 29745
+    },
+    "think": {
+      "frames": 1,
+      "bytes": 14593
+    },
+    "touch": {
+      "frames": 1,
+      "bytes": 15502
+    }
+  }
+}

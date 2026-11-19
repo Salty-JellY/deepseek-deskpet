@@ -1,0 +1,5 @@
+{
+    "python.terminal.useEnvFile": true,
+    "cmake.sourceDirectory": "C:/Users/LENOVO/Desktop/deepseek-deskpet/firmware",
+    "idf.currentSetup": "C:\\esp\\v6.1.1\\esp-idf"
+}

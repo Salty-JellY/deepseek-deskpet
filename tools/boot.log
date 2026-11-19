@@ -1,0 +1,268 @@
+
+===== capture 2026-11-18 21:47:04 (COM3) =====
+ESP-ROM:esp32s3-20210327
+Build:Mar 27 2021
+rst:0x15 (USB_UART_CHIP_RESET),boot:0x2b (SPI_FAST_FLASH_BOOT)
+Saved PC:0x4038569a
+SPIWP:0xee
+mode:DIO, clock div:1
+load:0x3fce2820,len:0x16bc
+load:0x403c8700,len:0xf44
+load:0x403cb700,len:0x31f4
+entry 0x403c8928
+I (24) boot: ESP-IDF v6.1 2nd stage bootloader
+I (24) boot: compile time Oct 29 2026 18:30:14
+I (25) boot: Multicore bootloader
+I (25) boot: chip revision: v0.2
+I (25) boot: efuse block revision: v1.4
+I (25) qio_mode: Enabling default flash chip QIO
+I (25) boot.esp32s3: Boot SPI Speed : 80MHz
+I (26) boot.esp32s3: SPI Mode       : QIO
+I (26) boot.esp32s3: SPI Flash Size : 16MB
+I (26) boot: Enabling RNG early entropy source...
+I (26) boot: Partition Table:
+I (26) boot: ## Label            Usage          Type ST Offset   Length
+I (27) boot:  0 nvsfactory       WiFi data        01 02 00009000 00032000
+I (27) boot:  1 nvs              WiFi data        01 02 0003b000 000d2000
+I (28) boot:  2 otadata          OTA data         01 00 0010d000 00002000
+I (28) boot:  3 phy_init         RF data          01 01 0010f000 00001000
+I (28) boot:  4 model            Unknown data     01 82 00110000 000f0000
+I (29) boot:  5 factory          factory app      00 00 00200000 00800000
+I (29) boot:  6 storage          Unknown data     01 82 00a00000 00600000
+I (30) boot: End of partition table
+I (30) boot: Defaulting to factory image
+I (30) esp_image: segment 0: paddr=00200020 vaddr=3c250020 size=2f20b4h (3088564) map
+I (508) esp_image: segment 1: paddr=004f20dc vaddr=3fca6200 size=08944h ( 35140) load
+I (515) esp_image: segment 2: paddr=004faa28 vaddr=40378000 size=055f0h ( 22000) load
+I (520) esp_image: segment 3: paddr=00500020 vaddr=42000020 size=24ae30h (2403888) map
+I (891) esp_image: segment 4: paddr=0074ae58 vaddr=4037d5f0 size=18b80h (101248) load
+I (912) esp_image: segment 5: paddr=007639e0 vaddr=50000000 size=00024h (    36) load
+I (925) boot: Loaded app from partition at offset 0x200000
+I (926) boot: Disabling RNG early entropy source...
+I (927) octal_psram: vendor id    : 0x0d (AP)
+I (927) octal_psram: dev id       : 0x02 (generation 3)
+I (927) octal_psram: density      : 0x03 (64 Mbit)
+I (927) octal_psram: good-die     : 0x01 (Pass)
+I (927) octal_psram: Latency      : 0x01 (Fixed)
+I (928) octal_psram: VCC          : 0x01 (3V)
+I (928) octal_psram: SRF          : 0x01 (Fast Refresh)
+I (928) octal_psram: BurstType    : 0x01 (Hybrid Wrap)
+I (928) octal_psram: BurstLen     : 0x01 (32 Byte)
+I (928) octal_psram: Readlatency  : 0x02 (10 cycles@Fixed)
+I (929) octal_psram: DriveStrength: 0x00 (1/1)
+I (929) MSPI Timing: Enter psram timing tuning
+I (930) esp_psram: Found 8MB PSRAM device
+I (930) esp_psram: Speed: 80MHz
+I (930) cpu_start: Multicore app
+I (1216) esp_psram: SPI SRAM memory test OK
+I (1224) cpu_start: Pro cpu start user code
+I (1224) cpu_start: cpu freq: 240000000 Hz
+I (1225) app_init: Application information:
+I (1225) app_init: Project name:     esp32-s3-touch-amoled-2-16-broo
+I (1225) app_init: App version:      v1.0.1-14-ga795c78-dirty
+I (1225) app_init: Compile time:     Oct 29 2026 21:26:58
+I (1225) app_init: ELF file SHA256:  85dc21b98...
+I (1225) app_init: ESP-IDF:          v6.1
+I (1225) efuse_init: Min chip rev:     v0.0
+I (1226) efuse_init: Max chip rev:     v0.99 
+I (1226) efuse_init: Chip rev:         v0.2
+I (1226) heap_init: Initializing. RAM available for dynamic allocation:
+I (1226) heap_init: At 3FCB62A0 len 00033470 (205 KiB): RAM
+I (1226) heap_init: At 3FCE9710 len 00005724 (21 KiB): RAM
+I (1226) heap_init: At 600FE000 len 00001FE8 (7 KiB): RTCRAM
+I (1227) esp_psram: Adding pool of 8192K of PSRAM memory to heap allocator
+I (1227) spi_flash: detected chip: generic
+I (1227) spi_flash: flash io: qio
+I (1229) sleep_gpio: Configure to isolate all GPIO pins in sleep state
+I (1229) sleep_gpio: Enable automatic switching of GPIO sleep configuration
+I (1229) main_task: Started on CPU0
+I (1229) esp_psram: Reserving pool of 4K of internal memory for DMA/internal allocations
+I (1230) main_task: Calling app_main()
+I (1230) BrookesiaFirmware: [main.cpp:0496](app_main): Starting ESP32-S3-Touch-AMOLED-2.16 Brookesia firmware
+I (1230) esp_lvgl:adapter: LVGL adapter initialized successfully
+I (1232) PERIPH_I2C: I2C master bus initialized successfully
+I (1233) PERIPH_I2S: I2S[0] STD,  TX, ws: 45, bclk: 9, dout: 8, din: 10
+I (1233) PERIPH_I2S: I2S[0] initialize success: 0x3c553f68
+W (1233) i2s_common: the rx channel on I2S0 is switched from master to slave for full-duplex mode
+I (1234) PERIPH_I2S: I2S[0] TDM, RX, ws: 45, bclk: 9, dout: -1, din: 10
+I (1234) PERIPH_I2S: I2S[0] initialize success: 0x3c554124
+I (1234) PERIPH_GPIO: Initialize success, pin: 46, set the default level: 1
+I (1235) PERIPH_SPI: SPI-1 peripheral initialized successfully
+I (1235) BOARD_MANAGER: All peripherals initialized
+I (1235) CUSTOM_POWER_MANAGER: Initializing power_manager device
+I (1235) BOARD_PERIPH: Reuse periph: i2c_master, ref_count=2
+I (1237) BOARD_DEVICE: Device axp2101_power_manager already initialized, ref_count: 2
+I (1237) BOARD_PERIPH: Reuse periph: i2s_audio_out, ref_count=2
+I (1238) DEV_AUDIO_CODEC: DAC is ENABLED
+I (1238) BOARD_PERIPH: Reuse periph: gpio_pa_control, ref_count=2
+I (1238) BOARD_PERIPH: Reuse periph: i2c_master, ref_count=3
+W (1238) gpio: conflict found for GPIO[46]
+I (1241) ES8311: Work in Slave mode
+I (1241) ES8311: Clock source: MCLK PIN
+I (1242) ES8311: Reference signal: Disabled
+I (1242) DEV_AUDIO_CODEC: Successfully initialized codec: audio_dac
+I (1242) DEV_AUDIO_CODEC: Create esp_codec_dev success, dev:0x3c5547d0, chip:es8311
+I (1242) BOARD_DEVICE: Device axp2101_power_manager already initialized, ref_count: 3
+I (1243) BOARD_PERIPH: Reuse periph: i2s_audio_in, ref_count=2
+I (1243) DEV_AUDIO_CODEC: ADC over I2S is enabled
+I (1243) BOARD_PERIPH: Reuse periph: i2c_master, ref_count=4
+I (1244) ES7210: Work in Slave mode
+I (1247) ES7210: Enable ES7210_INPUT_MIC1
+I (1247) ES7210: Enable ES7210_INPUT_MIC2
+I (1248) ES7210: Enable ES7210_INPUT_MIC3
+I (1250) ES7210: Enable TDM mode
+I (1250) DEV_AUDIO_CODEC: Successfully initialized codec: audio_adc
+I (1251) DEV_AUDIO_CODEC: Create esp_codec_dev success, dev:0x3c554a40, chip:es7210
+I (1251) BOARD_DEVICE: Device axp2101_power_manager already initialized, ref_count: 4
+I (1251) DEV_DISPLAY_LCD: Initializing LCD display: display_lcd, chip: co5300, sub_type: spi
+I (1252) DEV_DISPLAY_LCD_SUB_SPI: Initializing SPI LCD display: display_lcd, chip: co5300
+I (1252) BOARD_PERIPH: Reuse periph: spi_display, ref_count=2
+I (1252) co5300: version: 2.0.2
+I (1252) co5300_spi: LCD panel create success, version: 2.0.2
+W (2013) co5300_spi: The 3Ah command has been used and will be overwritten by external initialization sequence
+W (2013) co5300_spi: The 36h command has been used and will be overwritten by external initialization sequence
+W (3214) co5300_spi: The 3Ah command has been used and will be overwritten by external initialization sequence
+W (3214) co5300_spi: The 36h command has been used and will be overwritten by external initialization sequence
+E (3815) co5300_spi: swap_xy is not supported by this panel
+W (3815) DEV_DISPLAY_LCD: Failed to swap LCD panel XY: ESP_ERR_NOT_SUPPORTED
+I (3815) DEV_DISPLAY_LCD: Successfully initialized LCD display: display_lcd (sub_type: spi), panel: 0x3c554b84, io: 0x3c554ae0
+I (3815) BOARD_DEVICE: Device axp2101_power_manager already initialized, ref_count: 5
+I (3816) BOARD_PERIPH: Reuse periph: i2c_master, ref_count=5
+I (3890) CST9217: Checkcode: 0x204ECACA
+I (3892) CST9217: Resolution X: 480, Y: 480
+I (3894) CST9217: Chip Type: 0x9220, ProjectID: 0x542F
+I (3894) DEV_LCD_TOUCH_SUB_I2C: Successfully initialized LCD touch: lcd_touch, addr: 0xb4, touch:0x3c554cac, io:0x3c554c38
+I (3894) DEV_LCD_TOUCH: Successfully initialized LCD touch: lcd_touch, chip: cst9217, sub_type: i2c
+I (3894) BOARD_MANAGER: Board manager initialized
+I (3895) BOARD_DEVICE: Device handle display_lcd found, Handle: 0x3c554ad0 TO: 0x3c554ad0
+I (3897) BOARD_DEVICE: Device handle lcd_touch found, Handle: 0x3c554bf4 TO: 0x3c554bf4
+W (3898) esp_lvgl:touch: LV_USE_GESTURE_RECOGNITION is disabled; only single-point pointer events are available
+I (3898) esp_lvgl:touch: Touch input device registered successfully (IRQ mode: enabled)
+I (3900) esp_lvgl:adapter: LVGL task started successfully
+I (3985) BrookesiaFirmware: [main.cpp:0525](app_main): Boot loading UI started
+I (4035) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Initializing settings... (14%)
+I (4310) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Synchronizing RTC... (18%)
+I (4310) PCF85063A: PCF85063A initialized successfully
+W (4311) BrookesiaFirmware: [main.cpp:0543](app_main): PCF85063A time synchronization skipped: ESP_ERR_INVALID_STATE
+I (4311) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Mounting SD card... (22%)
+I (4311) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Loading chat history... (28%)
+I (4312) ChatHistory: SD text history disabled
+I (4312) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Mounting internal storage... (34%)
+I (4662) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Starting audio... (42%)
+I (4662) BOARD_DEVICE: Device handle audio_dac found, Handle: 0x3c55455c TO: 0x3c55455c
+I (4663) BOARD_DEVICE: Device handle audio_adc found, Handle: 0x3c554860 TO: 0x3c554860
+I (4663) bsp_extra_board: Board Manager audio stopped
+W (4663) ADEV_CODEC: MCLK multiple is not set, default to 256
+W (4663) ADEV_CODEC: Channel mask is not set, default to 0x3
+I (4663) ADEV_CODEC: Output: use sample format ch_num=2, ch_mask=0x3, bits=16, mclk_multiple=256
+I (4664) I2S_RECONFIG: Active-only TX: app ch=2 mask=0x3 bits=16 -> total=2 slot=16 data=16 mask=0x3 frame=32
+I (4664) I2S_RECONFIG: Reconfig active TX: yes enabled=yes total=2->2 slot=16->16 mask=0x3->0x3 frame=32->32
+I (4665) I2S_HW: STD TX: 16000Hz data/slot=16/16b ws=16 STEREO mask=0x3 mclk=256x bdiv=8
+W (4665) I2S_HW: MCLK jitter ratio: 13%, source_clk: 160000000, mclk: 4096000
+I (4665) I2S_HW: I2S channel info: port=0 role=MASTER dir=TX mode=STD enabled=0 sclk=160000000Hz mclk=4096000Hz bclk=512000Hz dma=5760B
+I (4723) ADEV_CODEC: Opened Output codec device, current map is 0x21
+I (4723) bsp_extra_board: Board Manager playback ready: 16000 Hz/16-bit/2ch
+I (4724) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Building home screen... (52%)
+W (4724) BS:Core: [esp_brookesia_base_context.cpp:0051](getDisplaySize): Display is not set, use default display
+W (4725) BS:Phone: [esp_brookesia_phone.cpp:0060](begin): No phone stylesheet is activated, try to find first stylesheet with display size(480x480)
+I (4726) BS:Core: [esp_brookesia_base_context.cpp:0189](begin): Library version: 0.6.0
+W (4770) BS:Phone: [esp_brookesia_phone_manager.cpp:0064](begin): No touch device is set, try to use default touch device
+W (4770) BS:Phone: [esp_brookesia_phone_manager.cpp:0068](begin): Using default touch device(@0x0x3c55c698)
+I (4783) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Loading application registry... (62%)
+I (4841) BS:Core: [esp_brookesia_base_manager.cpp:0149](operator()): Found app: Button Test
+I (4841) BS:Core: [esp_brookesia_base_manager.cpp:0156](operator()): 	 - Get instance(0x3c5689bc) success
+I (4841) BS:Core: [esp_brookesia_base_manager.cpp:0149](operator()): Found app: Gravitysphere
+I (4842) BS:Core: [esp_brookesia_base_manager.cpp:0156](operator()): 	 - Get instance(0x3c568c80) success
+I (4842) BS:Core: [esp_brookesia_base_manager.cpp:0149](operator()): Found app: Motion
+I (4844) BS:Core: [esp_brookesia_base_manager.cpp:0156](operator()): 	 - Get instance(0x3c568f54) success
+I (4844) BS:Core: [esp_brookesia_base_manager.cpp:0149](operator()): Found app: Squareline
+I (4844) BS:Core: [esp_brookesia_base_manager.cpp:0156](operator()): 	 - Get instance(0x3c57afdc) success
+I (4847) BrookesiaFirmware: [main.cpp:0618](operator()): Installing Button Test
+I (4895) BrookesiaFirmware: [main.cpp:0631](operator()): Installed Button Test (id: 3)
+I (4895) BrookesiaFirmware: [main.cpp:0618](operator()): Installing Squareline
+I (4917) BrookesiaFirmware: [main.cpp:0631](operator()): Installed Squareline (id: 4)
+I (4917) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Loading tools... (72%)
+I (4918) BrookesiaFirmware: [main.cpp:0618](operator()): Installing Calculator
+I (4963) BrookesiaFirmware: [main.cpp:0631](operator()): Installed Calculator (id: 5)
+I (4963) BrookesiaFirmware: [main.cpp:0618](operator()): Installing DrawPanel
+I (5007) BrookesiaFirmware: [main.cpp:0631](operator()): Installed DrawPanel (id: 6)
+I (5008) BrookesiaFirmware: [main.cpp:0618](operator()): Installing SpecAnalyzer
+I (5044) BrookesiaFirmware: [main.cpp:0631](operator()): Installed SpecAnalyzer (id: 7)
+I (5044) BrookesiaFirmware: [main.cpp:0618](operator()): Installing Pomodoro
+I (5049) BrookesiaFirmware: [main.cpp:0631](operator()): Installed Pomodoro (id: 8)
+I (5049) BrookesiaFirmware: [main.cpp:0618](operator()): Installing Motion
+I (5051) QMI8658: QMI8658 initialized successfully
+I (5055) BrookesiaFirmware: [main.cpp:0631](operator()): Installed Motion (id: 9)
+I (5055) BrookesiaFirmware: [main.cpp:0618](operator()): Installing Reader
+I (5064) BrookesiaFirmware: [main.cpp:0631](operator()): Installed Reader (id: 10)
+I (5065) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Loading media... (82%)
+I (5065) BrookesiaFirmware: [main.cpp:0618](operator()): Installing MusicPlayer
+I (5068) BrookesiaFirmware: [main.cpp:0631](operator()): Installed MusicPlayer (id: 11)
+I (5068) BrookesiaFirmware: [main.cpp:0618](operator()): Installing Gallery
+I (5077) BrookesiaFirmware: [main.cpp:0631](operator()): Installed Gallery (id: 12)
+I (5078) BrookesiaFirmware: [main.cpp:0618](operator()): Installing VideoPlayer
+I (5093) BrookesiaFirmware: [main.cpp:0631](operator()): Installed VideoPlayer (id: 13)
+I (5093) BrookesiaFirmware: [main.cpp:0618](operator()): Installing Recorder
+I (5098) BrookesiaFirmware: [main.cpp:0631](operator()): Installed Recorder (id: 14)
+I (5098) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Loading system apps... (91%)
+I (5099) BrookesiaFirmware: [main.cpp:0618](operator()): Installing Settings
+I (5100) pp: pp rom version: e7ae62f
+I (5100) net80211: net80211 rom version: e7ae62f
+I (5102) wifi:wifi driver task: 3fccb2c8, prio:23, stack:6656, core=0
+I (5109) wifi:wifi firmware version: e12a754
+I (5109) wifi:wifi certification version: v7.0
+I (5109) wifi:config NVS flash: enabled
+I (5109) wifi:config nano formatting: disabled
+I (5109) wifi:Init data frame dynamic rx buffer num: 24
+I (5109) wifi:Init static rx mgmt buffer num: 5
+I (5110) wifi:Init management short buffer num: 32
+I (5110) wifi:Init dynamic tx buffer num: 24
+I (5110) wifi:Init static tx FG buffer num: 2
+I (5110) wifi:Init static rx buffer size: 1600
+I (5110) wifi:Init static rx buffer num: 8
+I (5110) wifi:Init dynamic rx buffer num: 24
+I (5111) wifi_init: rx ba win: 6
+I (5111) wifi_init: accept mbox: 6
+I (5111) wifi_init: tcpip mbox: 32
+I (5111) wifi_init: udp mbox: 16
+I (5111) wifi_init: tcp mbox: 32
+I (5112) wifi_init: tcp tx win: 32768
+I (5112) wifi_init: tcp rx win: 32768
+I (5112) wifi_init: tcp mss: 1440
+I (5112) wifi_init: WiFi IRAM OP enabled
+I (5112) wifi_init: WiFi RX IRAM OP enabled
+W (5112) BS:Phone: [esp_brookesia_app_launcher.cpp:0162](addIcon): All table pages are full, create a new page
+I (5132) BrookesiaFirmware: [main.cpp:0631](operator()): Installed Settings (id: 15)
+I (5134) BrookesiaFirmware: [main.cpp:0618](operator()): Installing AIChats
+I (5223) BrookesiaFirmware: [main.cpp:0631](operator()): Installed AIChats (id: 16)
+I (5224) BrookesiaFirmware: [main.cpp:0304](refresh_boot_loading): Startup stage: Starting status services... (96%)
+I (5309) system_status: AXP2101 is online
+I (5313) phy_init: phy_version 712,87e8c20e,Apr 13 2026,18:51:10
+I (5365) wifi:mode : sta (44:bd:8d:79:b2:08)
+I (5366) wifi:enable tsf
+I (5366) system_status: Monitoring AXP2101 battery and ESP-IDF Wi-Fi state (Wi-Fi enabled)
+W (5370) wifi:Haven't to connect to a suitable AP now!
+I (5376) wifi:new:<2,0>, old:<1,0>, ap:<255,255>, sta:<2,0>, prof:1, snd_ch_cfg:0x0
+I (5377) wifi:state: init -> auth (0xb0)
+I (5393) wifi:state: auth -> assoc (0x0)
+I (5417) wifi:Association refused temporarily time 1024, comeback time 1124 (TUs)
+I (5537) BrookesiaFirmware: [main.cpp:0739](app_main): Brookesia firmware is ready
+I (5538) ui_diag: USB UI diagnostics ready; type help
+I (5538) main_task: Returned from app_main()
+I (6569) wifi:state: assoc -> assoc (0x0)
+I (7570) wifi:state: assoc -> init (0x400)
+W (8430) wifi:Haven't to connect to a suitable AP now!
+W (9431) wifi:Haven't to connect to a suitable AP now!
+W (10432) wifi:Haven't to connect to a suitable AP now!
+I (10721) wifi:state: init -> auth (0xb0)
+I (10752) wifi:state: auth -> assoc (0x0)
+I (10782) wifi:state: assoc -> run (0x10)
+I (10921) wifi:connected with HUST_USELESS_2.4G, aid = 10, channel 2, BW20, bssid = 70:2a:d7:78:6b:7f
+I (10921) wifi:security: WPA2-PSK, phy: bgn, rssi: -36, cipher(pairwise:0x3, group:0x3), pmf:1
+I (10923) wifi:pm start, type: 1
+
+I (10923) wifi:dp: 1, bi: 102400, li: 3, scale listen interval from 307200 us to 307200 us
+I (10923) wifi:set rx beacon pti, rx_bcn_pti: 0, bcn_timeout: 25000, mt_pti: 0, mt_time: 10000
+I (10926) wifi:AP's beacon interval = 102400 us, DTIM period = 1
+I (11442) wifi:<ba-add>idx:0 (ifx:0, 70:2a:d7:78:6b:7f), tid:6, ssn:2, winSize:64
+I (11443) wifi:<ba-add>idx:1 (ifx:0, 70:2a:d7:78:6b:7f), tid:0, ssn:0, winSize:64

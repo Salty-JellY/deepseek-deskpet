@@ -1,0 +1,72 @@
+{
+  "request": {
+    "model": "deepseek-chat",
+    "messages": [
+      {
+        "role": "system",
+        "content": "你是桌面时钟助手，把用户的话解析成结构化意图。现在是 2026-11-18 21:20（Asia/Shanghai）。"
+      },
+      {
+        "role": "user",
+        "content": "明天下午三点提醒我交数据库作业"
+      }
+    ],
+    "tool_choice": "auto",
+    "temperature": 0
+  },
+  "tool_call_status": 200,
+  "raw": {
+    "id": "4eef4740-2700-4ddf-bcad-cc18039a38d3",
+    "object": "chat.completion",
+    "created": 1795008146,
+    "model": "deepseek-flash",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "",
+          "tool_calls": [
+            {
+              "index": 0,
+              "id": "call_00_yXrRQPGs6f34u0dPcYKM9289",
+              "type": "function",
+              "function": {
+                "name": "parse_intent",
+                "arguments": "{\"intent\": \"alarm_set\", \"title\": \"交数据库作业\", \"when\": \"2026-11-19T15:00:00+08:00\", \"repeat\": \"none\", \"reply\": \"好的，明天下午三点提醒你交数据库作业\"}"
+              }
+            }
+          ]
+        },
+        "logprobs": null,
+        "finish_reason": "tool_calls"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 454,
+      "completion_tokens": 131,
+      "total_tokens": 585,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "prompt_cache_hit_tokens": 0,
+      "prompt_cache_miss_tokens": 454
+    },
+    "system_fingerprint": "bc19ba97cbe016479903222bb1578db6"
+  },
+  "finish_reason": "tool_calls",
+  "tool_calls": [
+    {
+      "index": 0,
+      "id": "call_00_yXrRQPGs6f34u0dPcYKM9289",
+      "type": "function",
+      "function": {
+        "name": "parse_intent",
+        "arguments": "{\"intent\": \"alarm_set\", \"title\": \"交数据库作业\", \"when\": \"2026-11-19T15:00:00+08:00\", \"repeat\": \"none\", \"reply\": \"好的，明天下午三点提醒你交数据库作业\"}"
+      }
+    }
+  ],
+  "content": "",
+  "json_mode_status": 400,
+  "json_mode_error": "{\"error\":{\"message\":\"Prompt must contain the word 'json' in some form to use 'response_format' of type 'json_object'. (request_id: 8938265d-e6a9-4c55-aeb4-4d27f0989c82)\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":\"invalid_request_error\"}}"
+}

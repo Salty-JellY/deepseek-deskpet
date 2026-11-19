@@ -1,0 +1,11 @@
+{
+  "state": "sleep",
+  "frames": 1,
+  "width": 240,
+  "height": 240,
+  "fps": 15,
+  "loop": true,
+  "bytes": [
+    12864
+  ]
+}

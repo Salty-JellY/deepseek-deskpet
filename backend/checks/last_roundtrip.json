@@ -1,0 +1,13 @@
+{
+  "sentence": "明天下午三点开会",
+  "tts_pcm_bytes": 97920,
+  "tts_pcm_ms": 2040,
+  "opus_packets": 103,
+  "opus_avg_bytes": 72.7,
+  "opus_kbps": 29.4,
+  "decoded_24_ms": 2054,
+  "asr_24k_text": "明天下午三点开会。",
+  "asr_24k_match": true,
+  "asr_16k_text": "明天下午三点开会。",
+  "asr_16k_match": true
+}
