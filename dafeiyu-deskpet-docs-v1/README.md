@@ -161,8 +161,8 @@ cd backend
   - [x] **T5** `llm.py`（function calling 意图）、`todos.py`（CRUD + 撤销）、`pipeline.py`（ASR→意图→数据→TTS→节流下行）；意图 20/20，真链路落库+确认卡通过
   - [x] **T9 数据层（2026-11-19）**：`weather.py`（open-meteo + 15min 缓存 + 失败回退 stale）、
   `calendar.py`（SQLite + ICS 解析/去重导入）、`alarms.py`（`devices.alarm_version` 单调递增，同事务 +1）、
-  `todos.cleanup_done_before`（已完成当天清理）、`snapshot.py` 改为真实数据
-  - 后台任务：天气每 15 分钟刷新、待办清理每 6 小时
+  `todos.cleanup_daily`（每天 04:00 清理已完成 + 已过期，含未完成但过期）、`snapshot.py` 改为真实数据
+  - 后台任务：天气每 15 分钟刷新、待办清理每天 04:00（本地时区）
   - 调试接口：`GET /api/v1/weather`、`GET/POST /api/v1/calendar(/import)`、`GET /api/v1/todos`
   - 实测：open-meteo 返回「晴 10.8°C / 今天多云 14.6~5.6° / 三日」；ICS 导入 2 个事件后 `summary=今天 2 个日程`，UTF-8 完整
   - 单测：`tests/test_t9_data.py` 12 例，全后端 **73 例通过**
@@ -181,7 +181,17 @@ cd backend
   - 主界面接 `FishView`（200×200），状态由设备状态驱动：idle/listen/speak/think/error；
     轻点 → touch 700ms，勾选完成待办 → happy 1200ms
   - 占位素材已生成并打包 `tools/dafeiyu-sd-assets.zip`（10 帧 / 8 状态 / 约 15KB 每帧）
-  - 待办：换成真实鲸鱼娘素材（等 GPT-image 出图，丢进 `tools/emoji-src/` 重跑管线即可）
+  - [x] 真实素材已接入（2026-11-20）：Codex 生成 10 张 512×512 透明背景半身图 → 管线按**全局头宽归一化**（头宽 130/240）→ 8 状态 10 帧，QOI 平均 78KB/帧，总量 783KB
+  - 校验手段：固件打印 `decode check '<state>' frame0 hash=xxxxxxxx`，与管线算出的 FNV-1a 期望值对照
+  - 素材包：`tools/dafeiyu-sd-assets.zip`（解压到 SD 卡根目录）
+  - **动画策略（2026-11-20 实测修正）**：独立生成的 10 张图彼此对不齐（角色位置/大小不一致，拼动画会左右跳），
+    因此当前**每状态只播 1 帧**，动感由固件的缩放动画提供：idle 呼吸 256↔266/2.6s、speak 脉冲 256↔262/280ms、
+    happy/touch 弹跳 256↔272 后回落；`index.json` 支持逐帧时长 `frame_ms`（眨眼/嘴动备用）
+  - 补帧方式见 `docs-impl/emoji-prompts-codex.md` v3：以 `idle_1.png` 为底图做**局部编辑**，只改眼睛/嘴
+  - **临时调整（2026-11-20）**：暂时没有读卡器，表情包同时打进了 `assets` 分区
+    （`pet_<state>_pack.bin`，assets 3.66MB → 4.46MB / 53.2%）。
+    固件加载顺序 **SD 优先 → assets 兜底**，日志 `loaded 'idle' from sd|assets` 可区分。
+    ⏳ **待办：拿到读卡器后把素材拷进卡里，再从 assets 删掉 `pet_*` 并重刷**（管线重跑即可自动清理）
 - [ ] T6.3 各页真实内容（日历网格、待办列表、天气卡）+ 浮层（聆听/确认/提醒）
 - [ ] 按键 + PTT（T8）
   - [x] 新增 `main/app/ptt_controller.{h,cc}`：GPIO18 20ms 轮询、40ms 去抖、按住 ≥300ms → `StartListening()`，松开 → `StopListening()`

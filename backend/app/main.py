@@ -5,7 +5,7 @@ import asyncio
 import logging
 import time
 from contextlib import asynccontextmanager
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from fastapi import FastAPI, HTTPException, WebSocket
 from pydantic import BaseModel
@@ -28,7 +28,7 @@ VERSION = "0.1.0"
 STARTED_AT = time.time()
 
 WEATHER_INTERVAL_S = 15 * 60
-CLEANUP_INTERVAL_S = 6 * 3600
+CLEANUP_HOUR = 4            # 每天 04:00（本地时区）清理已完成/已过期待办
 DEFAULT_DEVICE = "dafeiyu-001"
 
 
@@ -46,19 +46,27 @@ async def _weather_loop(stop: asyncio.Event) -> None:
 
 
 async def _cleanup_loop(stop: asyncio.Event) -> None:
+    """每天固定时间（CLEANUP_HOUR 本地时间）清理已完成 + 已过期待办。"""
     while not stop.is_set():
-        today = datetime.now(TZ).strftime("%Y-%m-%d")
+        # 等到下一个 CLEANUP_HOUR 点
+        now = datetime.now(TZ)
+        nxt = now.replace(hour=CLEANUP_HOUR, minute=0, second=0, microsecond=0)
+        if nxt <= now:
+            nxt += timedelta(days=1)
+        wait_s = (nxt - now).total_seconds()
+        try:
+            await asyncio.wait_for(stop.wait(), timeout=wait_s)
+            return   # stop 被设置
+        except asyncio.TimeoutError:
+            pass
         try:
             with db.connect() as conn:
                 devices = [row["device_id"] for row in conn.execute("SELECT device_id FROM todos")]
             for device_id in set(devices):
-                todos.cleanup_done_before(device_id, today)
+                removed = todos.cleanup_daily(device_id)
+                logger.info("daily cleanup: %s removed=%d", device_id, removed)
         except Exception as exc:  # noqa: BLE001
             logger.warning("todo cleanup error: %s", exc)
-        try:
-            await asyncio.wait_for(stop.wait(), timeout=CLEANUP_INTERVAL_S)
-        except asyncio.TimeoutError:
-            pass
 
 
 @asynccontextmanager

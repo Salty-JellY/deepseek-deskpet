@@ -32,9 +32,11 @@ ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "tools" / "emoji-src"
 PREVIEW = ROOT / "tools" / "emoji-preview"
 STAGE = ROOT / "tools" / "sd-stage"
+ASSETS_EXTRA = ROOT / "firmware" / "main" / "assets" / "extra"   # 无读卡器时的临时宿位
 
 CANVAS = 240
 MARGIN = 4
+HEAD_TARGET = 130   # 归一化后的头宽（240 画布），留出肩部与留白
 MAGENTA = (255, 0, 255)
 KEY_TOLERANCE = 60  # 颜色距离阈值（0-441）
 
@@ -72,16 +74,85 @@ def trim(img: Image.Image) -> Image.Image:
     return img.crop(bbox)
 
 
-def fit_canvas(img: Image.Image, canvas: int = CANVAS, margin: int = MARGIN) -> Image.Image:
-    """等比缩放放进 canvas×canvas，水平居中、顶部对齐（半身像的头贴顶）。"""
-    inner = canvas - 2 * margin
+def head_width(img: Image.Image) -> int:
+    """头部宽度：取 bbox 上方 15%~35% 高度带里 alpha 的最大水平跨度。
+
+    用头宽而不是整体高度做归一化，是因为不同帧的举手/低头会让 bbox 高度变化很大，
+    但观众感知的"大小"主要由头决定；按头宽对齐后换帧不会"忽大忽小"。
+    """
+    bbox = img.getbbox()
+    if bbox is None:
+        return 0
+    _left, top, _right, bottom = bbox
+    height = bottom - top
+    y0 = top + int(height * 0.15)
+    y1 = top + max(int(height * 0.35), int(height * 0.15) + 1)
+    alpha = img.getchannel("A")
+    px = alpha.load()
     w, h = img.size
-    scale = min(inner / w, inner / h)
+    best = 0
+    for y in range(max(0, y0), min(h, y1)):
+        row_min, row_max = None, None
+        for x in range(w):
+            if px[x, y] > 8:
+                if row_min is None:
+                    row_min = x
+                row_max = x
+        if row_min is not None:
+            best = max(best, row_max - row_min + 1)
+    return best
+
+
+def head_anchor(img: Image.Image) -> tuple[float, int]:
+    """返回 (头部中心 x, 顶部 y)，用于跨帧对齐。
+
+    不能按包围盒居中：不同帧的头发/手臂左右不对称（idle_1 头心在 50%，idle_2 在 44%），
+    按包围盒居中会让角色在两帧之间左右跳。以头心为准就稳定了。
+    """
+    bbox = img.getbbox()
+    if bbox is None:
+        return img.size[0] / 2, 0
+    _l, top, _r, bottom = bbox
+    height = bottom - top
+    y0 = top + int(height * 0.15)
+    y1 = top + max(int(height * 0.35), int(height * 0.15) + 1)
+    alpha = img.getchannel("A")
+    px = alpha.load()
+    w, h = img.size
+    lo = hi = None
+    for y in range(max(0, y0), min(h, y1)):
+        for x in range(w):
+            if px[x, y] > 8:
+                if lo is None or x < lo:
+                    lo = x
+                if hi is None or x > hi:
+                    hi = x
+    if lo is None or hi is None:
+        return (bbox[0] + bbox[2]) / 2, top
+    return (lo + hi) / 2, top
+
+
+def normalize_frame(img: Image.Image, scale: float,
+                    canvas: int = CANVAS, margin: int = MARGIN) -> Image.Image:
+    """按给定比例缩放，并用「头部中心 + 头顶」对齐到画布：水平居中、顶部 margin。"""
+    cx, _top = head_anchor(img)
+    w, h = img.size
     new_size = (max(1, round(w * scale)), max(1, round(h * scale)))
     resized = img.resize(new_size, Image.LANCZOS)
+    x = round(canvas / 2 - cx * scale)
+    y = margin
     out = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
-    out.paste(resized, ((canvas - new_size[0]) // 2, margin), resized)
+    out.paste(resized, (x, y), resized)
     return out
+
+
+def global_scale(images: list[Image.Image], target_head: int = HEAD_TARGET) -> float:
+    """用所有帧的头宽中位数算一个全局缩放比，保证 8 个状态大小一致。"""
+    widths = [w for w in (head_width(img) for img in images) if w > 0]
+    if not widths:
+        return 1.0
+    median = sorted(widths)[len(widths) // 2]
+    return target_head / median
 
 
 # ---------------- QOI 编码 ----------------
@@ -266,13 +337,23 @@ def make_placeholders() -> None:
 # ---------------- 主流程 ----------------
 
 
-def process_state(state: str, files: list[Path]) -> dict | None:
+def frame_durations(state: str, count: int) -> list[int]:
+    """逐帧停留时长（ms）：眨眼要"长睁短闭"，说话要快速开合，其余按 fps 平均。"""
+    base = max(20, round(1000 / FPS))
+    if count <= 1:
+        return [base]
+    if state == "idle":
+        # 最后一帧当眨眼：前面长停留，眨眼一闪而过
+        return [1000] * (count - 1) + [140]
+    if state == "speak":
+        return [90] * count
+    return [base] * count
+
+
+def process_state(state: str, images: list[Image.Image], scale: float) -> dict | None:
     frames: list[bytes] = []
-    for i, path in enumerate(sorted(files)):
-        img = Image.open(path)
-        img = chroma_key(img)
-        img = trim(img)
-        img = fit_canvas(img)
+    for i, src in enumerate(images):
+        img = normalize_frame(src, scale)
         PREVIEW.mkdir(parents=True, exist_ok=True)
         img.save(PREVIEW / f"{state}_{i + 1:02d}.png")
         frames.append(qoi_encode(img))
@@ -294,9 +375,17 @@ def process_state(state: str, files: list[Path]) -> dict | None:
         "height": CANVAS,
         "fps": FPS,
         "loop": LOOP.get(state, True),
+        "frame_ms": frame_durations(state, len(frames)),
         "bytes": [len(b) for b in frames],
     }
     (out_dir / "index.json").write_text(json.dumps(index, indent=2), encoding="utf-8")
+
+    # 同时写一份到 firmware assets（扁平命名：assets 打包不保留子目录）
+    ASSETS_EXTRA.mkdir(parents=True, exist_ok=True)
+    (ASSETS_EXTRA / f"pet_{state}_pack.bin").write_bytes(pack.read_bytes())
+    (ASSETS_EXTRA / f"pet_{state}_index.json").write_text(
+        json.dumps(index, indent=2), encoding="utf-8"
+    )
     total = sum(len(b) for b in frames)
     print(f"[{state}] {len(frames)} frames, {total / 1024:.1f} KB "
           f"(avg {total / len(frames) / 1024:.1f} KB/frame)")
@@ -356,12 +445,24 @@ def main() -> int:
         print("no images matched any state name", file=sys.stderr)
         return 1
 
-    # 重新生成前清掉旧产物，避免残留帧
+    # 先全部裁切，再算全局缩放（8 个状态用同一个 scale，换帧不会忽大忽小）
+    prepared: dict[str, list[Image.Image]] = {}
+    for state, files in groups.items():
+        imgs: list[Image.Image] = []
+        for path in sorted(files):
+            imgs.append(trim(chroma_key(Image.open(path))))
+        prepared[state] = imgs
+    scale = global_scale([img for imgs in prepared.values() for img in imgs])
+    print(f"[scale] global={scale:.3f} (head target {HEAD_TARGET}px on {CANVAS} canvas)")
+
+    # 重新生成前清掉旧产物，避免残留帧 / 残留状态
     if STAGE.exists():
         shutil.rmtree(STAGE)
+    for old_file in ASSETS_EXTRA.glob("pet_*"):
+        old_file.unlink()
     write_system_pack_total = 0
-    for state, files in groups.items():
-        idx = process_state(state, files)
+    for state, imgs in prepared.items():
+        idx = process_state(state, imgs, scale)
         if idx:
             write_system_pack_total += idx["frames"]
     write_system_pack()

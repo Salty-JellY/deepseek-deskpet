@@ -9,6 +9,7 @@
 | 2 | `main/Kconfig.projbuild` 的 `USE_DEVICE_AEC` depends 白名单加入 `BOARD_TYPE_WAVESHARE_ESP32_S3_TOUCH_AMOLED_2_16` | ADR-005：上游漏了本板，`CONFIG_USE_DEVICE_AEC=y` 被静默丢弃 | ✅ 已应用（`744e1a6`） | 删掉该 token；构建门禁会立刻报错 |
 | — | 构建门禁 `scripts/check_aec.py`（新增，非上游文件） | ADR-005 §4.2：同类"符号被依赖静默丢弃"必须在构建后失败 | ✅ 已添加（`bf6a00f`） | 删除文件并去掉调用 |
 | 3 | 板级 `config.json` 的 `sdkconfig_append` 增加 `CONFIG_LV_USE_FS_MEMFS=y` | 中文字库改成 assets 里的 LVGL bin，需要用 `lv_binfont_create_from_buffer`（依赖 MEMFS） | ✅ 已应用（`df544a0`） | 删掉该行；字库回退为编进固件的 C 数组 |
+| 5 | 板级 `esp32-s3-touch-amoled-2.16.cc`：**自建 LVGL indev**，在喂坐标前做软件映射（`TOUCH_SW_MIRROR_X=0`、`TOUCH_SW_MIRROR_Y=1`） | 这颗 CST9217 **不认 `tp_cfg.flags.mirror_x/y`**（改 0/1 行为不变）；实测驱动返回 `y_raw = 479 - y_display`，X 轴已与显示一致。用驱动标志改不动，只能软件翻 Y | ✅ 已应用（`165909a`） | `TOUCH_SW_MIRROR_*` 置 0 即回到"点不准/左右反"，纯坐标映射，不影响显示 |
 | 4 | `main/CMakeLists.txt`：给 `lvgl__lvgl` 加编译定义 `LV_FS_MEMFS_LETTER=65`，并把 `DEFAULT_ASSETS_EXTRA_FILES` 指向 `main/assets/extra` | LVGL 的 Kconfig **没有暴露** `LV_FS_MEMFS_LETTER`（默认 `'\0'` 会 `#error "Invalid drive letter"`）；extra files 让字库 bin 进 assets 包 | ✅ 已应用（`df544a0`） | 去掉编译定义则 MEMFS 编译失败；去掉 extra dir 则字库不打包 |
 
 ## 验证记录（2026-11-18）

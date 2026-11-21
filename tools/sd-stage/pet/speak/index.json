@@ -1,12 +1,14 @@
 {
   "state": "speak",
-  "frames": 2,
+  "frames": 1,
   "width": 240,
   "height": 240,
   "fps": 15,
   "loop": true,
+  "frame_ms": [
+    67
+  ],
   "bytes": [
-    14774,
-    14971
+    79895
   ]
 }

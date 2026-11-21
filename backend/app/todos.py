@@ -106,30 +106,31 @@ def find_open_by_title(device_id: str, title: str) -> dict[str, Any] | None:
             ).fetchone()
     return dict(row) if row else None
 
-def cleanup_done_before(device_id: str, before_iso_date: str) -> int:
-    """已完成当天清理（02-ui-spec §3.3 / ADR-004）：删掉 done_at 早于该日 00:00 的已完成项。
+def cleanup_daily(device_id: str, now_iso: str | None = None) -> int:
+    """每日固定时间清理（v2.4）：删除**已完成**与**已过期**（含未完成但过期的）。
 
-    before_iso_date 形如 "2026-11-19"；返回删除条数。
+    排序只按时间，已完成不挪位，所以清理是唯一的"离场"机制。
+    返回删除条数。
     """
-    cutoff = f"{before_iso_date}T00:00:00"
+    now = now_iso or datetime.now(TZ).isoformat(timespec="seconds")
     with connect() as conn:
         cur = conn.execute(
-            "DELETE FROM todos WHERE device_id = ? AND done = 1"
-            " AND done_at IS NOT NULL AND done_at < ?",
-            (device_id, cutoff),
+            "DELETE FROM todos WHERE device_id = ?"
+            " AND (done = 1 OR (due_at IS NOT NULL AND due_at < ?))",
+            (device_id, now),
         )
     if cur.rowcount:
-        logger.info("todo cleanup: removed %d completed items for %s", cur.rowcount, device_id)
+        logger.info("todo daily cleanup: removed %d items for %s", cur.rowcount, device_id)
     return cur.rowcount
 
 
 def list_all(device_id: str, limit: int = 50) -> list[dict[str, Any]]:
-    """全部待办（未完成按截止时间升序，已完成排最后）—— 第三页列表用。"""
+    """全部待办，**只按截止时间升序**（无截止排最后）；已完成不特殊对待。"""
     with connect() as conn:
         rows = conn.execute(
             "SELECT id, title, due_at, done, done_at FROM todos"
             " WHERE device_id = ?"
-            " ORDER BY done ASC, (due_at IS NULL), due_at, id LIMIT ?",
+            " ORDER BY (due_at IS NULL), due_at, id LIMIT ?",
             (device_id, limit),
         ).fetchall()
     return [dict(row) for row in rows]

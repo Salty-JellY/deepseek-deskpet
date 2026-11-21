@@ -1,40 +1,40 @@
 {
   "version": 1,
-  "generated_at": "2026-11-19T19:49:41",
+  "generated_at": "2026-11-20T17:01:21",
   "canvas": 240,
   "fps": 15,
   "states": {
     "error": {
       "frames": 1,
-      "bytes": 15140
+      "bytes": 78777
     },
     "happy": {
       "frames": 1,
-      "bytes": 14194
+      "bytes": 77676
     },
     "idle": {
-      "frames": 2,
-      "bytes": 29548
+      "frames": 1,
+      "bytes": 80748
     },
     "listen": {
       "frames": 1,
-      "bytes": 15246
+      "bytes": 76856
     },
     "sleep": {
       "frames": 1,
-      "bytes": 12864
+      "bytes": 75853
     },
     "speak": {
-      "frames": 2,
-      "bytes": 29745
+      "frames": 1,
+      "bytes": 79895
     },
     "think": {
       "frames": 1,
-      "bytes": 14593
+      "bytes": 77505
     },
     "touch": {
       "frames": 1,
-      "bytes": 15502
+      "bytes": 77561
     }
   }
 }

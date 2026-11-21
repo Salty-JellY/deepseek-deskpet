@@ -135,7 +135,9 @@ def test_import_ics_dedupes():
     assert calendar.import_ics(device, ICS) == 3
     assert calendar.import_ics(device, ICS) == 0  # 再导一次不重复
     assert len(calendar.list_day(device, "2026-11-19")) == 2
-    assert calendar.summary_today(device) in ("今天 0 个日程", "今天 2 个日程")
+    # summary 依赖"今天"，与真实日期无关的断言：只检查它是合法句式
+    summary = calendar.summary_today(device)
+    assert summary.startswith("今天") and summary.endswith("个日程") or summary == "今天没有日程"
 
 
 def test_list_month_and_days():
@@ -171,37 +173,34 @@ def test_alarm_version_monotonic():
     assert v3 == v2 + 1 and items3 == []
 
 
-# ---------------- todo cleanup ----------------
+# ---------------- todo cleanup / 排序 ----------------
 
-def test_cleanup_removes_only_old_completed():
+def test_daily_cleanup_removes_done_and_expired():
+    """每日清理：已完成 + 已过期（含未完成但过期）都删；未过期与无截止的保留。"""
     device = "dev-cleanup"
-    old = todos.add(device, "昨天做完的", source="voice")
-    new = todos.add(device, "今天做完的", source="voice")
-    open_item = todos.add(device, "还没做", source="voice")
-    todos.mark_done(device, old["id"])
-    todos.mark_done(device, new["id"])
-    # 手动把 old 的 done_at 改成昨天
-    from app.db import connect
+    done_item = todos.add(device, "做完的", "2099-01-01T09:00:00+08:00")
+    expired_open = todos.add(device, "过期没做", "2020-01-01T09:00:00+08:00")
+    future_open = todos.add(device, "还没到期", "2099-12-31T09:00:00+08:00")
+    no_due = todos.add(device, "无截止")
+    todos.mark_done(device, done_item["id"])
 
-    with connect() as conn:
-        conn.execute(
-            "UPDATE todos SET done_at = ? WHERE id = ?",
-            ("2026-11-18T22:00:00+08:00", old["id"]),
-        )
-    removed = todos.cleanup_done_before(device, "2026-11-19")
-    assert removed == 1
+    removed = todos.cleanup_daily(device, now_iso="2026-11-20T04:00:00+08:00")
+    assert removed == 2
     remaining = {item["title"] for item in todos.list_all(device)}
-    assert "昨天做完的" not in remaining
-    assert "今天做完的" in remaining
-    assert "还没做" in remaining
+    assert remaining == {"还没到期", "无截止"}
+    assert expired_open["title"] not in remaining
+    assert future_open["title"] in remaining
+    assert no_due["title"] in remaining
 
 
-def test_list_all_puts_done_last():
+def test_list_all_sorted_by_due_time_only():
+    """排序只看截止时间；已完成不特殊对待（不再挪到末尾）。"""
     device = "dev-listall"
-    a = todos.add(device, "A", "2026-11-20T09:00:00+08:00")
-    b = todos.add(device, "B", "2026-11-19T09:00:00+08:00")
-    c = todos.add(device, "C")
-    todos.mark_done(device, a["id"])
+    late = todos.add(device, "晚", "2026-11-20T18:00:00+08:00")
+    early = todos.add(device, "早", "2026-11-20T08:00:00+08:00")
+    no_due = todos.add(device, "无截止")
+    todos.mark_done(device, early["id"])
     order = [item["title"] for item in todos.list_all(device)]
-    assert order[-1] == "A"  # 已完成在最后
-    assert order[0] == "B" and order[1] == "C"
+    assert order[0] == "早"
+    assert order[1] == "晚"
+    assert order[2] == "无截止"

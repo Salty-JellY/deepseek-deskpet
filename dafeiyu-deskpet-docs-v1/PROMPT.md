@@ -32,7 +32,7 @@
 | SoC | ESP32-S3R8，双核 240MHz，8MB PSRAM |
 | Flash | 16MB |
 | 屏 | 2.16" AMOLED 480×480，CO5300，QSPI；`CS=12, SCL=38, SIO0-3=4/5/6/7, RST=39` |
-| 触摸 | **CST9220**（板背贴纸 + 芯片 ID `0x9220`；上游驱动名为 `esp_lcd_touch_cst9217`，兼容），I2C `SCL=14, SDA=15`，`INT=11, RST=40` |
+| 触摸 | **CST9220**（板背贴纸 + 芯片 ID `0x9220`；上游驱动名为 `esp_lcd_touch_cst9217`，兼容），I2C `SCL=14, SDA=15`，`INT=11, RST=40`。**⚠️ 该驱动返回的 Y 是 `479-y`（X 正常），且不认 `mirror` 标志**；固件自建 indev 做软件映射 `TOUCH_SW_MIRROR_Y=1`（2026-11-20，见 fork-patches #5） |
 | 麦克风 | ES7210 双麦，I2S：`MCLK=42, BCLK=9, LRCK=45, ASDOUT=10`；**上游采样率 24kHz**（见技术方案 §3.4）；设备 AEC 需 fork 补 Kconfig 白名单（ADR-005） |
 | 喇叭 | ES8311，I2S：`DSDIN=8`，功放使能 `PA_CTRL=46`；**上游采样率 24kHz** |
 | PMU | AXP2101（I2C addr `0x34`），I2C 14/15，锂电池 MX1.25 |

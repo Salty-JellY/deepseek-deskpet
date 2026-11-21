@@ -5,7 +5,10 @@
   "height": 240,
   "fps": 15,
   "loop": false,
+  "frame_ms": [
+    67
+  ],
   "bytes": [
-    15140
+    78777
   ]
 }

@@ -87,3 +87,31 @@ cropped, off-center, different outfit, different hair color, extra limbs
 - **一致性不够**：改用"一次生成 4×3 sprite sheet"的 prompt（在 `emoji-prompts.md` §4），我切图。
 - **背景去不干净**：让 Codex 用纯洋红而不是白色/绿色（角色有白围裙，绿幕也会串色）。
 - **不想让 Codex 画**：直接把 `docs-impl/emoji-prompts.md` 的 Style Block + 单帧 prompt 贴到任意文生图网页，效果一样。
+---
+
+## v3 补帧（2026-11-20）：**局部编辑**，不要重新生成
+
+> 实测教训：10 张图是独立生成的，**任意两帧的角色位置/大小都不一致**（idle_1 头心在包围盒 50%，idle_2 在 44%），
+> 拼在一起播放会左右跳。所以补帧必须用**图生图/局部编辑**，以现有图为底，只改指定区域。
+
+### 需要补的只有 2 张
+
+| 输出文件 | 底图 | 只改什么 |
+|---|---|---|
+| `tools/emoji-src/idle_2.png` | `tools/emoji-src/idle_1.png` | **只把眼睛改成闭眼**（向下弧线），其余像素完全不变 |
+| `tools/emoji-src/speak_2.png` | `tools/emoji-src/idle_1.png` | **只把嘴改成张开的小椭圆**，其余像素完全不变 |
+
+### 要求（写进 prompt）
+
+```
+Use image editing on the provided base image. Do NOT regenerate the character.
+Keep EVERYTHING identical: same canvas (512x512), same transparent background,
+same character, same pose, same position, same scale, same colors, same outline.
+Change ONLY the specified small region. All other pixels must stay the same.
+```
+
+### 为什么不用给每个状态都补帧
+
+`listen / think / happy / touch / sleep / error` 是**互斥状态**，切换时整张换掉，位置差异看不出来；
+只有 **idle（眨眼）** 和 **speak（嘴动）** 是"同一状态内循环"，才需要帧间对齐。
+呼吸/弹跳已经由固件用缩放动画做了，不需要素材。
