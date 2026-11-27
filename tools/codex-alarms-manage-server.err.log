@@ -1,8 +1,0 @@
-2026-11-22 14:06:08,327 INFO app.db: sqlite ready: C:\Users\LENOVO\Desktop\deepseek-deskpet\tools\manage-qa\qa.db
-2026-11-22 14:06:08,403 INFO app.db: sqlite ready: C:\Users\LENOVO\Desktop\deepseek-deskpet\tools\manage-qa\qa.db
-2026-11-22 14:06:08,403 WARNING app.security: device auth: DISABLED (DESKPET_DEVICE_TOKEN is empty) - dev mode only
-2026-11-22 14:06:08,404 INFO app.main: 管理页 /manage 已启用；口令来源：DESKPET_ADMIN_TOKEN
-2026-11-22 14:06:08,404 INFO app.main: llm config: model=deepseek-flash intent_thinking=disabled answer_thinking=high
-2026-11-22 14:06:08,404 WARNING app.main: deepseek key: MISSING - ASR/TTS will fail with auth_failed
-2026-11-22 14:06:08,405 INFO app.main: dafeiyu-deskpet-backend 0.1.0 ready
-2026-11-22 14:06:08,405 INFO app.main: weather loop: no data (stale=True)

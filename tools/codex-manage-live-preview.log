@@ -1,6 +1,0 @@
-﻿Unauthenticated management API: 401
-Authenticated overview: 200; model=deepseek-flash; known_devices=2
-Token source: generated file
-stella: HTTP 200; WAV 126764 B; 24000 Hz / mono / 16 bit; actual 2.64 s; Edge decoded 2.64 s
-tide: HTTP 200; WAV 121004 B; 24000 Hz / mono / 16 bit; actual 2.52 s; Edge decoded 2.52 s
-PASS: real management preview for both voices and browser audio decoding; no profile or business data changed

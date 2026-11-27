@@ -1,9 +1,0 @@
-{"kind":"meta","scope":"windows_backend_process","interval_s":10.0,"duration_s":60.0,"max_samples":5000,"max_file_bytes":8388608}
-{"kind":"sample","error":"no_listener","at":"2026-11-26T20:48:46.040+08:00","elapsed_s":0.0}
-{"kind":"sample","error":"no_listener","at":"2026-11-26T20:48:56.041+08:00","elapsed_s":10.0}
-{"kind":"sample","error":"no_listener","at":"2026-11-26T20:49:06.042+08:00","elapsed_s":20.0}
-{"kind":"sample","error":"no_listener","at":"2026-11-26T20:49:16.044+08:00","elapsed_s":30.0}
-{"kind":"sample","error":"no_listener","at":"2026-11-26T20:49:26.044+08:00","elapsed_s":40.0}
-{"kind":"sample","error":"no_listener","at":"2026-11-26T20:49:36.045+08:00","elapsed_s":50.0}
-{"kind":"sample","error":"no_listener","at":"2026-11-26T20:49:46.046+08:00","elapsed_s":60.0}
-{"kind":"summary","reason":"completed","samples":7,"errors":7,"offline_samples":0,"process_changes":0,"missed_intervals":0,"elapsed_s":60.0,"observer_cpu_s":0.0}

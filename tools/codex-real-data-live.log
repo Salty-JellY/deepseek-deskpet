@@ -1,8 +1,0 @@
-﻿case 1: {'intent': 'query_weather', 'title': '', 'when': None, 'repeat': 'none', 'target': '', 'value': '', 'reply': '', 'query_date': '2026-11-22', 'query_scope': 'day', 'location': '武汉'}
-case 2: {'intent': 'query_weather', 'title': '', 'when': None, 'repeat': 'none', 'target': '', 'value': '', 'reply': '', 'query_date': '2026-11-23', 'query_scope': 'day', 'location': '北京'}
-case 3: {'intent': 'query_schedule', 'title': '', 'when': None, 'repeat': 'none', 'target': '', 'value': '', 'reply': '', 'query_date': '2026-11-21', 'query_scope': 'day', 'location': ''}
-case 4: {'intent': 'query_schedule', 'title': '', 'when': None, 'repeat': 'none', 'target': '', 'value': '', 'reply': '', 'query_date': '2026-11-22', 'query_scope': 'unsupported', 'location': ''}
-case 5: {'intent': 'control', 'title': '', 'when': None, 'repeat': 'none', 'target': 'volume', 'value': 'up', 'reply': '好的，音量调大', 'query_date': None, 'query_scope': 'day', 'location': ''}
-case 6: {'intent': 'chitchat', 'title': '', 'when': None, 'repeat': 'none', 'target': '', 'value': '', 'reply': '', 'query_date': None, 'query_scope': 'day', 'location': ''}
-PASS: real Flash classification, six calls; no business data or device changes
-PASS: real weather provider; first_date=2026-11-22; days=3; no cache write

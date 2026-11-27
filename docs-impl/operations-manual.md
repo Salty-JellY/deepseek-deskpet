@@ -202,7 +202,7 @@ idf.py -p COM3 flash monitor
 
 Ctrl+]退出monitor、释放COM3，再交给日志工具。不要同时开两个串口程序。Agent只提供代码/命令和分析，不替你烧写、复位、按键或拔插。当前不需要`erase-flash`，它会丢Wi-Fi、地址、主题和本地闹钟镜像。
 
-app来自`firmware/build/xiaozhi.bin`，assets来自`generated_assets.bin`，两者分区分别4,128,768 B与8,388,608 B；预算和最新实数见HANDOFF §7.23。固件git HEAD不是完整工作区快照，现有月历/待办改动仍在工作区；发布时要一起保存源码与产物散列，不能只记HEAD。
+app来自`firmware/build/xiaozhi.bin`，assets来自`generated_assets.bin`，两者分区分别4,128,768 B与8,388,608 B；预算和最新实数见HANDOFF §7.23。2026-11-27已统一根Git仓库，固件是普通目录，所有源码一起提交；迁移前固件历史保留在本机备份。发布时记录根仓库提交号、工作区是否干净和产物散列，详见[仓库迁移记录](repository-layout.md)。
 
 SD卡为FAT32，素材根目录`pet/<state>/pack.bin`与`index.json`，生成结果在`tools/sd-stage`。SD缺素材时回退assets。自定义主题目录另见上节；`/music/*.ogg`尚不能播放，不要照未来规划拷歌后当成硬件坏了。
 

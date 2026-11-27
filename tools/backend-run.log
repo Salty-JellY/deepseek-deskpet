@@ -1,9 +1,0 @@
-INFO:     127.0.0.1:51107 - "GET /health HTTP/1.1" 200 OK
-INFO:     192.168.6.147:54590 - "POST /xiaozhi/ota/ HTTP/1.1" 200 OK
-INFO:     192.168.6.147:64109 - "POST /xiaozhi/ota/ HTTP/1.1" 200 OK
-INFO:     127.0.0.1:51382 - "GET /api/v1/todos HTTP/1.1" 200 OK
-INFO:     192.168.6.147:62898 - "POST /xiaozhi/ota/ HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49350 - "GET /health HTTP/1.1" 200 OK
-INFO:     127.0.0.1:49350 - "GET /api/v1/devices HTTP/1.1" 200 OK
-INFO:     192.168.6.147:54845 - "POST /xiaozhi/ota/ HTTP/1.1" 200 OK
-INFO:     192.168.6.147:58546 - "POST /xiaozhi/ota/ HTTP/1.1" 200 OK

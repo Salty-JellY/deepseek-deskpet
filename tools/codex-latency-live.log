@@ -1,6 +1,0 @@
-﻿Synthetic input prepared; tts_ms=1781; audio_ms=3800
-{"answer_ms": 1906, "asr_ms": 2531, "decode_ms": 0, "device": "latency-probe-thinking-false", "downlink_ms": 14547, "encode_ms": 110, "first_audio_ms": 9422, "intent_ms": 1141, "outcome": "ok", "packets": 737, "prepare_ms": 0, "queue_ms": 0, "reply_chars": 74, "round": 1, "thinking": false, "total_ms": 23969, "trace": "16b48790", "tts_first_chunk_ms": 1500, "tts_ms": 3734, "wav_ms": 0}
-TTS time after first chunk (not a promised streaming improvement): 2234 ms
-{"answer_ms": 2094, "asr_ms": 2281, "decode_ms": 0, "device": "latency-probe-thinking-true", "downlink_ms": 11671, "encode_ms": 79, "first_audio_ms": 10235, "intent_ms": 1938, "outcome": "ok", "packets": 593, "prepare_ms": 0, "queue_ms": 0, "reply_chars": 62, "round": 1, "thinking": true, "total_ms": 21906, "trace": "4499389a", "tts_first_chunk_ms": 2562, "tts_ms": 3843, "wav_ms": 0}
-TTS time after first chunk (not a promised streaming improvement): 1281 ms
-PASS: two synthetic server-side rounds; no real device, user audio, profile or business changes

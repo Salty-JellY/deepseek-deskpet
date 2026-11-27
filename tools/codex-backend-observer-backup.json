@@ -1,9 +1,0 @@
-{
-  "backup": "backend\\data\\backups\\pre-backend-observer-20261126-3d0307ca.db",
-  "quick_check": "ok",
-  "counts": {
-    "todos": 1,
-    "alarms": 0,
-    "assistant_profiles": 1
-  }
-}

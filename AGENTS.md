@@ -8,13 +8,15 @@
 
 ```
 deepseek-deskpet/
-├── firmware/                  # ESP-IDF 固件（自己是 git 仓库）
-├── backend/                   # FastAPI 后端（未纳入 git）
-├── dafeiyu-deskpet-docs-v1/   # 产品/UI/技术/ADR 文档（契约，未纳入 git）
+├── firmware/                  # ESP-IDF 固件（普通目录，与根仓库统一管理）
+├── backend/                   # FastAPI 后端（源码纳入根仓库，私有配置/数据忽略）
+├── dafeiyu-deskpet-docs-v1/   # 产品/UI/技术/ADR 文档（契约，纳入根仓库）
 └── docs-impl/                 # 实现侧记录：交接、fork patches、素材 prompt
 ```
 
 ## 必读顺序
+
+2026-11-27已按负责人要求统一Git仓库。所有提交在项目根目录完成，不在firmware内重新git init；原固件历史与工作区备份在`.repo-backups/20261127-monorepo/`（不上传），详见`docs-impl/repository-layout.md`。旧段落里的固件HEAD是迁移前追溯信息，不是当前根仓库HEAD。
 
 1. `docs-impl/HANDOFF.md` —— 现状、模块地图、坑、待办
 2. `dafeiyu-deskpet-docs-v1/PROMPT.md` —— 产品定义与硬约束
