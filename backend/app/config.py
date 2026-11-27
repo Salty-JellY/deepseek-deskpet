@@ -5,6 +5,8 @@
   DESKPET_DB_PATH         SQLite 路径，默认 backend/data/deskpet.db
   DESKPET_DEEPSEEK_KEY    DeepSeek API Key（T4 起需要）
   DESKPET_DEEPSEEK_BASE   API 基址，默认 https://api.deepseek.com
+  DESKPET_DEEPSEEK_MODEL  分类与对话模型，默认 deepseek-flash
+  DESKPET_ADMIN_TOKEN     管理页口令；空则自动生成到 data/manage-token.txt
 
 `.env` 只是本地便捷方案（`KEY=VALUE` 一行一条，`#` 注释），不引入额外依赖；
 真实部署请用 systemd Environment= 或环境变量，不要把 key 落到镜像/仓库里。
@@ -58,9 +60,12 @@ def _env_path(name: str, default: Path) -> Path:
 @dataclass
 class Settings:
     device_token: str = ""
+    public_host: str = ""            # 回给设备的回连地址（host:port）；空=按请求 Host 推断
     db_path: Path = field(default_factory=lambda: BACKEND_ROOT / "data" / "deskpet.db")
     deepseek_api_key: str = ""
     deepseek_base_url: str = "https://api.deepseek.com"
+    deepseek_model: str = "deepseek-flash"
+    admin_token: str = ""
     hello_timeout_s: float = 10.0          # 上游要求 10s 内回 hello
     ctrl_ping_idle_s: float = 30.0         # 控制通道 30s 无 pong 设备会重连
 
@@ -77,6 +82,9 @@ class Settings:
             deepseek_base_url=os.environ.get(
                 "DESKPET_DEEPSEEK_BASE", "https://api.deepseek.com"
             ).rstrip("/"),
+            deepseek_model=os.environ.get("DESKPET_DEEPSEEK_MODEL", "deepseek-flash").strip() or "deepseek-flash",
+            admin_token=os.environ.get("DESKPET_ADMIN_TOKEN", "").strip(),
+            public_host=os.environ.get("DESKPET_PUBLIC_HOST", "").strip(),
         )
 
 

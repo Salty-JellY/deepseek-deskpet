@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import logging
+from contextlib import closing
 from datetime import datetime, timedelta
 from typing import Any
 
@@ -20,6 +21,7 @@ logger = logging.getLogger(__name__)
 API = "https://api.open-meteo.com/v1/forecast"
 LAT, LON = 30.5186, 114.4110
 CACHE_KEY = "wuhan"
+LOCATION_NAME = "武汉"
 CACHE_TTL = timedelta(minutes=15)
 
 # WMO weather code → 中文短句（只覆盖常见码，未知给"未知"）
@@ -105,7 +107,7 @@ def _at(daily: dict[str, Any], key: str, index: int) -> Any:
 
 
 def save_cache(payload: dict[str, Any]) -> None:
-    with connect() as conn:
+    with closing(connect()) as conn, conn:
         conn.execute(
             "INSERT INTO weather_cache(key, payload, fetched_at) VALUES(?,?,?)"
             " ON CONFLICT(key) DO UPDATE SET payload=excluded.payload, fetched_at=excluded.fetched_at",
@@ -114,14 +116,15 @@ def save_cache(payload: dict[str, Any]) -> None:
 
 
 def load_cache() -> dict[str, Any] | None:
-    with connect() as conn:
+    with closing(connect()) as conn:
         row = conn.execute(
             "SELECT payload FROM weather_cache WHERE key = ?", (CACHE_KEY,)
         ).fetchone()
     if row is None:
         return None
     try:
-        return json.loads(row["payload"])
+        payload = json.loads(row["payload"])
+        return payload if isinstance(payload, dict) else None
     except ValueError:
         return None
 
@@ -132,7 +135,9 @@ def cache_age() -> timedelta | None:
         return None
     try:
         fetched = datetime.fromisoformat(cached["fetched_at"])
-    except (KeyError, ValueError):
+        if fetched.tzinfo is None:
+            return None
+    except (KeyError, ValueError, TypeError):
         return None
     return _now() - fetched
 
@@ -143,7 +148,7 @@ async def refresh(force: bool = False) -> tuple[dict[str, Any] | None, bool]:
     stale=True 表示这次给的是旧数据（网络失败或从未成功过）。
     """
     age = cache_age()
-    if not force and age is not None and age < CACHE_TTL:
+    if not force and age is not None and timedelta(0) <= age < CACHE_TTL:
         return load_cache(), False
 
     try:
@@ -164,5 +169,5 @@ def get_cached_or_placeholder() -> tuple[dict[str, Any], bool]:
     if cached is None:
         return {"now": None, "today": None, "days": [], "fetched_at": None}, True
     age = cache_age()
-    stale = age is None or age > CACHE_TTL
+    stale = age is None or age < timedelta(0) or age >= CACHE_TTL
     return cached, stale

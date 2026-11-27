@@ -1,0 +1,76 @@
+{
+  "head": "d603685ee4c6367aa7610413cf252e09fdc18d25",
+  "app": {
+    "bytes": 3114928,
+    "capacity": 4128768,
+    "percent": 75.444
+  },
+  "assets": {
+    "bytes": 4004068,
+    "capacity": 8388608,
+    "percent": 47.732
+  },
+  "elf_sha256": "c7906fa100954097ae9c4662611f2c87aa93f822c2035c80220397f1bed1a40c",
+  "app_sha256": "693363768a762b7cb82381e4d5e15ca5677924733ed396dee0e0c658ef4c98de",
+  "assets_sha256": "0f96f034b37baa66e0eace8b25c46bbce0e4c8b135819aa3c91ee4807de35b2f",
+  "elf_objects": {
+    "UiTheme": 2084,
+    "SettingsPanel": 84,
+    "TodoDelivery": 28,
+    "CtrlUiOrder": 24,
+    "DafeiyuUi": 3476
+  },
+  "backend_tests": 361,
+  "native_tests": 26,
+  "hardware_verified": false,
+  "source_sha256": {
+    "firmware/main/ui/calendar_month.h": "da440bd1549c78bde13971d8b2f7ed15ca9bde30fff7e35aa4888ef7694edaa7",
+    "firmware/main/ui/ctrl_ui_order.h": "4ea2b5d104655d759b02a8cbeb2b840755dc2b055d9bd4660c0566ac16ab4289",
+    "firmware/main/ui/dafeiyu_ui.h": "dbca5c43404e85177131c2cf4f3069c58d5f839dd8e263b54a050f56357cbf81",
+    "firmware/main/ui/settings_panel.h": "3e968eece29d9ce964d00a0ac38772687e358debfb8f97715c6f2cae5308a00f",
+    "firmware/main/ui/theme_palette.h": "21dfc0f1464240c02c363b48601eae4a6ad87e18db1703c00efb7987f4fb688b",
+    "firmware/main/ui/todo_delivery.h": "521f9c5116a93d81b413bede45a8561da6d9f5782564e8c004d189be5ea3b147",
+    "firmware/main/ui/weather_view_data.h": "c96873d40ca525f8c5567708ac9012b8714f76429f1dc37a63ec567924012755",
+    "firmware/main/ui/dafeiyu_ui.cc": "ce0b15205ba8320a2630db95a1875a10e37b954e3847aa2ce2ed7923ebcd6a46",
+    "firmware/main/ui/ctrl_binding.cc": "c3b2c964cbd27949558a6f0c625e79c98ba867c3bfba15277a9cab3f7afa856d",
+    "firmware/main/app/fish_view.cc": "ba417d1a193c54bc7d2e375770fd1874a66080db9cd045ba316c135cf23a9dfc",
+    "firmware/scripts/tests/test_dafeiyu_theme_weather.py": "69f853ccc372be53317735b858f3f3748470f7e861d0d76ebf3478ab72c51dac",
+    "firmware/scripts/tests/test_dafeiyu_todo_delivery.py": "0d5523e8f3d384d01a827333abf4d2eb5d7d2c46f857ab17c736da60c1796834",
+    "tools/gen_fonts.py": "f928b1652ee2728e97f3a70926f7bfb0fbbda212cdd71b7554b83abeef39dad1",
+    "firmware/main/assets/extra/font_c1_44.bin": "b4857516015c677b769d85372979e9250eb701aac667cd8e7f8a90f000fc2eba",
+    "firmware/main/assets/extra/font_c2_30.bin": "62d44f5ec8a3bcced6ff8ec0918807000d2d43337d835449e117ea11645ca313",
+    "firmware/main/assets/extra/font_c3_22.bin": "26d9628a83d93aa6be25271130f62dd0cd7cf8f5f7edd713b315402a088d238c"
+  },
+  "docs_checked": [
+    "docs-impl/operations-manual.md",
+    "docs-impl/plan-audit-2026-11-26.md",
+    "docs-impl/themes-settings.md",
+    "docs-impl/todo-delivery-proposal.md",
+    "docs-impl/offline-cache-proposal.md",
+    "dafeiyu-deskpet-docs-v1/docs/adr/ADR-022-todo-delivery-feedback.md"
+  ],
+  "font_symbols": {
+    "fixed": 242,
+    "body": 3872,
+    "degree_symbol": true
+  },
+  "services": {
+    "listener": [
+      {
+        "LocalAddress": "0.0.0.0",
+        "LocalPort": 8000,
+        "OwningProcess": 37076
+      }
+    ],
+    "health": {
+      "status": "ok",
+      "devices_online": 1,
+      "uptime_s": 9783.3
+    },
+    "observer": {
+      "pid": 38064,
+      "created": "/Date(1795697680377)/",
+      "command": "\"D:\\Python312\\python.exe\" tools\\observe_backend.py --output tools\\backend-soak-20261126.jsonl "
+    }
+  }
+}

@@ -1,0 +1,81 @@
+--- a/main/ui/dafeiyu_ui.cc
++++ b/main/ui/dafeiyu_ui.cc
+@@ -16,6 +16,7 @@
+ #include "fish_view.h"
+ #include "ctrl_client.h"
+ #include "device_state.h"
++#include "night_display.h"
+ 
+ LV_FONT_DECLARE(font_d1_120);
+ LV_FONT_DECLARE(font_d2_96);
+@@ -763,12 +764,58 @@
+     }
+ }
+ 
+-void DafeiyuUi::OnRaiseTimer(lv_timer_t* t)
+-{
++void DafeiyuUi::OnRaiseTimer(lv_timer_t* t) {
+     auto* self = static_cast<DafeiyuUi*>(lv_timer_get_user_data(t));
+     if (self != nullptr && self->built_) {
++        self->UpdateNightDisplay();
++        if (dafeiyu::NightDisplay::GetInstance().blanked()) {
++            return;
++        }
+         self->RaiseAboveUpstream();
+     }
++}
++
++void DafeiyuUi::UpdateNightDisplay() {
++    auto& night = dafeiyu::NightDisplay::GetInstance();
++    if (!night.configured()) {
++        return;
++    }
++    // Contract is Asia/Shanghai, independently of a temporarily unset device TZ.
++    const time_t utc = time(nullptr);
++    const time_t local = utc + 8 * 60 * 60;
++    struct tm clock{};
++    gmtime_r(&local, &clock);
++    const int minute = clock.tm_year >= 120 ? clock.tm_hour * 60 + clock.tm_min : -1;
++    auto& app = Application::GetInstance();
++    const bool busy = app.GetDeviceState() != kDeviceStateIdle || app.IsPttRequested() ||
++                      !app.GetAudioService().IsIdle();
++    const auto changed =
++        night.Tick(minute, busy, static_cast<uint64_t>(esp_timer_get_time() / 1000));
++    if (changed == dafeiyu::NightDisplay::Change::kFailed) {
++        ESP_LOGW(TAG, "night display transition failed; retrying at most once/s");
++        return;
++    }
++    if (changed == dafeiyu::NightDisplay::Change::kNone) {
++        return;
++    }
++    const bool blanked = night.blanked();
++    touching_ = false;
++    last_todo_tap_idx_ = -1;
++    last_todo_tap_ms_ = 0;
++    FishView::GetInstance().SetSuspended(blanked);
++    if (blanked) {
++        lv_timer_pause(tick_timer_);
++    } else {
++        last_minute_ = -1;
++        last_interaction_ms_ = now_ms();
++        UpdateClock();
++        UpdateListeningDot();
++        UpdateFishState();
++        lv_timer_resume(tick_timer_);
++        lv_obj_invalidate(screen_);
++    }
++    ESP_LOGI(TAG, "night display: %s local=%02d:%02d busy=%d", blanked ? "off" : "on",
++             minute < 0 ? 0 : minute / 60, minute < 0 ? 0 : minute % 60, busy);
+ }
+ 
+ // ---------------- 触摸 / 手势 ----------------
+--- a/main/ui/dafeiyu_ui.h
++++ b/main/ui/dafeiyu_ui.h
+@@ -61,6 +61,7 @@
+     void UpdateDots();
+     void UpdateListeningDot();
+     void UpdateFishState();
++    void UpdateNightDisplay();
+ 
+     // 控制通道数据（JSON 由 CtrlClient 投递，经 lv_async_call 切到 LVGL 线程）
+     static void ApplyCtrlJsonAsync(void* arg);

@@ -1,0 +1,24 @@
+[
+  {
+    "description": "treehash per file",
+    "signed_content": {
+      "payload": "eyJpdGVtX2lkIjoiY2lkYm9ubnBqb3BhbW5oZmpkZ2ZjbWptbG1laGpuZWoiLCJpdGVtX3ZlcnNpb24iOiI0LjMuMCIsInByb3RvY29sX3ZlcnNpb24iOjEsImNvbnRlbnRfaGFzaGVzIjpbeyJmb3JtYXQiOiJ0cmVlaGFzaCIsImRpZ2VzdCI6InNoYTI1NiIsImJsb2NrX3NpemUiOjQwOTYsImhhc2hfYmxvY2tfc2l6ZSI6NDA5NiwiZmlsZXMiOlt7InBhdGgiOiJiYWNrZ3JvdW5kLmpzIiwicm9vdF9oYXNoIjoibDFnTmlienBXRkIwYmdLUGRsRC1kOUY5OFNOWE1BZ2dWeV9mWjBlTXN5NCJ9LHsicGF0aCI6ImNvbW1vbi5qcyIsInJvb3RfaGFzaCI6Il9Oc2tMUzBFZGxzemFGUXo5MnM1RmI2ZXdCNloxdmV6bTVaQUNpLW4taVEifSx7InBhdGgiOiJpbWcvMTYucG5nIiwicm9vdF9oYXNoIjoiRmMyOXVlX0VCTVdvQUZOUU1LTmlFTXR4dzZKMk5UV1dFYnEzYmV0Y2ZmMCJ9LHsicGF0aCI6ImltZy8zMi5wbmciLCJyb290X2hhc2giOiJTYjRSajhFb2FwcjJRbmN3Y1JjLWUwWXhxczdDWWM4VzNsVFdwQXlBek84In0seyJwYXRoIjoiaW1nLzQ4LnBuZyIsInJvb3RfaGFzaCI6IjNpZWJkRUFwTXE0RFZ4eE1mWDNyY0pBOFhJQ19IbVlIUFZCVWpJdU4wZXMifSx7InBhdGgiOiJpbWcvb2ZmLnBuZyIsInJvb3RfaGFzaCI6IjBkSTlCUC1LOG02bEdta0hNWjJRX0FZajYyUHpxQk1nMzdPeC1tNDN6TG8ifSx7InBhdGgiOiJtYW5pZmVzdC5qc29uIiwicm9vdF9oYXNoIjoidHAxRGtkWU9ZbktLaVdLWFNxRC1VOE1vNXozcGE2c0VJLVR1Mnp0MFRWOCJ9LHsicGF0aCI6Im9wdGlvbi5odG1sIiwicm9vdF9oYXNoIjoiUF85REZ6UjVqdWdzUTI3eFdYNk55bGM0VlpsOTRHeUNTeXZJSGxjdjNPVSJ9LHsicGF0aCI6Im9wdGlvbi5qcyIsInJvb3RfaGFzaCI6Im5sbmJCZ09aRS1XQ3U0UHFYeWtQQVhGei1Wa1BFUk9rMFR3YXE5RTR5VFEifSx7InBhdGgiOiJwb3B1cC5odG1sIiwicm9vdF9oYXNoIjoidVRGeFAzcjRsV20wRUJRamxPdkZCSEc0SjQyX1NOQ20wclRmMTREZ3VldyJ9LHsicGF0aCI6InBvcHVwLmpzIiwicm9vdF9oYXNoIjoiOGN5TUJzQjNjUlhkYjhLMFdDaHltd09BanpzTzFMNEYyQTZGWXhMMXVMRSJ9LHsicGF0aCI6InNpbXBsZS5taW4uY3NzIiwicm9vdF9oYXNoIjoicnM5ZjhPQkRqY3Bna2RzSUkzaVlZTnNkZU53ZU5sck8zc1g0TEpnNWdrSSJ9XX1dfQ",
+      "signatures": [
+        {
+          "header": {
+            "kid": "publisher"
+          },
+          "protected": "eyJhbGciOiJSUzI1NiJ9",
+          "signature": "SxwUjRl1OYo457Ormpud7Vlw-FeMGJkmTF7bGwj54Y9M_VDeXPZICKR4d9BMMWHLvuzDLQqgkc7ErJ4c4frDcycNZy5gHIHSgeJWHdrOM4RCRDwW4-mb94GPrwxthlpgkWDi6m4tPkGUJ2oLv5RbrQ2-3InIMcuxhEfbGsCBs3aS8TgyHtxkTz2tQmRL4Q_iZuV2b9Odi82KTBLXlzt2vZ1CZU-ORKFmdn7Ebfxd_WUbaiG8LrNTCrmR-Lvd8_WI5Qq5aB26XAHwtAH7t9WwojvGRfQMioMh9zZl_yo1TVSHZOHmDJAvOvFbWvJAhicRqdzIpkZNCVO4nqjFXIVrPA"
+        },
+        {
+          "header": {
+            "kid": "webstore"
+          },
+          "protected": "eyJhbGciOiJSUzI1NiJ9",
+          "signature": "YJsqRPGmQtpdCwilml6anhr9AbRRta9u3zJ7pyuTdchcQaRaCPv9qLxy8lGg777CB_AOYNMaxV53s5nvk6JjUuYGOFI_SSsX4LvAIux29eddOFGOUiowXuPDsPGHu3RqedLPl2h_cftjQeRv3xPKSUDNcGzcKxXYbkIlw9WrgpQmxuwaDKXUtbaqHo8tFSxhVi7h8UXRgDPlhnRQnpSWiuUnEsnHkdkxxRXasCzCbuAKofEGFKGRu6evYN0RxM8LZRnJMef74wl2raDXa926PfzxqLlaj637Xkr9-Q4cSH8YAGzIMJ8RTYK0RXj6srwupHRlMe12qXJ06eYwXDdoMg"
+        }
+      ]
+    }
+  }
+]

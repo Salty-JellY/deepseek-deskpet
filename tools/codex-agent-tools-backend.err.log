@@ -1,0 +1,40 @@
+INFO:     Started server process [12076]
+INFO:     Waiting for application startup.
+2026-11-22 11:48:32,110 INFO app.db: sqlite ready: C:\Users\LENOVO\Desktop\deepseek-deskpet\backend\data\deskpet.db
+2026-11-22 11:48:32,110 WARNING app.security: device auth: DISABLED (DESKPET_DEVICE_TOKEN is empty) - dev mode only
+2026-11-22 11:48:32,117 INFO app.main: π‹¿Ì“≥ /manage “—∆Ù”√£ªø⁄¡Ó¿¥‘¥£∫C:\Users\LENOVO\Desktop\deepseek-deskpet\backend\data\manage-token.txt
+2026-11-22 11:48:32,117 INFO app.main: llm config: model=deepseek-flash intent_thinking=disabled answer_thinking=high
+2026-11-22 11:48:32,118 INFO app.main: deepseek key: set (sk-fa9...fd2b)
+2026-11-22 11:48:32,118 INFO app.main: dafeiyu-deskpet-backend 0.1.0 ready
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-11-22 11:48:34,748 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 11:48:34,755 INFO app.weather: weather refreshed: “ı 15.2°„
+2026-11-22 11:48:34,755 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 12:03:38,886 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 12:03:38,902 INFO app.weather: weather refreshed: “ı 15.4°„
+2026-11-22 12:03:38,903 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 12:18:43,532 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 12:18:43,545 INFO app.weather: weather refreshed: “ı 15.6°„
+2026-11-22 12:18:43,545 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 12:33:47,335 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 12:33:47,342 INFO app.weather: weather refreshed: “ı 15.9°„
+2026-11-22 12:33:47,342 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 12:48:51,284 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 12:48:51,292 INFO app.weather: weather refreshed: “ı 16.1°„
+2026-11-22 12:48:51,292 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 13:03:53,930 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 13:03:53,938 INFO app.weather: weather refreshed: “ı 16.3°„
+2026-11-22 13:03:53,938 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 13:18:56,563 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 13:18:56,571 INFO app.weather: weather refreshed: “ı 16.4°„
+2026-11-22 13:18:56,571 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 13:33:59,458 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 13:33:59,467 INFO app.weather: weather refreshed: “ı 16.4°„
+2026-11-22 13:33:59,467 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 13:49:02,140 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 13:49:02,147 INFO app.weather: weather refreshed: “ı 16.4°„
+2026-11-22 13:49:02,147 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 14:04:04,667 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 14:04:04,674 INFO app.weather: weather refreshed: “ı 16.4°„
+2026-11-22 14:04:04,674 INFO app.main: weather loop: ok (stale=False)

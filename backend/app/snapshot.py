@@ -1,7 +1,7 @@
 """控制通道快照：重连后必须重发全量（ADR-002 §4.2）。
 
 数据来源：
-  - 待办：`todos.list_all()`（未完成按截止时间升序，已完成排最后）
+  - 待办：按截止时间取前 24 条，附完整总数/未完成数（ADR-009）
   - 日历：`calendar`（当月事件 + 今日摘要 + 有事件的日期）
   - 天气：`weather` 的 15 分钟缓存，过期或缺失标 stale=True
   - 闹钟：`alarms.snapshot()`（版本号单调递增）
@@ -18,6 +18,8 @@ from .llm import TZ
 
 logger = logging.getLogger(__name__)
 
+TODO_DISPLAY_LIMIT = 24
+
 
 def _today() -> str:
     return datetime.now(TZ).strftime("%Y-%m-%d")
@@ -27,21 +29,14 @@ def _month() -> str:
     return datetime.now(TZ).strftime("%Y-%m")
 
 
-def todo_items(device_id: str, limit: int = 6) -> list[dict]:
-    return [
-        {"id": item["id"], "title": item["title"], "due_at": item["due_at"],
-         "done": bool(item["done"])}
-        for item in todos.list_all(device_id, limit=limit)
-    ]
-
-
 def todo_count(device_id: str) -> int:
-    return sum(1 for item in todos.list_open(device_id, limit=200))
+    return todos.count_open(device_id)
 
 
-def prompt_text(device_id: str) -> str:
+def prompt_text(device_id: str, *, count: int | None = None) -> str:
     """主界面提示行（云端下发，24h 换一次；此处按当前数据生成）。"""
-    count = todo_count(device_id)
+    if count is None:
+        count = todo_count(device_id)
     events = len(calendar.list_day(device_id, _today()))
     if count and events:
         return f"今天 {count} 件事、{events} 个日程，别磨蹭哦"
@@ -58,17 +53,26 @@ def snapshot_messages(device_id: str) -> list[dict]:
     events = calendar.list_month(device_id, month)
     days = calendar.days_with_events(device_id, month)
     payload, stale = weather.get_cached_or_placeholder()
-    version, items = alarms.snapshot(device_id)
+    try:
+        version, items = alarms.snapshot(device_id)
+    except ValueError:
+        # An invalid legacy alarm must not take the four independent UI pages offline.
+        logger.exception("invalid alarm snapshot retained: device=%s", device_id)
+        version, items = None, []
+    todo_view = todos.display_snapshot(device_id, TODO_DISPLAY_LIMIT)
 
     messages = [
-        protocol.ui_prompt(prompt_text(device_id)),
-        protocol.ui_todo(todo_items(device_id), _today()),
+        protocol.ui_prompt(prompt_text(device_id, count=todo_view["open_count"])),
+        protocol.ui_todo(todo_view["items"], _today(), total=todo_view["total"],
+                         open_count=todo_view["open_count"]),
         protocol.ui_calendar(month, events, [{"date": d} for d in days]),
         protocol.ui_weather(payload, stale=stale),
-        protocol.alarm_sync(version, items),
     ]
+    if version is not None:
+        messages.append(protocol.alarm_sync(version, items))
     logger.info(
-        "snapshot: device=%s todos=%d events=%d weather_stale=%s alarms=%d v%d",
-        device_id, len(messages[1]["items"]), len(events), stale, len(items), version,
+        "snapshot: device=%s todos=%d/%d open=%d events=%d weather_stale=%s alarms=%d v%s",
+        device_id, len(todo_view["items"]), todo_view["total"], todo_view["open_count"],
+        len(events), stale, len(items), version,
     )
     return messages

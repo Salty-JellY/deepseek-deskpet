@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-11-22T11:50:06.250853+08:00",
+  "backup": "C:\\Users\\LENOVO\\Desktop\\deepseek-deskpet\\backend\\data\\backups\\pre-agent-tools-20261122-114829.db",
+  "before": {
+    "todos": 12,
+    "assistant_profiles": 1
+  },
+  "after": {
+    "todos": 12,
+    "assistant_profiles": 1
+  },
+  "database_check": "ok",
+  "health": {
+    "status": "ok",
+    "service": "dafeiyu-deskpet-backend",
+    "version": "0.1.0",
+    "uptime_s": 94.3,
+    "auth_enabled": false,
+    "deepseek_key": true,
+    "devices_online": 0
+  }
+}

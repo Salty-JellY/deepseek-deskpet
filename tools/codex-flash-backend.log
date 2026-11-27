@@ -1,0 +1,4 @@
+INFO:     127.0.0.1:56153 - "GET /health HTTP/1.1" 200 OK
+INFO:     192.168.6.147:61614 - "POST /xiaozhi/ota/ HTTP/1.1" 200 OK
+INFO:     192.168.6.147:63163 - "POST /xiaozhi/ota/ HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53328 - "GET / HTTP/1.0" 404 Not Found

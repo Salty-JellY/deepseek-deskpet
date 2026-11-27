@@ -65,7 +65,7 @@
 | type | 字段 | 说明 |
 |---|---|---|
 | `pong` | `ts` | 回 ping |
-| `ui.todo` | `date`, `items[]` | 待办快照（全量，非增量） |
+| `ui.todo` | `date`, `items[]`, `total?`, `open_count?` | 完整替换显示窗口，最多 24 条 + 全部计数；见 ADR-009 |
 | `ui.calendar` | `month`, `events[]`, `days[]` | 月视图 + 当日摘要 |
 | `ui.weather` | `now`, `today`, `days[]`, `stale` | 天气 + 是否过期 |
 | `ui.prompt` | `text` | 主界面提示行 |
@@ -79,9 +79,13 @@
 
 **`alarm.sync` 的 version**：按设备单调递增，与 alarms 变更在同一事务内 +1；设备以「收到的 version ≠ 本地 ver」为写入条件（不是只认大于），重连后服务端无条件补发全量快照。完整语义见 [ADR-004](ADR-004-alarm-and-power-ownership.md) §4.1。
 
+**`ui.todo` 的容量（2026-11-21 补充）**：设备最多显示 24 条，后端保留全部；`total/open_count` 为完整计数。重连完整替换显示窗口及计数，不传入无界列表；兼容性与详细字段见 [ADR-009](ADR-009-bounded-todo-display.md)。
+
 **重连**：指数退避 1→2→4→8→15→30s（上限 30s）。重连成功后服务端必须重发**全量快照**（`ui.todo`/`ui.calendar`/`ui.weather`/`ui.prompt`/`alarm.sync`），不做增量补偿。
 
 **心跳**：设备 20s 发 `ping`，30s 未收 `pong` 即主动断开重连。控制通道**不设**上游那种 120s 静默超时（服务端可以主动发消息）。
+
+**连接执行与资源上限（2026-11-21 补充）**：使用一个固定 4 KiB 栈任务与 4×256 B 非阻塞发送队列；所有者统一回收连接，断线不重放旧操作。hello 在 Connect 成功返回后发送，匹配的 pong 才刷新超时。停止、代次隔离与实际预算见 [ADR-010](ADR-010-control-channel-owner.md)。
 
 ### 4.3 音频通道（照抄上游，不新增字段）
 
@@ -89,6 +93,8 @@
 - 设备发 `listen{state:"start",mode:"manual"}` 开始，`listen{state:"stop"}` 结束。
 - 服务端发 `tts{state:"start"}` → 二进制 Opus 包 → `tts{state:"stop"}`。
 - 二进制帧统一用 **version 3**（4 字节头，`type=0` 表示 Opus），在配网页把 `websocket/version` 写 3。选 3 的理由：头更短、无 32 位时间戳（本项目用不到服务端 AEC）。
+
+音频轮次与取消语义补充见 [ADR-012](ADR-012-audio-round-ownership.md)：同一轮 stop 只消费一次，start/abort/断线取消并等待旧任务，各轮数据与取消位独立；不增加线上字段。
 
 ### 4.4 错误码（控制通道 `error.code`）
 

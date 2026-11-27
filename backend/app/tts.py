@@ -19,6 +19,7 @@ from collections.abc import AsyncIterator
 import httpx
 
 from .config import AUDIO_DOWN_RATE, settings
+from . import latency
 from .protocol import ErrorCode
 
 logger = logging.getLogger(__name__)
@@ -108,8 +109,12 @@ async def stream_pcm(
                     )
                 elif params:
                     logger.debug("tts content-type: %s", content_type)
+                first_chunk = True
                 async for chunk in resp.aiter_bytes(CHUNK):
                     if chunk:
+                        if first_chunk:
+                            latency.first_tts_chunk()
+                            first_chunk = False
                         yield chunk
     except httpx.TimeoutException as exc:
         raise TtsError(ErrorCode.UPSTREAM_TIMEOUT, f"tts timeout: {exc}") from exc

@@ -99,3 +99,49 @@ def test_ctrl_requires_hello_first(client):
         # 第一条不是 hello → 服务端回 error 并断开
         msg = ws.receive_json()
         assert msg["type"] == "error"
+def test_audio_accepts_device_id_from_header(client):
+    """上游固件不带查询参数，用 Device-Id 请求头标识设备（真机实测 2026-11-21）。"""
+    with client.websocket_connect("/ws", headers={"Device-Id": "44:bd:8d:79:b2:08"}) as ws:
+        ws.send_json(DEVICE_HELLO)
+        hello = ws.receive_json()
+        assert hello["type"] == "hello"
+        assert hello["session_id"]
+        assert hello["audio_params"]["sample_rate"] == 24000
+
+def test_ctrl_todo_set_writes_truth_and_pushes_ui(client):
+    """设备双击勾选 → 控制通道 todo.set → 真源更新 + 推回 ui.todo（勾选不被快照冲掉）。"""
+    from app import todos
+
+    device = "dev-ctrl-todo"
+    item = todos.add(device, "买牛奶", "2026-11-21T18:30:00+08:00")
+    with client.websocket_connect(
+        f"/api/v1/device/ctrl?device_id={device}"
+    ) as ws:
+        ws.send_json({"type": "hello", "fw": "test", "board": "b", "caps": ["todo"], "tz": "Asia/Shanghai"})
+        # 首屏快照
+        for _ in range(5):
+            ws.receive_json()
+        ws.send_json({"type": "todo.set", "id": item["id"], "done": True})
+        pushed = []
+        for _ in range(4):
+            msg = ws.receive_json()
+            pushed.append(msg)
+            if msg["type"] == "ui.todo":
+                break
+        ui_todo = next(m for m in pushed if m["type"] == "ui.todo")
+        row = next(r for r in ui_todo["items"] if r["id"] == item["id"])
+        assert row["done"] is True, "服务端真源必须已勾选"
+    assert todos.get(device, item["id"])["done"] == 1
+
+
+def test_ctrl_todo_set_rejects_bad_payload(client):
+    device = "dev-ctrl-bad"
+    with client.websocket_connect(f"/api/v1/device/ctrl?device_id={device}") as ws:
+        ws.send_json({"type": "hello", "fw": "t", "board": "b", "caps": [], "tz": "Asia/Shanghai"})
+        for _ in range(5):
+            ws.receive_json()
+        ws.send_json({"type": "todo.set", "id": "oops", "done": "yes"})
+        # 不应崩溃；连接仍可用（发 ping 能收到 pong）
+        ws.send_json({"type": "ping", "ts": 7})
+        pong = ws.receive_json()
+        assert pong["type"] == "pong"

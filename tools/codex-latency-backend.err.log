@@ -1,0 +1,41 @@
+INFO:     Started server process [27428]
+INFO:     Waiting for application startup.
+2026-11-22 02:30:44,317 INFO app.db: sqlite ready: C:\Users\LENOVO\Desktop\deepseek-deskpet\backend\data\deskpet.db
+2026-11-22 02:30:44,318 WARNING app.security: device auth: DISABLED (DESKPET_DEVICE_TOKEN is empty) - dev mode only
+2026-11-22 02:30:44,319 INFO app.main: 管理页 /manage 已启用；口令来源：C:\Users\LENOVO\Desktop\deepseek-deskpet\backend\data\manage-token.txt
+2026-11-22 02:30:44,319 INFO app.main: llm config: model=deepseek-flash intent_thinking=disabled answer_thinking=high
+2026-11-22 02:30:44,319 INFO app.main: deepseek key: set (sk-fa9...fd2b)
+2026-11-22 02:30:44,319 INFO app.main: dafeiyu-deskpet-backend 0.1.0 ready
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-11-22 02:30:47,400 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 02:30:47,407 INFO app.weather: weather refreshed: 晴 9.0°
+2026-11-22 02:30:47,407 INFO app.main: weather loop: ok (stale=False)
+2026-11-22 02:31:58,906 INFO app.main: ota bootstrap: device=44:bd:8d:79:b2:08 client=7e49907f-c659-4dd5-ae96-85fb37c45b55 act_ver=1
+INFO:     192.168.6.147:54924 - "WebSocket /api/v1/device/ctrl?device_id=44:bd:8d:79:b2:08" [accepted]
+INFO:     connection open
+2026-11-22 02:32:00,267 INFO app.ctrl: ctrl online: device=44:bd:8d:79:b2:08 fw=2.5.2 board=esp32-s3-touch-amoled-2.16 caps=['todo', 'weather', 'calendar', 'alarm', 'ptt'] tz=Asia/Shanghai
+2026-11-22 02:32:00,288 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=12/12 open=1 events=0 weather_stale=False alarms=0 v2
+INFO:     192.168.6.147:54925 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-22 02:32:03,013 INFO app.ws: audio hello: device=44:bd:8d:79:b2:08 version=3 device_audio={'format': 'opus', 'sample_rate': 16000, 'channels': 1, 'frame_duration': 60} -> server=24000/20ms
+2026-11-22 02:32:03,089 INFO app.ws: device 44:bd:8d:79:b2:08: listen start round=1 (mode=manual)
+2026-11-22 02:32:06,615 INFO app.ws: device 44:bd:8d:79:b2:08: listen stop round=1, received 53 packets / 7652 bytes (~3180 ms)
+2026-11-22 02:32:09,255 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/asr "HTTP/1.1 200 OK"
+2026-11-22 02:32:09,257 INFO app.asr: asr ok: 12 chars, duration_ms=3173
+2026-11-22 02:32:10,921 INFO httpx: HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-22 02:32:11,342 INFO app.llm: llm intent: model=deepseek-flash elapsed_ms=2078 input_tokens=1016 output_tokens=36 finish=tool_calls
+2026-11-22 02:32:11,342 INFO app.llm: intent: chitchat ({'intent': 'chitchat', 'title': '', 'when': None, 'repeat': 'none', 'target': '', 'value': '', 'reply': '', 'query_date': None, 'query_scope': 'day', 'location': ''})
+2026-11-22 02:32:12,486 INFO httpx: HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-22 02:32:14,863 INFO app.llm: llm answer: model=deepseek-flash elapsed_ms=3515 input_tokens=903 output_tokens=299 finish=stop
+2026-11-22 02:32:17,483 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-22 02:32:25,940 INFO app.latency: voice first_audio: {"trace": "087685eb", "device": "44:bd:8d:79:b2:08", "round": 1, "first_audio_ms": 19328}
+2026-11-22 02:33:23,603 INFO app.streamer: downlink paced: sent=2893 frame_ms=20 burst=10 elapsed=57.67s
+2026-11-22 02:33:23,603 INFO app.ws: device 44:bd:8d:79:b2:08: downlink 2893/2893 packets (57860 ms) cancelled=False
+2026-11-22 02:33:23,606 INFO app.latency: voice timing: {"answer_ms": 3516, "asr_ms": 2437, "decode_ms": 110, "device": "44:bd:8d:79:b2:08", "downlink_ms": 57672, "encode_ms": 359, "first_audio_ms": 19328, "intent_ms": 2078, "outcome": "ok", "prepare_ms": 0, "queue_ms": 109, "round": 1, "total_ms": 77000, "trace": "087685eb", "tts_first_chunk_ms": 2625, "tts_ms": 10719, "wav_ms": 0}
+2026-11-22 02:33:23,608 INFO app.ws: pipeline done: device=44:bd:8d:79:b2:08 round=1 intent=chitchat reply='哼，主人总算想起本鲸了……咳，听好了啊。本鲸是住在你电脑里的' packets=2893 error=None
+2026-11-22 02:34:23,038 INFO app.ws: audio session closed: device=44:bd:8d:79:b2:08 sid=2ffa8c9d5caf4f8bbf77e7c7f50e4f88 packets=53 bytes=7652 est_ms=3180
+2026-11-22 02:34:40,287 INFO app.ctrl: ctrl offline: device=44:bd:8d:79:b2:08
+2026-11-22 02:45:49,960 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 02:45:49,968 INFO app.weather: weather refreshed: 晴 8.9°
+2026-11-22 02:45:49,968 INFO app.main: weather loop: ok (stale=False)

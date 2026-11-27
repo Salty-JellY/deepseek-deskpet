@@ -60,6 +60,7 @@ config USE_DEVICE_AEC
    目的：同类"符号被依赖静默丢弃"的问题以后必须在 CI 里暴露，而不是靠人眼看 sdkconfig。
 3. **保持 `CONFIG_USE_SERVER_AEC=n`**（与设备 AEC 互斥，同时开会 `#error`）。
 4. **PTT 不受影响**：PTT 走 `manual` 模式；只有 `ToggleChatState()` 走默认模式（AEC 开启后默认变 `realtime`）。两者并存时以 PTT 状态机为准。
+   2026-11-21：本板按 [ADR-011](ADR-011-manual-ptt-policy.md) 关闭 BOOT 自动对话入口和唤醒词；PTT 使用独立可取消接口，AEC 保留。其他板型的上游默认模式不改。
 5. **回退开关**：NVS/维护菜单保留 `aec/enabled`，关掉即等价方案 B；产品文案随之降级，不改代码。
 
 ## 5. 后果

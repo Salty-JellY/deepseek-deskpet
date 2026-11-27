@@ -1,0 +1,30 @@
+INFO:     127.0.0.1:50702 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50702 - "GET /manage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52711 - "GET /api/manage/overview HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:52711 - "GET /api/manage/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52711 - "POST /api/manage/voice-preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52711 - "POST /api/manage/voice-preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60348 - "GET /api/manage/overview HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:60348 - "GET /api/manage/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60348 - "POST /api/manage/voice-preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57517 - "GET /manage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57517 - "GET /manage/manage.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57517 - "GET /manage/manage.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57517 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60348 - "POST /api/manage/voice-preview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57517 - "GET /manage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57517 - "GET /manage/manage.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57517 - "GET /manage/manage.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58821 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64411 - "GET /manage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64411 - "GET /manage/manage.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59874 - "GET /manage/manage.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59874 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:59874 - "GET /manage/manage.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58173 - "GET / HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58173 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58173 - "GET /manage HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58173 - "GET /manage/manage.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64400 - "GET /manage/manage.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53428 - "GET /api/manage/overview HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53428 - "GET /api/manage/profile?device_id=44%3Abd%3A8d%3A79%3Ab2%3A08 HTTP/1.1" 200 OK

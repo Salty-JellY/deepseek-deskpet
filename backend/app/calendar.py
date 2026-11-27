@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import logging
 import re
+from contextlib import closing
+from datetime import date
 from datetime import datetime, timedelta
 from typing import Any, Iterable
 
@@ -27,7 +29,7 @@ def add_event(
 ) -> dict[str, Any]:
     if not title.strip():
         raise ValueError("title must not be empty")
-    with connect() as conn:
+    with closing(connect()) as conn, conn:
         cur = conn.execute(
             "INSERT INTO events(device_id, title, start_at, end_at, all_day, rrule)"
             " VALUES(?,?,?,?,?,?)",
@@ -38,7 +40,7 @@ def add_event(
 
 
 def get(device_id: str, event_id: int) -> dict[str, Any]:
-    with connect() as conn:
+    with closing(connect()) as conn:
         row = conn.execute(
             "SELECT id, title, start_at, end_at, all_day, rrule FROM events"
             " WHERE device_id = ? AND id = ?",
@@ -51,7 +53,7 @@ def get(device_id: str, event_id: int) -> dict[str, Any]:
 
 def list_day(device_id: str, date: str) -> list[dict[str, Any]]:
     """date 形如 2026-11-19。"""
-    with connect() as conn:
+    with closing(connect()) as conn:
         rows = conn.execute(
             "SELECT id, title, start_at, end_at, all_day FROM events"
             " WHERE device_id = ? AND substr(start_at, 1, 10) = ?"
@@ -61,9 +63,28 @@ def list_day(device_id: str, date: str) -> list[dict[str, Any]]:
     return [dict(r) for r in rows]
 
 
+def day_snapshot(device_id: str, day: date) -> dict[str, Any]:
+    """完整计数、最多三个详情；单个读事务，不展开 RRULE，涵盖跨日重叠。"""
+    value = day.isoformat()
+    midnight = value + "T00:00:00+08:00"
+    where = "device_id=? AND substr(start_at,1,10)<=? AND (substr(start_at,1,10)=? OR end_at>?)"
+    args = (device_id, value, value, midnight)
+    with closing(connect()) as conn, conn:
+        conn.execute("BEGIN")
+        total = conn.execute("SELECT COUNT(*) FROM events WHERE " + where, args).fetchone()[0]
+        items = conn.execute(
+            "SELECT title,start_at,end_at,all_day FROM events WHERE " + where
+            + " ORDER BY all_day DESC,start_at,id LIMIT 3", args,
+        ).fetchall()
+        repeating = conn.execute(
+            "SELECT 1 FROM events WHERE device_id=? AND rrule IS NOT NULL AND rrule<>'' LIMIT 1", (device_id,),
+        ).fetchone() is not None
+    return {"total": total, "items": [dict(row) for row in items], "has_recurrence": repeating}
+
+
 def list_month(device_id: str, month: str) -> list[dict[str, Any]]:
     """month 形如 2026-11。"""
-    with connect() as conn:
+    with closing(connect()) as conn:
         rows = conn.execute(
             "SELECT id, title, start_at, end_at, all_day FROM events"
             " WHERE device_id = ? AND substr(start_at, 1, 7) = ?"
@@ -79,7 +100,7 @@ def days_with_events(device_id: str, month: str) -> list[str]:
 
 
 def delete_event(device_id: str, event_id: int) -> bool:
-    with connect() as conn:
+    with closing(connect()) as conn, conn:
         cur = conn.execute(
             "DELETE FROM events WHERE device_id = ? AND id = ?", (device_id, event_id)
         )
@@ -172,7 +193,7 @@ def import_ics(device_id: str, text: str) -> int:
         start_at = ev.get("start_at")
         if not title or not start_at:
             continue
-        with connect() as conn:
+        with closing(connect()) as conn, conn:
             exists = conn.execute(
                 "SELECT 1 FROM events WHERE device_id = ? AND title = ? AND start_at = ?",
                 (device_id, title, start_at),

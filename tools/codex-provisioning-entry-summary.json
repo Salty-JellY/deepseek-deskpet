@@ -1,0 +1,28 @@
+{
+  "head": "d603685ee4c6367aa7610413cf252e09fdc18d25",
+  "app_bytes": 3103792,
+  "ota_bytes": 4128768,
+  "app_percent": 75.175,
+  "app_delta_bytes": 832,
+  "assets_bytes": 4009384,
+  "assets_partition_bytes": 8388608,
+  "assets_percent": 47.796,
+  "elf_sha256": "7ce98c5535b98840e7bbca21eb3c976fa62089d550296abab08049fb7266b639",
+  "backend_passed": 326,
+  "native_passed": 20,
+  "host_total": 130,
+  "host_known_environment_errors": 12,
+  "source_sha256": {
+    "main/app/boot_provisioning.h": "81761fb298522eeb020079a4535ad2faf7b085d3eab9e676858a32eb5eb8762b",
+    "main/boards/common/wifi_board.h": "56e4e8ba04c1aa474869c0e2a991674e2ac6aa62a10fa1c34a55b46458f27092",
+    "main/boards/common/wifi_board.cc": "b085fce3c9145392164b2841b206b8c25ea3683756bb61cd72c28af6f4be7ef8",
+    "main/boards/waveshare/esp32-s3-touch-amoled-2.16/esp32-s3-touch-amoled-2.16.cc": "62f80db3fe89c147c697bf57ab4f89901ec65da49dd943595cce79976c9a4396",
+    "main/ui/ctrl_binding.cc": "2fc7deeb2b8fdee954a18d4d26f5388868e9d2ab4a2c3b399e028173066b7312",
+    "main/ui/dafeiyu_ui.cc": "8f5206fcc3b96bfad20ee66ad3b87159871126394cd4b4d95615ee22c5fc8854",
+    "main/ui/dafeiyu_ui.h": "1ce7208ec11b200b300a5d079137b1c7bcce79a249c15bfbb045fb86e0b3c8b6",
+    "main/ui/calendar_month.h": "da440bd1549c78bde13971d8b2f7ed15ca9bde30fff7e35aa4888ef7694edaa7"
+  },
+  "c3_common_cross_compile": "passed",
+  "c3_full_build": "blocked_by_existing_sd_and_font_target_assumptions",
+  "c3_baseline_failure_reproduced": true
+}

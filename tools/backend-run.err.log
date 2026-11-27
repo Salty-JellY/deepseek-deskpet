@@ -1,0 +1,142 @@
+INFO:     Started server process [33104]
+INFO:     Waiting for application startup.
+2026-11-21 13:41:14,707 INFO app.db: sqlite ready: C:\Users\LENOVO\Desktop\deepseek-deskpet\backend\data\deskpet.db
+2026-11-21 13:41:14,707 WARNING app.security: device auth: DISABLED (DESKPET_DEVICE_TOKEN is empty) - dev mode only
+2026-11-21 13:41:14,708 INFO app.main: deepseek key: set (sk-fa9...fd2b)
+2026-11-21 13:41:14,708 INFO app.main: dafeiyu-deskpet-backend 0.1.0 ready
+2026-11-21 13:41:14,710 INFO app.main: weather loop: ok (stale=False)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     192.168.6.147:65464 - "WebSocket /api/v1/device/ctrl?device_id=44:bd:8d:79:b2:08" [accepted]
+INFO:     connection open
+2026-11-21 13:41:15,933 INFO app.ctrl: ctrl online: device=44:bd:8d:79:b2:08 fw=2.5.2 board=esp32-s3-touch-amoled-2.16 caps=['todo', 'weather', 'calendar', 'alarm', 'ptt'] tz=Asia/Shanghai
+2026-11-21 13:41:15,950 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 13:46:25,272 INFO app.main: ota bootstrap: device=44:bd:8d:79:b2:08 client=7e49907f-c659-4dd5-ae96-85fb37c45b55 act_ver=1
+INFO:     192.168.6.147:54591 - "WebSocket /api/v1/device/ctrl?device_id=44:bd:8d:79:b2:08" [accepted]
+INFO:     connection open
+2026-11-21 13:46:25,957 INFO app.hub: device 44:bd:8d:79:b2:08: replacing previous control channel
+2026-11-21 13:46:25,958 INFO app.ctrl: ctrl online: device=44:bd:8d:79:b2:08 fw=2.5.2 board=esp32-s3-touch-amoled-2.16 caps=['todo', 'weather', 'calendar', 'alarm', 'ptt'] tz=Asia/Shanghai
+2026-11-21 13:46:25,971 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 13:46:25,972 INFO app.ctrl: ctrl offline: device=44:bd:8d:79:b2:08
+2026-11-21 13:47:04,608 INFO app.main: ota bootstrap: device=44:bd:8d:79:b2:08 client=7e49907f-c659-4dd5-ae96-85fb37c45b55 act_ver=1
+2026-11-21 13:47:04,946 INFO app.ctrl: ctrl offline: device=44:bd:8d:79:b2:08
+INFO:     192.168.6.147:64110 - "WebSocket /api/v1/device/ctrl?device_id=44:bd:8d:79:b2:08" [accepted]
+INFO:     connection open
+2026-11-21 13:47:05,158 INFO app.ctrl: ctrl online: device=44:bd:8d:79:b2:08 fw=2.5.2 board=esp32-s3-touch-amoled-2.16 caps=['todo', 'weather', 'calendar', 'alarm', 'ptt'] tz=Asia/Shanghai
+2026-11-21 13:47:05,174 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 13:47:14,415 INFO app.todos: todo set_done: device=44:bd:8d:79:b2:08 id=8 done=True
+2026-11-21 13:47:14,452 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 13:47:14,459 INFO app.ctrl: device 44:bd:8d:79:b2:08: todo.set id=8 done=True -> pushed ui.todo
+2026-11-21 13:47:15,313 INFO app.todos: todo set_done: device=44:bd:8d:79:b2:08 id=4 done=True
+2026-11-21 13:47:15,349 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 13:47:15,350 INFO app.ctrl: device 44:bd:8d:79:b2:08: todo.set id=4 done=True -> pushed ui.todo
+2026-11-21 13:47:17,505 INFO app.todos: todo set_done: device=44:bd:8d:79:b2:08 id=9 done=True
+2026-11-21 13:47:17,542 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 13:47:17,543 INFO app.ctrl: device 44:bd:8d:79:b2:08: todo.set id=9 done=True -> pushed ui.todo
+INFO:     192.168.6.147:64111 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-21 13:47:22,641 INFO app.ws: audio hello: device=44:bd:8d:79:b2:08 version=3 device_audio={'format': 'opus', 'sample_rate': 16000, 'channels': 1, 'frame_duration': 60} -> server=24000/20ms
+2026-11-21 13:47:22,661 INFO app.ws: device 44:bd:8d:79:b2:08: listen start (mode=manual)
+2026-11-21 13:47:32,560 INFO app.ws: device 44:bd:8d:79:b2:08: listen stop, received 163 packets / 23676 bytes (~9780 ms)
+2026-11-21 13:47:36,720 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/asr "HTTP/1.1 200 OK"
+2026-11-21 13:47:36,722 INFO app.asr: asr ok: 24 chars, duration_ms=9773
+2026-11-21 13:47:39,808 INFO httpx: HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-21 13:47:40,363 INFO app.llm: intent: todo_add ({'intent': 'todo_add', 'title': '教硬件综合训练实验报告', 'when': '2026-11-21T23:00:00+08:00', 'repeat': 'none', 'target': '', 'value': '', 'reply': '好，今晚11点提醒你'})
+2026-11-21 13:47:40,370 INFO app.todos: todo add: device=44:bd:8d:79:b2:08 id=10 title='教硬件综合训练实验报告' due=2026-11-21T23:00:00+08:00
+2026-11-21 13:47:40,412 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 13:47:44,393 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-21 13:47:46,701 INFO app.streamer: downlink paced: sent=119 frame_ms=20 burst=10 elapsed=2.17s
+2026-11-21 13:47:46,701 INFO app.ws: device 44:bd:8d:79:b2:08: downlink 119/119 packets (2380 ms) cancelled=False
+2026-11-21 13:47:46,702 INFO app.ws: pipeline done: device=44:bd:8d:79:b2:08 intent=todo_add reply='好，今晚11点提醒你' packets=119 error=None
+2026-11-21 13:48:01,502 INFO app.ws: device 44:bd:8d:79:b2:08: listen start (mode=manual)
+2026-11-21 13:48:07,342 INFO app.ws: device 44:bd:8d:79:b2:08: listen stop, received 96 packets / 13963 bytes (~5760 ms)
+2026-11-21 13:48:10,683 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/asr "HTTP/1.1 200 OK"
+2026-11-21 13:48:10,685 INFO app.asr: asr ok: 17 chars, duration_ms=5753
+2026-11-21 13:48:13,726 INFO httpx: HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-21 13:48:14,447 INFO app.llm: intent: chitchat ({'intent': 'chitchat', 'title': '', 'when': None, 'repeat': 'none', 'target': '', 'value': '', 'reply': '明白，是交实验报告，我记下了'})
+2026-11-21 13:48:18,521 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-21 13:48:22,897 INFO app.streamer: downlink paced: sent=197 frame_ms=20 burst=10 elapsed=3.74s
+2026-11-21 13:48:22,897 INFO app.ws: device 44:bd:8d:79:b2:08: downlink 197/197 packets (3940 ms) cancelled=False
+2026-11-21 13:48:22,898 INFO app.ws: pipeline done: device=44:bd:8d:79:b2:08 intent=chitchat reply='明白，是交实验报告，我记下了' packets=197 error=None
+2026-11-21 13:48:32,769 INFO app.todos: todo set_done: device=44:bd:8d:79:b2:08 id=10 done=True
+2026-11-21 13:48:32,791 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 13:48:32,791 INFO app.ctrl: device 44:bd:8d:79:b2:08: todo.set id=10 done=True -> pushed ui.todo
+2026-11-21 13:48:33,092 INFO app.todos: todo set_done: device=44:bd:8d:79:b2:08 id=10 done=False
+2026-11-21 13:48:33,138 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 13:48:33,139 INFO app.ctrl: device 44:bd:8d:79:b2:08: todo.set id=10 done=False -> pushed ui.todo
+2026-11-21 13:48:35,480 INFO app.ws: device 44:bd:8d:79:b2:08: listen start (mode=manual)
+2026-11-21 13:48:38,736 INFO app.ws: device 44:bd:8d:79:b2:08: listen stop, received 52 packets / 7663 bytes (~3120 ms)
+2026-11-21 13:48:42,653 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/asr "HTTP/1.1 200 OK"
+2026-11-21 13:48:42,654 INFO app.asr: asr ok: 9 chars, duration_ms=3113
+2026-11-21 13:48:45,470 INFO httpx: HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-21 13:48:46,384 INFO app.llm: intent: chitchat ({'intent': 'chitchat', 'title': '', 'when': None, 'repeat': 'none', 'target': '', 'value': '', 'reply': '我是大肥鱼，桌面时钟小助手～'})
+2026-11-21 13:48:50,073 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-21 13:48:53,990 INFO app.streamer: downlink paced: sent=157 frame_ms=20 burst=10 elapsed=2.95s
+2026-11-21 13:48:53,990 INFO app.ws: device 44:bd:8d:79:b2:08: downlink 157/157 packets (3140 ms) cancelled=False
+2026-11-21 13:48:53,991 INFO app.ws: pipeline done: device=44:bd:8d:79:b2:08 intent=chitchat reply='我是大肥鱼，桌面时钟小助手～' packets=157 error=None
+2026-11-21 13:56:13,102 INFO app.main: ota bootstrap: device=44:bd:8d:79:b2:08 client=7e49907f-c659-4dd5-ae96-85fb37c45b55 act_ver=1
+INFO:     192.168.6.147:62899 - "WebSocket /api/v1/device/ctrl?device_id=44:bd:8d:79:b2:08" [accepted]
+INFO:     connection open
+2026-11-21 13:56:13,685 INFO app.hub: device 44:bd:8d:79:b2:08: replacing previous control channel
+2026-11-21 13:56:13,686 INFO app.ctrl: ctrl online: device=44:bd:8d:79:b2:08 fw=2.5.2 board=esp32-s3-touch-amoled-2.16 caps=['todo', 'weather', 'calendar', 'alarm', 'ptt'] tz=Asia/Shanghai
+2026-11-21 13:56:13,704 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=True alarms=0 v2
+2026-11-21 13:56:13,704 INFO app.ctrl: ctrl offline: device=44:bd:8d:79:b2:08
+2026-11-21 13:56:17,608 INFO app.ws: audio session closed: device=44:bd:8d:79:b2:08 sid=97d6dd2091fa439f87f040704b8799c4 packets=52 bytes=7663 est_ms=3120
+2026-11-21 13:56:20,000 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-21 13:56:20,005 INFO app.weather: weather refreshed: 晴 17.8°
+2026-11-21 13:56:20,005 INFO app.main: weather loop: ok (stale=False)
+INFO:     192.168.6.147:62900 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-21 13:58:21,557 INFO app.ws: audio hello: device=44:bd:8d:79:b2:08 version=3 device_audio={'format': 'opus', 'sample_rate': 16000, 'channels': 1, 'frame_duration': 60} -> server=24000/20ms
+2026-11-21 13:58:21,649 INFO app.ws: device 44:bd:8d:79:b2:08: listen start (mode=realtime)
+2026-11-21 13:58:28,115 INFO app.ws: audio session closed: device=44:bd:8d:79:b2:08 sid=75bf92e13a1d4d57b5376f117ce0358e packets=107 bytes=15606 est_ms=6420
+2026-11-21 14:03:53,577 INFO app.ctrl: ctrl offline: device=44:bd:8d:79:b2:08
+2026-11-21 14:11:23,935 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-21 14:11:23,939 INFO app.weather: weather refreshed: 晴 17.9°
+2026-11-21 14:11:23,939 INFO app.main: weather loop: ok (stale=False)
+2026-11-21 14:23:21,648 INFO app.main: ota bootstrap: device=44:bd:8d:79:b2:08 client=7e49907f-c659-4dd5-ae96-85fb37c45b55 act_ver=1
+INFO:     192.168.6.147:54846 - "WebSocket /api/v1/device/ctrl?device_id=44:bd:8d:79:b2:08" [accepted]
+INFO:     connection open
+2026-11-21 14:23:24,726 INFO app.ctrl: ctrl online: device=44:bd:8d:79:b2:08 fw=2.5.2 board=esp32-s3-touch-amoled-2.16 caps=['todo', 'weather', 'calendar', 'alarm', 'ptt'] tz=Asia/Shanghai
+2026-11-21 14:23:24,736 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 14:24:03,676 INFO app.ctrl: ctrl offline: device=44:bd:8d:79:b2:08
+2026-11-21 14:24:04,057 INFO app.main: ota bootstrap: device=44:bd:8d:79:b2:08 client=7e49907f-c659-4dd5-ae96-85fb37c45b55 act_ver=1
+INFO:     192.168.6.147:58547 - "WebSocket /api/v1/device/ctrl?device_id=44:bd:8d:79:b2:08" [accepted]
+INFO:     connection open
+2026-11-21 14:24:04,715 INFO app.ctrl: ctrl online: device=44:bd:8d:79:b2:08 fw=2.5.2 board=esp32-s3-touch-amoled-2.16 caps=['todo', 'weather', 'calendar', 'alarm', 'ptt'] tz=Asia/Shanghai
+2026-11-21 14:24:04,733 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 14:24:14,209 INFO app.todos: todo set_done: device=44:bd:8d:79:b2:08 id=6 done=True
+2026-11-21 14:24:14,228 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 14:24:14,229 INFO app.ctrl: device 44:bd:8d:79:b2:08: todo.set id=6 done=True -> pushed ui.todo
+INFO:     192.168.6.147:58548 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-21 14:24:16,468 INFO app.ws: audio hello: device=44:bd:8d:79:b2:08 version=3 device_audio={'format': 'opus', 'sample_rate': 16000, 'channels': 1, 'frame_duration': 60} -> server=24000/20ms
+2026-11-21 14:24:16,499 INFO app.ws: device 44:bd:8d:79:b2:08: listen start (mode=realtime)
+2026-11-21 14:24:17,149 INFO app.ws: audio session closed: device=44:bd:8d:79:b2:08 sid=6c89d23d7b294432905e9b3e2114af51 packets=10 bytes=1440 est_ms=600
+INFO:     192.168.6.147:58549 - "WebSocket /ws" [accepted]
+INFO:     connection open
+2026-11-21 14:24:18,410 INFO app.ws: audio hello: device=44:bd:8d:79:b2:08 version=3 device_audio={'format': 'opus', 'sample_rate': 16000, 'channels': 1, 'frame_duration': 60} -> server=24000/20ms
+2026-11-21 14:24:18,479 INFO app.ws: device 44:bd:8d:79:b2:08: listen start (mode=manual)
+2026-11-21 14:24:24,412 INFO app.ws: device 44:bd:8d:79:b2:08: listen stop, received 98 packets / 14295 bytes (~5880 ms)
+2026-11-21 14:24:28,303 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/asr "HTTP/1.1 200 OK"
+2026-11-21 14:24:28,304 INFO app.asr: asr ok: 24 chars, duration_ms=5873
+2026-11-21 14:24:31,253 INFO httpx: HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-21 14:24:31,878 INFO app.llm: intent: todo_add ({'intent': 'todo_add', 'title': '打陀螺比赛', 'when': '2026-11-21T16:30:00+08:00', 'repeat': 'none', 'target': '', 'value': '', 'reply': '好，16点半打陀螺比赛记上了'})
+2026-11-21 14:24:31,883 INFO app.todos: todo add: device=44:bd:8d:79:b2:08 id=11 title='打陀螺比赛' due=2026-11-21T16:30:00+08:00
+2026-11-21 14:24:31,906 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 14:24:35,988 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-21 14:24:39,283 INFO app.streamer: downlink paced: sent=161 frame_ms=20 burst=10 elapsed=3.03s
+2026-11-21 14:24:39,283 INFO app.ws: device 44:bd:8d:79:b2:08: downlink 161/161 packets (3220 ms) cancelled=False
+2026-11-21 14:24:39,283 INFO app.ws: pipeline done: device=44:bd:8d:79:b2:08 intent=todo_add reply='好，16点半打陀螺比赛记上了' packets=161 error=None
+2026-11-21 14:24:52,401 INFO app.ws: device 44:bd:8d:79:b2:08: listen start (mode=manual)
+2026-11-21 14:24:58,341 INFO app.ws: device 44:bd:8d:79:b2:08: listen stop, received 97 packets / 14094 bytes (~5820 ms)
+2026-11-21 14:25:02,200 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/asr "HTTP/1.1 200 OK"
+2026-11-21 14:25:02,202 INFO app.asr: asr ok: 23 chars, duration_ms=5813
+2026-11-21 14:25:04,655 INFO httpx: HTTP Request: POST https://api.deepseek.com/chat/completions "HTTP/1.1 200 OK"
+2026-11-21 14:25:05,460 INFO app.llm: intent: todo_add ({'intent': 'todo_add', 'title': '买GTA6', 'when': '2026-11-21T23:00:00+08:00', 'repeat': 'none', 'target': '', 'value': '', 'reply': '好，今晚11点买GTA6'})
+2026-11-21 14:25:05,465 INFO app.todos: todo add: device=44:bd:8d:79:b2:08 id=12 title='买GTA6' due=2026-11-21T23:00:00+08:00
+2026-11-21 14:25:05,480 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=6 events=0 weather_stale=False alarms=0 v2
+2026-11-21 14:25:09,162 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-21 14:25:12,287 INFO app.streamer: downlink paced: sent=155 frame_ms=20 burst=10 elapsed=2.91s
+2026-11-21 14:25:12,288 INFO app.ws: device 44:bd:8d:79:b2:08: downlink 155/155 packets (3100 ms) cancelled=False
+2026-11-21 14:25:12,288 INFO app.ws: pipeline done: device=44:bd:8d:79:b2:08 intent=todo_add reply='好，今晚11点买GTA6' packets=155 error=None

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>大肥鱼 · 助手设置</title>
+  <link rel="stylesheet" href="/manage/manage.css">
+  <script src="/manage/manage.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="brand"><span class="brand-icon" aria-hidden="true">◒</span><span>大肥鱼 <small>助手设置</small></span></div><span class="local-label">局域网管理</span></header>
+  <main>
+    <section id="login-panel" class="login-card card">
+      <p class="eyebrow">让它更像你的桌面伙伴</p>
+      <h1>你好，先解锁设置。</h1>
+      <p class="muted">调整人设、挑选声音，让下一次对话更合心意。</p>
+      <form id="login-form">
+        <label for="password">管理口令</label>
+        <input id="password" type="password" autocomplete="current-password" required autofocus>
+        <p class="hint">首次使用：口令保存在后端电脑的 <code>data/manage-token.txt</code> 中。</p>
+        <button type="submit" id="login-button" class="primary full">打开设置</button>
+      </form>
+      <p id="login-message" role="status" class="message"></p>
+    </section>
+
+    <div id="settings-panel" hidden>
+      <div class="page-heading"><div><p class="eyebrow">YOUR DESK COMPANION</p><h1>一点个性，刚刚好。</h1><p class="muted">保存后，下一次对话会使用新设置。</p></div><button id="logout" class="quiet">退出管理</button></div>
+      <section class="device-bar card" aria-label="设备选择">
+        <div class="device-input"><label for="device-id">当前设备</label><div class="inline"><input id="device-id" list="device-options" maxlength="128" placeholder="选择或输入设备 ID"><datalist id="device-options"></datalist><button id="load-device" type="button">加载</button></div></div>
+        <div class="model-label"><span class="muted">对话模型</span><strong id="model-name">Flash</strong><span id="device-status" class="hint"></span></div>
+      </section>
+
+      <form id="settings-form">
+        <div class="settings-grid">
+          <section class="card persona-card">
+            <div class="section-heading"><span class="section-icon" aria-hidden="true">✦</span><div><h2>人设与说话方式</h2><p class="hint">温柔一点、俏皮一点，或成为认真可靠的学习伙伴。</p></div></div>
+            <label for="assistant-name">助手名称</label><input id="assistant-name" maxlength="40" required>
+            <div class="label-row"><label for="persona">自定义 Prompt</label><span id="persona-count" class="hint">0 / 2000</span></div>
+            <textarea id="persona" rows="9" maxlength="2000" placeholder="描述它的性格、怎样称呼你、你喜欢的回答方式……"></textarea>
+            <p class="hint">这里设置性格和表达习惯。业务操作仍以实际结果为准。</p>
+          </section>
+
+          <section class="card voice-card">
+            <div class="section-heading"><span class="section-icon" aria-hidden="true">♫</span><div><h2>挑一个声音</h2><p class="hint">试听无需保存，声音在浏览器播放。</p></div></div>
+            <div class="voice-options">
+              <label class="voice-option"><input type="radio" name="voice" value="stella"><span><strong>海星</strong><small>Stella · 女声</small></span><span aria-hidden="true" class="wave">▂▅▃▆▂</span></label>
+              <label class="voice-option"><input type="radio" name="voice" value="tide"><span><strong>暗潮</strong><small>Tide · 男声</small></span><span aria-hidden="true" class="wave">▃▆▂▅▃</span></label>
+            </div>
+            <label for="preview-text">试听一句话</label><textarea id="preview-text" rows="2" maxlength="80">你好，我是大肥鱼。今天有什么想和我聊的吗？</textarea>
+            <button id="preview-button" type="button" class="preview-button">试听当前音色</button>
+            <audio id="voice-audio" controls preload="none" hidden></audio>
+            <p id="preview-message" class="hint" role="status">试听会调用语音服务，产生少量费用。</p>
+          </section>
+
+          <section class="card">
+            <div class="section-heading"><span class="section-icon" aria-hidden="true">◎</span><div><h2>怎样回答你</h2><p class="hint">在思考深度、等待时间和回答长度之间找到习惯。</p></div></div>
+            <label class="toggle-row" for="thinking"><span><strong>深度思考</strong><small>关闭后回复通常更快。</small></span><input id="thinking" type="checkbox" class="switch"></label>
+            <div class="reply-setting"><label for="reply-limit">回答长度上限</label><div class="number-field"><input id="reply-limit" type="number" min="80" max="400" step="1" required><span>字</span></div></div>
+            <p class="hint">80–400 字。复杂问题可以分几轮聊，不必一次听完。</p>
+          </section>
+
+          <section class="card">
+            <div class="section-heading"><span class="section-icon" aria-hidden="true">✓</span><div><h2>待办与记忆</h2><p class="hint">决定语音助手能为你做哪些事。</p></div></div>
+            <label class="toggle-row" for="todo-read"><span><strong>允许语音查询待办</strong><small>询问列表和未完成数量。</small></span><input id="todo-read" type="checkbox" class="switch"></label>
+            <label class="toggle-row" for="todo-write"><span><strong>允许语音修改待办</strong><small>新增、编辑、勾选、删除与撤销；屏幕勾选照常使用。</small></span><input id="todo-write" type="checkbox" class="switch"></label>
+            <label class="toggle-row" for="alarm-read"><span><strong>允许语音查询闹钟</strong><small>查询时间、重复和启停状态。</small></span><input id="alarm-read" type="checkbox" class="switch"></label>
+            <label class="toggle-row" for="alarm-write"><span><strong>允许语音修改闹钟</strong><small>需要支持本地闹钟的设备确认；关闭权限不删除或停用已有闹钟。</small></span><input id="alarm-write" type="checkbox" class="switch"></label>
+            <div class="memory-row"><p class="hint">近期记忆：最多 6 轮，闲置 10 分钟过期。</p><button id="clear-memory" type="button" class="quiet">清空近期对话</button></div>
+            <p class="hint separated">联网搜索与代码执行尚未接通。闹钟离线修改在设备确认后生效。</p>
+          </section>
+        </div>
+        <footer class="save-bar"><div><strong id="save-status">设置已加载</strong><span id="status-detail">修改后记得保存</span></div><div class="save-actions"><button id="reset-defaults" type="button" class="quiet">恢复默认</button><button id="save-button" type="submit" class="primary">保存设置</button></div></footer>
+      </form>
+      <p id="page-message" role="status" class="message"></p>
+    </div>
+  </main>
+</body>
+</html>

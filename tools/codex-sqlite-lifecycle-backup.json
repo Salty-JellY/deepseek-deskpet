@@ -1,0 +1,9 @@
+{
+  "backup": "backend\\data\\backups\\pre-sqlite-lifecycle-20261126-b3063eb1.db",
+  "quick_check": "ok",
+  "counts": {
+    "todos": 1,
+    "alarms": 0,
+    "assistant_profiles": 1
+  }
+}

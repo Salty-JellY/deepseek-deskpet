@@ -1,0 +1,35 @@
+{
+  "firmware/build/xiaozhi.bin": {
+    "bytes": 3121008,
+    "sha256": "1cce24f56e64a8c1bf6632a5fa9dd7b8144f290fff96691fd6bcc211f2d62e46"
+  },
+  "firmware/build/generated_assets.bin": {
+    "bytes": 4004068,
+    "sha256": "0f96f034b37baa66e0eace8b25c46bbce0e4c8b135819aa3c91ee4807de35b2f"
+  },
+  "firmware/build/xiaozhi.elf": {
+    "bytes": 36630088,
+    "sha256": "66c86f9df2d0427c0d9b2f5c616fcba29bfb42f2cdf4aaf745096ae7675977d3"
+  },
+  "app_percent": 75.592,
+  "assets_percent": 47.732,
+  "cache_class_bytes": 8292,
+  "ui_class_bytes": 3484,
+  "previous_ui_class_bytes": 3476,
+  "cache_file_bytes": 2986,
+  "backend_tests": 361,
+  "native_tests": 31,
+  "date": "2026-11-27",
+  "firmware_head": "d603685ee4c6367aa7610413cf252e09fdc18d25",
+  "hardware_verified": false,
+  "source_sha256": {
+    "firmware/main/app/offline_cache.h": "7cc75605fd1550c571987f69f4d24cc2ec68827ad0ff690699e1bda0973da9a0",
+    "firmware/main/app/ctrl_client.cc": "c882c660a83b6631f4d64f773d5a105c1262a6f7d3a7923881f94d0ac468281c",
+    "firmware/main/app/sd_card.cc": "ed7ccaafa2f73b7488befc7414f4314a86560655139bd44ab023f1a2c740b91f",
+    "firmware/main/ui/ctrl_binding.cc": "b4044c46ad811012bc7b865163f523b72d09f3e6aa08c79fa3470286dca02630",
+    "firmware/main/ui/dafeiyu_ui.cc": "666f43fe778c77b5ba91656962830770d9c181f46bad108c4d6c351b58c109a0",
+    "firmware/main/ui/dafeiyu_ui.h": "a56e5effa70683f6c2bf5192eecdd1ce4d4278e84c9291401b3f2b91d0a184d1",
+    "firmware/main/ui/weather_view_data.h": "7309b931a439ab7be7bbb8c5421c944edb07ac40a0a7fd1dcc93698b96d58d3e",
+    "firmware/scripts/tests/test_dafeiyu_offline_cache.py": "1044fbf8da2c6d625624ab421fd26db4a14ad2a9b447f870276e2a757de075fc"
+  }
+}

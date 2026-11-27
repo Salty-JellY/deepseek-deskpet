@@ -157,8 +157,16 @@ def ui_prompt(text: str) -> dict[str, Any]:
     return {"type": "ui.prompt", "text": text}
 
 
-def ui_todo(items: list[dict[str, Any]], date: str) -> dict[str, Any]:
-    return {"type": "ui.todo", "date": date, "items": items}
+def ui_todo(
+    items: list[dict[str, Any]], date: str, *,
+    total: int | None = None, open_count: int | None = None,
+) -> dict[str, Any]:
+    message = {"type": "ui.todo", "date": date, "items": items}
+    if total is not None:
+        message["total"] = total
+    if open_count is not None:
+        message["open_count"] = open_count
+    return message
 
 
 def ui_calendar(month: str, events: list[dict[str, Any]], days: list[dict[str, Any]] | None = None) -> dict[str, Any]:

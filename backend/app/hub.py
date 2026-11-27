@@ -64,6 +64,9 @@ class Hub:
     def control_online(self, device_id: str) -> bool:
         return device_id in self._controls
 
+    def control_socket(self, device_id: str):
+        return self._controls.get(device_id)
+
     async def send_control(self, device_id: str, message: dict[str, Any]) -> bool:
         """给设备的控制通道发一条 JSON；不在线返回 False（不排队）。"""
         ws = self._controls.get(device_id)

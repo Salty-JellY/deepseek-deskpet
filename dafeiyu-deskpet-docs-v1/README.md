@@ -3,8 +3,20 @@
 一块 **Waveshare ESP32-S3-Touch-AMOLED-2.16**，做成桌面上的 AI 时钟：平时显示鲸鱼娘动画和时间，按住按键说一句话就能记待办、查天气日程。AI 全部在云端。
 
 ```
-ESP32-S3 (LVGL UI + 音频 + 触摸 + 电源)  ⇄ WSS ⇄  FastAPI 后端 (DeepSeek ASR/LLM/TTS + SQLite + Hermes)
+ESP32-S3 (LVGL UI + 音频 + 触摸 + 电源)  ⇄ WSS ⇄  FastAPI 后端 (DeepSeek ASR/Flash 对话/TTS + SQLite)
 ```
+
+## 接手/上手（先看这几个）
+
+| 文件 | 内容 |
+|---|---|
+| `../AGENTS.md` | agent 入口：目录分工、命令、硬规则、**踩坑记录（12 条）** |
+| `../docs-impl/HANDOFF.md` | 交接文档：完成度总览、模块地图、接口契约、真机验证记录、验收清单、待办任务、排错手册 |
+| `../docs-impl/backend-architecture.md` | 后端到底提供哪些功能（给非开发者看的解释） |
+| `../docs-impl/fork-patches.md` | 对上游固件的全部改动（9 条，改前必看） |
+
+> 一句话状态（2026-11-21）：**语音记账端到端已跑通**（KEY → 自建后端 → DeepSeek → 播报 → 界面刷新）；
+> 勾选写回、纯月历、待办容量与控制通道新版已完成基础验机；手动 PTT 收敛与松键取消已获批实现、待真机（ADR-011 / UI v2.7）。未做：夜间电源、配网、固件 OTA、主题、音乐页；容量边界与反复断线内存专项仍待补测。
 
 ## 目录
 
@@ -86,7 +98,7 @@ cd firmware
   （脚本会自动扫描 UI 源码里的中文字符串，避免漏字出现空白方块）
 - 后端：`backend\` 用 `backend\.venv\Scripts\python.exe -m uvicorn app.main:app --reload`，验收 `curl /health`
 - 网络：国际线路很慢（gyan.dev 约 13KB/s），**装依赖/下大文件走国内镜像**（aliyun PyPI 约 2.4MB/s、npmmirror 约 7MB/s）
-- 部署：Linux 侧 systemd + Caddy；Hermes 路径 `/home/saltyjelly` 只属于部署机，与本地工程无关
+- 部署：Linux 侧 systemd + Caddy；当前开发为 Windows 局域网后端，ADR-014 不再引入 Hermes 桥接
 - ⚠️ `pip install` 请在**你自己的终端**里跑：DSH 沙箱不允许 pip 创建临时解包目录，agent 会话内装依赖会失败（本次是提权装的）
 
 ## 后端（T3–T5 已实现）
@@ -166,8 +178,25 @@ cd backend
   - 调试接口：`GET /api/v1/weather`、`GET/POST /api/v1/calendar(/import)`、`GET /api/v1/todos`
   - 实测：open-meteo 返回「晴 10.8°C / 今天多云 14.6~5.6° / 三日」；ICS 导入 2 个事件后 `summary=今天 2 个日程`，UTF-8 完整
   - 单测：`tests/test_t9_data.py` 12 例，全后端 **73 例通过**
-- [ ] T9 剩余：RRULE 展开、设备端消费这些字段（要等设备接自建后端）
-  - [ ] T12 Hermes 桥接（`hermes_task` 目前只回"暂时搞不定"）
+- [ ] T9 剩余：RRULE 展开、设备端消费这些字段
+- [x] **设备接自建后端（A，第一步 2026-11-21）**
+  - 后端新增 `POST/GET /xiaozhi/ota/`：返回 `{"websocket":{"url":"ws://<host>:8000/ws","token":...,"version":3}}`
+    （`DESKPET_PUBLIC_HOST` 可覆盖回连地址；不做固件升级）
+  - 固件新增 `main/app/backend_config.*`：启动时写 NVS `wifi/ota_url` → `http://192.168.6.191:8000/xiaozhi/ota/`
+    （上游 `Ota::GetCheckVersionUrl()` 本来就读这个键，无需改上游）
+  - 切回官方服务器：`DESKPET_USE_OFFICIAL=1` 重编译
+  - **踩坑（2026-11-21）**：设备日志 `Ota: Failed to open HTTP connection (connect_failed, native=113)` 且后端无请求 → **Windows 防火墙挡入站 8000**；管理员 PowerShell 执行 `netsh advfirewall firewall add rule name="DaFeiYu-Backend-8000" dir=in action=allow protocol=TCP localport=8000`
+  - 单测：`tests/test_ota.py` 3 例；后端共 **81 例**
+- [x] **控制通道 + UI 数据绑定（2026-11-21）**
+  - 固件 `main/app/ctrl_client.*`（hello 延后 200ms、20s ping、失败/断线 3s 重试）+
+    `main/ui/ctrl_binding.cc`（`ui.todo/ui.prompt/ui.weather/ui.calendar` → 界面）
+  - 勾选真源：双击 → 发 `todo.set{id,done}` → 后端 `todos.set_done` → 推回 `ui.todo`（解决"新增待办把勾选全刷掉"）
+  - 待上机验证：`9fa36f7`
+  - [x] T12 改为 Flash 对话与有限历史（ADR-014）：移除 Hermes 分流，6 轮/6000 字/10 分钟，真实接口已验证推理/追问；负责人反馈“还可以”，基础验机通过，专项仍待记录
+  - [x] 局域网管理页（ADR-015）：`/manage`，独立口令；每设备 Prompt、两种音色试听、思考/回答长度/语音待办权限和清记忆，下一轮生效；195 例后端回归与桌面/手机浏览器交互通过。使用见 [`manage-ui.md`](../docs-impl/manage-ui.md)
+  - [x] 真实数据与变更推送（ADR-016）：语音查武汉今明天气/单日已导入日程，最多播 3 条且计完整总数；旧数据明确提示、查询日期不顺延。天气/清理/ICS 变更推相关 UI，未接通控制明确拒绝；232 例后端回归、真实分类与天气源冒烟通过，KEY 语音验机待负责人执行。
+  - [x] 技术方案 §6 耗时观测：stop→ASR/分类/回答/TTS/编码→首包/下行，trace 隔离，取消/错误不误记成功；239 例回归及两轮真实合成语音基线通过。不是流式播放交付，详见 [`voice-latency.md`](../docs-impl/voice-latency.md)。
+  - [x] 完整助手工具（ADR-017）：待办增查改删/完成恢复/筛选清空、60秒批量删除确认、5分钟最近操作语音撤销；MCP状态/音量/亮度真实回执，最多4工具/轮，不加设备资源。294例回归和真实Flash16/16选工具通过；待负责人语音/屏幕/音量亮度验机，见 [`agent-tools.md`](../docs-impl/agent-tools.md) / HANDOFF §7.11。流式TTS已选择暂缓。
 - [ ] UI 替换（T6）
   - [x] **T6.1** 四页骨架 + 横向手势 + 底部圆点 + 98px 大时钟 + 中文字库子集
     （新增 `main/ui/dafeiyu_ui.{h,cc}`、`main/assets/fonts/*.c`；只加文件，不改 `display/`）

@@ -1,15 +1,27 @@
-# 大肥鱼桌宠 · 技术方案 v1.6
+# 大肥鱼桌宠 · 技术方案 v1.17
 
 > 目标板：Waveshare ESP32-S3-Touch-AMOLED-2.16
 > 配套：`01-product-design.md`（需求）、`02-ui-spec.md`（界面）、[`docs/adr/`](adr/README.md)（P0 决策与源码核对事实）
 > 状态：方案定稿，可直接拆任务实现
-> 最后更新：2026-11-18
+> 最后更新：2026-11-27
+> v1.17（2026-11-27）：F-13/T9按ADR-023补SD双槽冷启动显示缓存。现有SD初始化读、控制所有者闲时写、LVGL秒计时器按类恢复；每槽2,986 B、两4KiB缓冲、无新任务/上游/分区。实时优先、空快照清除、缓存不确认触摸写入；未授时不恢复旧时钟。见HANDOFF §7.23。
+> v1.16（2026-11-26）：T15按ADR-007实现有界主题与按需设置，T9补真实天气详情/连接/电量、移除待办样例；T5/T9按新ADR-022补单项触摸在途/快照确认/3秒及断线回退。无新任务/协议字段/上游/分区，KEY按负责人选择保持现状；计划仍有功能缺口，见[逐项核对](../../docs-impl/plan-audit-2026-11-26.md)和[运维手册](../../docs-impl/operations-manual.md)。
+> v1.15（2026-11-26）：T13补Windows后端只读资源观测工具，默认每10分钟/72小时，PID+创建时间分段、失败/漏槽保留、5000样本/8MiB硬限；20项新回归、全后端361例通过。一分钟实际基线已采，72小时后台观测进行中；ESP heap/stack与整机长稳仍未验，见HANDOFF §7.21。
+> v1.14（2026-11-26）：T13先修后端SQLite连接收尾：初始化与旧待办路径先提交/回滚再显式close，PRAGMA失败也回收；15项真实临时SQLite回归、全后端341例通过，无设备资源增量。72小时稳定性与线上资源曲线仍待测，见HANDOFF §7.20。
+> v1.13（2026-11-26）：T11补BOOT亮屏空闲长按3秒配网，首按/忙碌保护，主循环复核；公共请求原子防重、任务申请失败不重置协议，原临时4KiB栈保持（ADR-021）。
+> v1.12（2026-11-26）：T11第一阶段按ADR-020复用现有配网页，保存引导URL作为单一后端地址，控制按同源HTTP(S)派生WS(S)，保存后重启；严格校验/精确旧缺省迁移，无新增任务HTTP服务。完整OTA/Token/维护菜单仍后续；手机配网及TLS待验。
+> 验收状态更新（2026-11-26）：F-21/T5的`925e68b`获负责人准点响铃/首按停止基础真机确认，断网和资源仍待专项；T11地址最小方案已获批准，实施与验证见HANDOFF §7.18。
+> v1.11（2026-11-22）：修正T5/T10设备时间基准集成：上游OTA已将UTC+480分钟写入系统时钟，自建`device_clock.h`区分本地墙钟与真实UTC；夜间不重复偏移、闹钟统一UTC调度/回执。无新任务、缓存、上游改动或协议/NVS格式变化，见ADR-018/019与HANDOFF §7.16。
+> v1.10（2026-11-22）：F-21/T5完成闹钟软件闭环，严格20项事务/版本、alarm.v1/NVS/ACK、本地固定小任务和音频焦点；真实出声/断网/heap专项待验机（ADR-019）。
+> v1.9（2026-11-22）：§3.7/T10分阶段交付夜间显示策略，复用现有LVGL计时器/输入，不新增任务或缓存，禁用旧闲置关机；light sleep/低电/闹钟未实施（ADR-018）。
 > v1.1：§3.4 音频参数、§3.6 按键、§3.7 电源、§4 通信协议（整节重写）、§5.2/5.3/5.4/5.6、§6 上行预算、§8 风险、§9 T8。
 > v1.2（同日）：§3.6 按键改 Key3 主键 / BOOT 兜底、§3.8 维护菜单入口、§9 新增 **T0 备份出厂固件** 与 **T14 维护菜单自检页**。
 > v1.3（同日）：§3.4 下行帧长 20ms + 设备 AEC 补丁、§7.1 分区表改实测值、§8 新增 OTA 余量与 AEC 风险、§9 T1/T2 验收补断言。
 > v1.4（同日）：§5.3 新增 `devices.alarm_version`、§4.2 补 `alarm.sync` 版本语义、§9 T5 验收补版本断言。
 > v1.5（2026-11-19）：素材改为 **SD 主存储 + PSRAM 热缓存**（ADR-006）：§3.2 加 `storage/`、§7.1/§7.2/§7.3 调整、§8 OTA 余量降级、§9 T1/T7/T14 补 SD 验收。
 > v1.6（2026-11-19）：新增 UI 主题与音乐播放器（ADR-007/008）：§3.2 加 `ui/theme`、`music/`，§9 新增 T15/T16（P1，不阻塞 P0）。
+> v1.7（2026-11-21）：§4.2 补充待办 24 条显示窗口与完整计数（ADR-009），后端保留全部数据。
+> v1.8（2026-11-22）：§4.2/§5.3/§5.5/§5.6/T5 补完整待办工具、删除确认/语音撤销、有界编排与现有板级 MCP 回执（ADR-017）；区分实际能力与未实现规划，流式 TTS 已由负责人暂缓。
 > **协议与音频参数的唯一真源是 ADR-001/ADR-002/ADR-005**；本文件与 ADR 冲突时以 ADR 为准。
 
 ---
@@ -36,13 +48,13 @@
 │      ↕                                           │        │    ├─ 数据 → SQLite(待办/日程/缓存)  │
 │  [Audio In] ES7210 → AEC → VAD → Opus            │        │    ├─ TTS  → DeepSeek /tts         │
 │  [Audio Out] Opus → ES8311 → PA                  │        │    ├─ 天气 → open-meteo(缓存)        │
-│  [Net] WebSocket 客户端 + 心跳 + 重连             │        │    └─ 复杂任务 → Hermes(子进程/异步)  │
+│  [Net] WebSocket 客户端 + 心跳 + 重连             │        │    └─ 问答/复杂推理 → Flash + 上下文   │
 │  [Power] AXP2101 电量/充电 + light sleep          │        │                                    │
 │  [Input] 触摸手势 + 3 按键                       │        │  [systemd] 常驻 + 日志 + 健康检查     │
 └─────────────────────────────────────────────────┘        └────────────────────────────────────┘
 ```
 
-设备与云端职责边界：**设备不持久化业务数据**（只缓存当天 UI 数据），**云端不参与音频渲染**。
+设备与云端职责边界：**后端为业务真源**；设备按ADR-023在SD保存有限显示副本（允许跨日并明确标旧），按ADR-019在NVS保存闹钟镜像。设备不在离线时修改待办或清理业务数据，音频播放仍由设备完成。
 
 ## 3. 固件设计
 
@@ -95,8 +107,13 @@ firmware/
 | `net_task` | 5 | 8KB | WebSocket 收发、心跳、重连、JSON 分发 |
 | `power_task` | 2 | 4KB | 电量采样、熄屏/亮屏、light sleep 进入 |
 | `led/按键` | 3 | 2KB | GPIO 中断 → 事件队列（20ms 去抖） |
+| `alarm_owner`（ADR-019实际新增） | 2 | 固定4KiB | ≤20项NVS镜像/到点调度，20ms非阻塞逐包响铃，单项播放/有界回执 |
 
 队列/同步：所有跨任务通信走 `QueueHandle_t`，禁止在 UI 任务里做网络或解码。
+
+表中其他行含早期设计目标，不能据此认定`power_task`已创建；当前夜间显示复用LVGL计时器。闹钟所有者ESP ELF状态7024 B，已含静态栈/任务控制块/2264 B镜像；暂存JSON、NVS/音频库动态峰值与真实栈水位另测，不把8KiB目标当实测heap增量。具体所有权见`alarm_controller.cc`/ADR-019。
+
+闹钟状态必须明确从内部字节可访问RAM分配（`MALLOC_CAP_INTERNAL|MALLOC_CAP_8BIT`），不能用普通new保证TCB位置。首次闹钟版已真机复现TCB落PSRAM导致的创建任务断言；修复保持7024 B/4KiB栈，内存不足安全停用闹钟。证据、回归与复刷边界见[启动排查](../../docs-impl/alarm-reboot-2026-11-22.md)。
 
 ### 3.4 音频链路参数（定死）
 
@@ -127,20 +144,30 @@ firmware/
 - **不用 `lv_tileview`**（与列表纵向滚动抢手势），自写手势判定
 - 表情：`lv_image` 指向内存映射 bin，`lv_anim` 每 66ms 换源
 - 中文字库：见 §7.3
+- T15当前软件实现：`ui/theme_palette.h`固定11项（3内置/8SD）与共享颜色样式，`settings_panel.h`按需创建/复用设置，不重建四页；`ui/theme`显式NVS提交。≤4KiB单主题/最多64目录项/一次加载，损坏补默认。具体资源与边界见[主题设置](../../docs-impl/themes-settings.md)/HANDOFF §7.22。
+- T9天气详情与首页读取同一既有快照、缺值清--、日期/更新时间真实；现有秒计时器检查控制连接、10秒读取Board电量。T5/T9 `todo_delivery.h`28 B＋`ctrl_ui_order.h`24 B合计52 B（断言≤64），复用250ms计时器；原异步拷贝增加12 B代次/序号/长度头，丢弃旧代次/同类旧快照。单项在途/服务端状态确认/3秒回退见ADR-022，不新增协议ACK或离线写队列。
+
+F-13/T9持久显示缓存：`app/offline_cache.h`明确编码版本、长度、设备/完整引导URL、序号和CRC32，固定两个SD槽。恢复只在未有该类实时数据时生效；离线不执行每日04:00清理。10秒静置合并后等待现有控制任务可用，失败≥60秒重试，文件I/O不持UI锁；网络阻塞与FAT慢卡可能延后落盘。资源/边界详见ADR-023及HANDOFF §7.23。
 
 ### 3.6 按键与触摸
 
 | 输入 | 处理 |
 |---|---|
 | Key3 (GPIO18) | 板级新增 `Button key3_(GPIO_NUM_18)`；`OnPressDown` 记 t0 并**预热音频通道**；按住 ≥300ms → `StartListening()`（manual）；`OnPressUp`：<300ms = 单击（覆盖层操作/下一页）、≥300ms = PTT 发送；双击 = 回主界面 |
-| BOOT (GPIO0) | 单击 = 开/关对话（上游语义；覆盖层可见时优先关闭/撤销）；长按 **≥3s = 维护菜单**（`ptt/source=boot` 兜底模式下改为 ≥8s）；双击 = 切 AEC（仅调试版） |
+| BOOT (GPIO0) | ADR-011/021：单击停止/取消，启动短按配网保留；亮屏空闲长按≥3秒直接配网，夜间/停铃首按整次消费、按下及主循环复核忙碌。双击AEC保留；完整维护菜单/兜底仍待实现 |
 | PTT 兜底 | NVS `ptt/source`：默认 `key3`；改 `boot` 后 BOOT 按住 300ms = PTT，Key3 若可用也同时注册到同一个 `PttController` |
 | PWR | 读 AXP2101 PWRON 中断（短按 = 熄屏/亮屏）；长按**4–6s**（源码注释 4s、实机笔记 6s，**待实测**）由 PMU 硬件关机，固件不介入 |
 | 触摸 | **CST9220**（上游驱动名为 `esp_lcd_touch_cst9217`，芯片 ID 报 `0x9220`），I2C 400kHz 采样 → 手势仲裁（阈值见 UI 文档），配置为 `mirror_x=1, mirror_y=1` |
 
 > **按键结论（v1.2 修订）**：上游 xiaozhi 只初始化了 BOOT，没有任何 GPIO18 代码；但**厂商官方板载资源写明"GPIO 18 按键，支持自定义功能"**，实机笔记也确认三颗键。因此 PTT 绑 Key3 长按，按下瞬间预热通道；`ptt/source=boot` 可一键切到 BOOT 兜底（维护菜单可改）。详见 [ADR-003](adr/ADR-003-ptt-key.md)。
 
+> **当前交付范围（2026-11-21，ADR-011）**：KEY 300ms 手动录音，建连前后取消检查，实际录音 60 秒上限；关闭唤醒词、保留 AEC，不加任务或音频缓存。表中的预热/短按/维护/兜底仍是后续项，不能当成当前实现；以 [ADR-011](adr/ADR-011-manual-ptt-policy.md) 和 HANDOFF 的测试记录验收。
+
 ### 3.7 电源管理
+
+**设备时间基准（T5/T10共同约束）**：当前后端OTA发送UTC Unix毫秒与`timezone_offset=480`，上游`ota.cc`加偏移后才调用`settimeofday`，设备`time(nullptr)`已经表示上海墙钟。自建`app/device_clock.h`在入口明确转换：夜间用系统值的日内分钟，闹钟用系统值减28800秒得到真实UTC，ISO解析/NVS计划epoch/结果回执始终保持UTC。未授时不得调度；主界面现有时钟行为保持。后续若变更上游授时，必须同时迁移该适配与真实OTA口径回归，不能只改其中一端。
+
+**当前T10第一阶段（ADR-018）**：`app/night_display.h`持有纯时间策略/输入原子标记/亮度屏蔽；UI现有250ms回调读取上海时间、应用/PTT/音频忙碌状态，由LVGL线程调用板级适配器完成CO5300停显和亮度0。暂停显示refresh、自建UI秒刷新及FishView动画，保留输入与网络；无新增任务/定时器/全屏缓存。首个KEY/BOOT/整次触摸仅唤醒，持续输入或忙碌保持可见、空闲30秒回黑；07:00不自动亮屏，时间无效保持可见。逻辑/NVS亮度保持用户值，恢复最新值。移除本板PowerSaveTimer及其PMU关机回调；物理PWR保留。切换失败保留已确认状态、最多1次/秒重试。本地闹钟另按ADR-019接通；下方PM配置/低电表仍为后续目标，当前没有启用light sleep，不能据此宣称续航达标。验收见[夜间显示手册](../../docs-impl/night-display.md)。
 
 ```c
 // 示意代码：函数名/命令编码以实际驱动为准
@@ -172,10 +199,16 @@ esp_wifi_set_ps(WIFI_PS_MIN_MODEM);
 
 ### 3.8 配网与 OTA
 
-- 配网：首次启动，或 **BOOT 长按 ≥3s 进维护菜单**选"配网" → SoftAP `Dafeiyu-XXXX` → 手机打开 192.168.4.1 → 选 2.4G WiFi → 输入密码 → 保存进 NVS → 重启
-- 配网页同时填：设备 Token、后端地址（默认预置）
-- OTA：启动时 GET `/api/v1/firmware/latest?board=ws216&fw=0.3.0` → 有新版则 `esp_https_ota` 下载到 ota_1 → 校验 sha256 → 切换 → 失败自动回滚
-- 升级期间屏幕显示进度，禁止断电提示
+**当前第一阶段（ADR-020）**：沿用上游SoftAP `Xiaozhi-XXXX`，首次无SSID、WiFi连接超时或starting状态BOOT短按可进入。手机按设备提示访问配置页，配置2.4G WiFi；高级设置保存完整`http(s)://host[:port]/xiaozhi/ota/`，保存后重启生效。页面与托管WiFi组件不改，不新增HTTP任务。
+
+**当前入口补齐（ADR-021）**：亮屏空闲BOOT长按≥3秒直接请求原配网，黑屏/停铃首按整次只唤醒/停止。自建3布尔策略捕获按下时资格，回调只Schedule，在主循环再次检查idle、无PTT/AI等待/本地铃声且音频排空。公共WifiBoard增加原子在途位、bool受理结果；原4096 B栈延迟任务创建成功后才ResetProtocol，失败可重试，重复请求不建第二任务。bool不代表AP就绪。净增状态字段3 B，对齐/系统峰值另测，不增加常驻任务、定时器、NVS键。手机操作先“高级选项”保存引导地址，再“Wi-Fi配置”连接（会跳完成页）。验收见HANDOFF §7.19。
+
+- 自建`backend_url.h`复用现有WiFi/HTTP解析器：ASCII≤255 B、固定末尾斜杠路径、合法主机与1–65535端口；拒绝userinfo/query/fragment/空白及其他路径。空配置使用编译缺省，仅已知旧官方完整URL迁移；有效自定义地址不覆盖。
+- `backend_config::Ensure`仅在启动时加载；诊断返回真实选用值，控制从同一origin派生WS/WSS和固定控制路径，音频仍采用该引导服务返回的配置。保存后未重启仍采用旧启动缓存；无效保存值保留并明确报错，控制不分配socket或回退旧IP。
+- 两份有界地址缓存，无新任务/队列/音频缓存；新增常驻地址目标≤1KiB/app增量≤16KiB，实际构建/ELF见HANDOFF §7.18。回归直接执行配置、现有URL解析库与控制所有者，测试需已导出ESP-IDF和本机GCC；手机首次配网、实际TLS、真实heap/stack另验。
+- 当前未交付Token输入、正常运行维护菜单、定制配网页；后端鉴权行为保持，自建控制客户端未携Bearer，不宣称完整认证部署已支持。操作见[说明](../../docs-impl/network-config.md)。
+
+**后续完整OTA目标（未实现）**：BOOT长按维护菜单、定制`Dafeiyu-XXXX`页面/Token，以及固件版本接口、下载到备用ota分区、校验/回滚和升级进度另行设计确认。旧稿中的`/api/v1/firmware/latest`是规划接口，不可当作当前服务；不改现有分区。
 
 **出厂固件备份（T0，刷写前置门禁）**
 
@@ -225,7 +258,13 @@ esp_wifi_set_ps(WIFI_PS_MIN_MODEM);
 | 设备→服务端 | `hello{fw,board,caps[],tz}`、`ping{ts}`、`state{battery,charging,rssi,screen}`、`ack{id,ok}`、`event{name,value}` |
 | 服务端→设备 | `pong`、`ui.todo`、`ui.calendar`、`ui.weather`、`ui.prompt`、`ui.mode`、`ui.confirm`、`reminder`、`alarm.sync`、`toast`、`ota.offer`、`error{code,msg}` |
 
+`ui.todo{date,items[],total?,open_count?}`：`items` 按截止时间取前 **24 条**，每次完整替换设备显示窗口；`total/open_count` 分别为该设备后端全部条数/全部未完成数，条目与计数来自同一 SQLite 读事务。设备复用已有 8 屏 × 3 行，超限时显示已显示条数/总数，后端不因超限删除数据。旧消息缺计数时回退到收到的数据；需更新并重启后端才能消除旧的 6 条截断，见 [ADR-009](adr/ADR-009-bounded-todo-display.md)。
+
 `alarm.sync` 的 `version` **按设备单调递增**，与 alarms 变更在同一事务内 +1；设备以「收到的 version ≠ 本地 ver」为写入条件（[ADR-004](adr/ADR-004-alarm-and-power-ownership.md) §4.1）。其余业务消息**只走控制通道**；音频通道里出现的 `ui.*` 一律视为错误。
+
+**F-21当前实现（ADR-019）**：固件就绪后公布`alarm.v1`，旧`alarm`不代表可响。每设备含停用最多20项，紧凑JSON≤4096 B；单次at为完整带秒/+08:00日期、重复为HH:MM，ID/version限定1..2147483647。快照一次读事务，实际变更与版本同事务，无变化不涨版本。设备严格验证后原子保存带校验NVS镜像/20项发生记录，再回`ack{id:"alarm.sync",version,ok,clock_valid,volume}`；同版本同内容不重复写，不同版本可覆盖（包括恢复数据库）。坏数据不清空旧镜像。后端每设备一项/全局16项等待，绑定当前连接与版本，总超时5秒；保存与设备确认分开描述。`alarm.result`携ID/计划epoch/真实状态，当前连接校验后幂等记最近结果。旧库坏快照拒发，不中断其他UI。完整契约见[ADR-019](adr/ADR-019-local-alarm-loop.md)。
+
+**既有 MCP（ADR-017）**：音频连接沿用上游 `type:mcp,payload:{jsonrpc:"2.0",id,method,params}` 与同 ID 的 result/error；不新增设备协议。首次控制才 initialize→tools/list（最多 4 页），只允许 self.get_device_status / self.audio_speaker.set_volume / self.screen.set_brightness。每连接一个在途请求、5 秒超时，迟到 ID 忽略；一次设备操作总期限 25 秒。接收循环分发回包，取消/断线回收 Future，无新常驻任务。相对设置先查当前数值；固件明确成功回执才确认，超时说明未确认、不重试。`ui.*` 数据推送仍仅走控制通道。
 
 ### 4.3 与小智协议的关系
 
@@ -248,6 +287,8 @@ esp_wifi_set_ps(WIFI_PS_MIN_MODEM);
 | 机器 | 现有首尔 CVM（2 vCPU / 3.6G，无 GPU，足够） |
 | 延迟 | 武汉→首尔 RTT 50–80ms |
 
+**T13连接资源约束（2026-11-26）**：SQLite仍按次打开，调用方必须显式关闭；写操作用`with closing(connect()) as conn, conn`先提交/回滚后关闭，不能将`Connection.__exit__`当作close。连接PRAGMA初始化失败先回收再抛出。不新增连接池或运行期计数器；用真实临时SQLite保留连接引用/禁GC验证结束存留0、峰值1，并用提交失败回归保护原事务语义。详见[连接修复记录](../../docs-impl/sqlite-lifecycle.md)；此项不代表72小时稳定性已验。
+
 > 音频库选型实测（2026-11-18，Python 3.12.9 / Windows）：`pyogg` 最新 win 轮子是 0.6.14a1（alpha），只暴露 `OpusFile`/`OpusFileStream`，**没有 `OpusEncoder`**，无法做下行编码 → 排除。`av`（PyAV 19.0.2）`libopus` 编解码可跑通；16k/mono 下 20ms 帧实测出包 ≈56B/包（≈22.6kbps）。
 > 注意：**帧长上下行不同**（[ADR-001](adr/ADR-001-audio-rate-and-resample.md)）：上行按上游固定 **60ms**，下行按 PyAV 能力固定 **20ms**；不要用同一个常数套两边。T4 用单测把"上行 16k/60ms、下行 24k/20ms"两组参数固定住，并断言与 hello 的 `audio_params` 一致。
 
@@ -263,9 +304,13 @@ backend/
 │   ├── ctrl.py            # 控制通道（心跳/推送/UI 快照/alarm.sync）
 │   ├── pipeline.py        # 一次语音请求的编排（ASR→意图→数据→TTS）
 │   ├── asr.py             # DeepSeek ASR 客户端
-│   ├── tts.py             # DeepSeek TTS 客户端（流式）+ 重采样
-│   ├── llm.py             # DeepSeek Chat（意图解析、快答）
-│   ├── hermes.py          # 调 Hermes（子进程/HTTP），异步任务
+│   ├── tts.py             # DeepSeek TTS PCM客户端；当前整段合成后播放
+│   ├── llm.py             # Flash原生工具规划 + 正式对话
+│   ├── tool_contracts.py  # 真实工具schema与严格参数模型
+│   ├── agent_tools.py     # 权限/有界编排/逐项真实回执
+│   ├── todo_tools.py      # 待办工具/版本/确认/撤销
+│   ├── device_tools.py    # 既有MCP状态/音量/亮度桥接
+│   ├── conversation.py    # 有限短期历史（ADR-014，不引入 Hermes）
 │   ├── todos.py           # 待办 CRUD + 提醒调度
 │   ├── calendar.py        # 日程（SQLite + ICS 导入）
 │   ├── weather.py         # open-meteo 拉取 + 缓存（15min）
@@ -290,12 +335,20 @@ CREATE TABLE alarms(
 );
 -- alarms 以云端为真源；设备 NVS 存全量镜像，用于断网/深睡时本地响铃（ADR-004）
 CREATE TABLE devices(          -- 设备状态 + alarm.sync 版本
-  id TEXT PRIMARY KEY, alarm_version INTEGER NOT NULL DEFAULT 2, last_seen_at TEXT
+  device_id TEXT PRIMARY KEY, alarm_version INTEGER NOT NULL DEFAULT 2, board TEXT, fw TEXT, last_seen TEXT
 );
 -- alarm_version 按设备单调递增：每次 alarms 变更在同一事务里 UPDATE devices SET alarm_version=alarm_version+1
 -- 设备以「收到 version ≠ 本地 ver」为写入条件；迁移初值 2（T3 期常量 1 的兼容，见 ADR-004 §4.1）
 CREATE TABLE weather_cache(key TEXT PRIMARY KEY, payload TEXT, fetched_at TEXT);
-CREATE TABLE tasks(           -- 异步 Hermes 任务
+CREATE TABLE alarm_undo( -- ADR-019，每设备最近一次，最多16设备/每份≤20行
+  device_id TEXT PRIMARY KEY, operation_id TEXT, expires_at REAL, version INTEGER, payload TEXT
+);
+CREATE TABLE alarm_results( -- 每个当前闹钟最近一次发生结果，非无限历史
+  device_id TEXT, alarm_id INTEGER, scheduled_at INTEGER, status TEXT,
+  PRIMARY KEY(device_id,alarm_id)
+);
+CREATE TABLE voice_action_domains(device_id TEXT PRIMARY KEY, domain TEXT, changed_at REAL);
+CREATE TABLE tasks(           -- 历史预留表，ADR-014 当前不使用
   id TEXT PRIMARY KEY, device_id TEXT, prompt TEXT, status TEXT,
   result TEXT, created_at TEXT, finished_at TEXT
 );
@@ -307,7 +360,7 @@ CREATE TABLE tasks(           -- 异步 Hermes 任务
 |---|---|---|---|
 | ASR | `POST https://api.deepseek.com/v1/tools/asr`（multipart，`file`） | 音频必须是 **16-bit PCM WAV 或 Ogg Opus**（采样率支持 8k/16k/22.05k/24k/32k/44.1k/48k）；≤8MiB；≤120s；**整段非流式** | ¥0.78/小时音频（限时 5 折 0.39） |
 | TTS | `POST https://api.deepseek.com/v1/tools/tts`（流式）或 `wss://api.deepseek.com/v1/tools/tts` | `voice_id`: `stella`(女)/`tide`(男)；`format`: `wav`/`pcm`（**24kHz/16bit/mono**） | ¥3/万字（限时 5 折 1.5） |
-| LLM | `POST /chat/completions` | 用 function calling 输出结构化意图 | 按 token |
+| LLM | `POST /chat/completions` | 统一 deepseek-flash；分类关闭思考、对话开启思考并携带有限历史（ADR-014） | 按 token |
 
 要点：
 - ASR 非流式 → 必须等录音结束再上传；PTT 模式天然契合
@@ -315,55 +368,64 @@ CREATE TABLE tasks(           -- 异步 Hermes 任务
 - TTS 的 `pcm` 就是 24kHz → **直接按 24k 编 Opus**（下行 24k），不做降采样；设备解码后无需重采样（[ADR-001](adr/ADR-001-audio-rate-and-resample.md)）
 - 固定台词（"早上好""记下了"）预生成音频缓存，省 60% 调用
 
-### 5.5 意图解析（function calling schema）
+### 5.5 真实工具目录与执行（ADR-017）
 
 ```json
 {
-  "name": "parse_intent",
-  "parameters": {
-    "type": "object",
-    "properties": {
-      "intent": {"enum": ["todo_add","todo_done","todo_list","alarm_set",
-                           "query_weather","query_schedule","chitchat","hermes_task","control"]},
-      "title": {"type": "string"},
-      "when": {"type": "string", "description": "ISO8601 本地时间，无法确定则 null"},
-      "repeat": {"enum": ["none","daily","weekly","weekday"]},
-      "target": {"type": "string", "description": "control 时的目标：brightness/volume/page"},
-      "value": {"type": "string"},
-      "reply": {"type": "string", "description": "给用户的口头确认语，20 字内"}
-    },
-    "required": ["intent"]
-  }
+  "tool_calls": [
+    {"function": {"name": "todo_delete", "arguments": "{\"scope\":\"all\"}"}}
+  ]
 }
 ```
 
-- `when` 解析交给 LLM，但**必须二次校验**：解析出的时间早于当前时间 → 视为明天的同一时间；超过 1 年 → 报错让用户重说
-- 所有写入操作先返回 `ui.confirm`，等设备 5 秒无撤销才真正落库（或先落库 + 可撤销删除，二选一，推荐后者更简单）
+`tool_contracts.py` 是可执行参数的唯一真源：21 个工具 schema 同时用于提供给 Flash 与 Pydantic 严格验证；不再把所有任务塞进 parse_intent 枚举。禁止模型传 device_id/数据库 ID/任意 SQL/代码，身份由当前会话注入。
 
-### 5.6 Hermes 桥接
+| 工具 | 参数/行为摘要 |
+|---|---|
+| alarm_add / alarm_query | 标题≤24字/72 B、最多20项；单次未来一年内ISO时刻/重复HH:MM；status/date筛选，每页3条/完整数 |
+| alarm_update / alarm_delete | 唯一标题/最近播报序号/last，改名/改时/重复/启停；批量只启停或删除，批量删除先确认 |
+| alarm_confirm / alarm_undo | 待办/闹钟共用当前确认/撤销业务域，60秒明确确认/5分钟单次撤销，版本变化拒绝覆盖 |
+| todo_add | title≤120、due_at 可省略/null；未来一年内明确截止，不自动顺延过去时间 |
+| todo_query | status=open/done/all，字面 title、due_date、overdue，page=first/next；完整计数，每页 3 条 |
+| todo_update | scope=one/filtered/all，单条唯一标题/最近播报 position=1~3/last；new_title、done、due_at 不传保留/null清截止；批量只改完成态 |
+| todo_delete | 相同范围/筛选；全部覆盖完整数据库；批量先报范围数量、60 秒内明确语音确认 |
+| todo_confirm / todo_undo | 下一轮确认/取消，或 5 分钟内最近一次成功语音待办修改撤销；二者单独调用 |
+| query_weather / query_schedule | 独立 query_date/query_scope/location，保留 ADR-016 真实查询边界 |
+| device_status / device_volume / device_brightness | 既有 MCP 三工具；value 或 delta 二选一；音量0–80/亮度10–100，相对默认±10，回执确认 |
+| capabilities / unsupported / clarify / chat | 真实能力说明、未接通操作拒绝、缺参数澄清、普通正式对话 |
 
-```python
-# 复杂任务：不阻塞 WS 循环
-async def run_hermes(prompt, device_id):
-    proc = await asyncio.create_subprocess_exec(
-        "hermes", "chat", "-q", prompt,
-        stdout=PIPE, stderr=PIPE,
-        cwd="/home/saltyjelly"   # 部署机（Linux）上的 Hermes 工作目录，与本地 Windows 工程无关
-    )
-    out, _ = await asyncio.wait_for(proc.communicate(), timeout=120)
-    return out.decode()
-```
+每轮至多 4 项，先验证整组参数/读写权限，再按序调用；各次写入独立事务。业务结果用真实标题、条数、时间和回执生成，不采用模型预写成功话术。错误/待确认停止后续，已提交的前项不自动撤回。普通聊天最多第二次模型回答，没有执行/反思循环。混合计划的查询只播总数，单独查询后才建立可继续的列表页；序号不能来自未播出的结果。
 
-- 触发条件：`intent == hermes_task`（如"帮我查明天课程表并总结""看看今天有什么新闻"）
-- 执行时先 TTS 播报"我去查一下"（控制通道同时 `toast`）；完成后 TTS 播报 ≤3 句摘要，并回 `ack` 标记任务完成
-- 每个任务单独会话（`hermes chat -q` 默认新会话），不改动 QQ 主会话
-- 失败/超时：`toast` + "这个我搞不定，回头让主人在 QQ 里问我"
+SQL 事务内参数绑定、设备隔离、唯一完整标题优先/唯一字面子串兜底，重名/不存在不任选。查询页 ID/游标、最近单条指代、待删除状态仅放后端：最多 16 台设备、闲置 5 分钟清理，每台最多 3 个 ID/一份筛选/一项确认。批量删除绑定本设备版本与条数；确认已过期、数据变化、仅说“好”都不执行。撤销仅最近一次成功修改，5 分钟内有效，触摸/清理等其他写入后保守拒绝覆盖。
+
+§5.3 数据模型增加 `todo_versions(device_id,version)`、`todo_undo_meta(device_id,operation_id,expires_at,version)`、`todo_undo_rows(device_id,id,title,due_at,done,source,created_at,done_at)`、`todo_undo_targets(device_id,id)`。三类 todos 写入触发器推进设备版本；同事务 SQL 复制受影响原行/目标 ID，新增只存新 ID，不复制整库或加载到内存。最多 16 台的最近日志，下一次成功修改覆盖，过期在新操作/撤销/每日维护清理。启动幂等增表/触发器，现有业务数据不删除，无新后台任务。
+
+原屏幕 5 秒确认卡未闭环，不能把旧 ui.confirm/ack 分支当交付；本版为语音删除确认与撤销。变更后推现有 ui.todo/ui.prompt，离线重连快照；日志 sent=True 不等于屏幕已显示。用法与真机边界见 [工具手册](../../docs-impl/agent-tools.md)。
+
+### 5.6 Flash 对话与短期历史（ADR-014，取代 Hermes 桥接）
+
+- 统一 `deepseek-flash`：工具规划 `thinking=disabled`、真实函数目录、tool_choice=auto、1024 token/20 秒；普通对话 `thinking=enabled`、high、4096 token/30 秒（可在管理页关闭正式思考）。均有总时间上限，无自动重试；一轮最多两次模型请求。
+- 普通知识、分析、写作、代码、复杂推理由 Flash 回答；移除 hermes_task 分流，不依赖外部代理。分类器的简短 reply 不再直接作为问答答案。
+- 按设备保留最多 6 个完整轮次/合计 6000 字符，最后成功轮次后闲置 10 分钟过期；全后端最多 16 个设备，全部只用内存。每次请求使用独立快照，历史不重放为工具调用。
+- 只播报最终 content，不播内部思考。通常 150–250 字，硬上限 400 字；只记录无错误且成功下发的实际回复，失败/取消不记忆，后端重启清空。
+- 输入文字最多 2000 字符，过长拒绝而不是截短后执行；沿用 ADR-012 的取消/断线回收。不会改变设备 RAM、任务、分区或页面。
+- 普通聊天不开放通用搜索/代码执行工具，不能谎称已联网或操作。业务查询按 ADR-016，待办与状态/音量/亮度按 ADR-017；闹钟按ADR-019受能力/权限/真实ACK约束；切页/音乐/主题/计时页面/语音改配置仍未接通。业务回执为保留逐项结果和确认说明可超过普通回答较短上限，总计仍≤400 字。
+
+### 5.6.1 个性设置与管理页（ADR-015）
+
+- `/manage` 原生 HTML/CSS/JS 由同一 FastAPI 服务，独立管理 Bearer 口令，无额外前端服务。首次自动口令写入数据库同目录 `manage-token.txt`，或通过 DESKPET_ADMIN_TOKEN 指定；不向浏览器返回密钥。
+- 每设备 SQLite `assistant_profiles(device_id,revision,payload)`，最多 16 台；名称/人设/音色/正式回答思考/80–400 字上限/语音待办查询与修改开关。保存带 revision、事务比较，冲突 409；字段严格验证，额外字段拒绝。
+- 轮次开始读取配置和历史快照，保存从下一轮生效；保存/恢复/清记忆递增版本并清历史，旧轮结束不回填。清记忆保留配置。使用现有单 worker 模式，不扩展多进程共享历史。
+- 试听仅浏览器播放，≤80 字、一次一条、20 秒、流式接收最多 2 MiB WAV，无等待队列/落盘；不改变用户当前配置或设备状态。
+- 路由/API/使用方法以 [管理页手册](../../docs-impl/manage-ui.md) 为准；底层 Opus/PCM 与设备协议不变。
 
 ### 5.7 天气与日程
 
 - 天气：`open-meteo`（免 key），坐标默认华科 30.5186,114.4110，缓存 15 分钟；失败回退上次缓存并标记 stale
-- 日程：第一版手动录入 + ICS 订阅（学校课表导出）解析，每小时同步
+- 日程：当前为 ICS 文本导入并去重，未接持续订阅拉取；RRULE 不展开。语音单日查询计完整总数、最多 3 条，跨日重叠计入，结束零点排除；有重复规则时明确提示（ADR-016）。
 - 时区固定 `Asia/Shanghai`
+- 语音天气只支持现有武汉坐标的今天/明天，按日期匹配缓存；旧数据先说明状态/更新时间，其他城市/日期不代查。结果固定短句生成，查询只用分类模型，无第二次回答模型。
+- 天气刷新入口串行并按内容/stale 去重推 `ui.weather`；04:00 清理有删除推该设备 `ui.todo/ui.prompt`，ICS 有新增推 `ui.calendar/ui.prompt`。沿用控制消息，无新任务/设备缓存；离线不排队，重连全量快照不变。
 
 ## 6. 延迟预算（目标 P95）
 
@@ -375,7 +437,9 @@ async def run_hermes(prompt, device_id):
 | TTS 首包 | 0.4s | 流式 |
 | 网络（武汉↔首尔） | 0.15s | RTT 50–80ms × 2 |
 | **合计（首字出声）** | **≤ 2.5s** | |
-| Hermes 复杂任务 | 5–60s | 异步，屏上进度 |
+| Flash 普通/复杂问答 | 分类≤20s、回答≤30s（服务端硬上限） | 额外思考会增加首句等待；现有整段 TTS 未改流式，2.5s 不作为本版保证 |
+
+2026-11-22 已落实本节的观测基础：后端从收到 listen stop 起记录每轮分阶段耗时、TTS 首个音频块、首个成功发送的 Opus 包和最终状态，使用 trace 关联，无额外请求或设备开销。两条公开合成样本首包分别 9.422/10.235 秒，TTS 首块后仍等完整音频 2.234/1.281 秒；不是 P95、设备出声或优化后结果。实现与复测见 [语音耗时手册](../../docs-impl/voice-latency.md)；负责人已选择保留观测、暂不改播放，[流式 TTS 方案](../../docs-impl/tts-streaming-proposal.md) 留作后续。
 
 ## 7. 资源预算
 
@@ -392,7 +456,7 @@ async def run_hermes(prompt, device_id):
 | ota_1 | 0x410000 | 0x3F0000（4032K） | OTA 备份 |
 | assets | 0x800000 | 0x800000（8M） | SPIFFS：xiaozhi assets + 我们的字库/表情/提示音 |
 
-- **app 余量是硬约束**：`xiaozhi.bin` 现状 **2.82MB**，上限 4032K ≈ 3.94MB，余量约 **1.1MB**。五页 UI + 维护页 + 音乐/主题功能必须落在 3.9MB 以内。
+- **app余量是硬约束**：本批T15/ADR-022最终`xiaozhi.bin` **3,114,928/4,128,768 B（75.444%）**，余量 **1,013,840 B**；assets **4,004,068/8,388,608 B（47.732%）**。后续第五页/维护/音乐仍须落在现有分区，不扩分区。2084 B主题对象和52 B确认/次序状态不等于LVGL/JSON/文件库总RAM峰值，见HANDOFF §7.22。
 - **素材已外置到 SD（ADR-006）**：字库/表情/提示音放 `/pet`、`/font`、`/sfx`；`assets` 8M 只留 xiaozhi 自带素材 + `idle` 兜底。FAT32 + 32KB 簇，启动挂载、熄屏卸载。
 - **字库与表情不要链进 app**：除 `idle` 兜底外全部走 SD；app 里只留代码和兜底资源。
 - **本表与 `partitions/v1/16m.csv`（ota 各 6M + model 960K）不同**，以 v2 为准，不要混用、不要按旧文档的 4M/storage 7.9M 算。
@@ -459,17 +523,17 @@ async def run_hermes(prompt, device_id):
 | T2 | 音频闭环（录→Opus→上传→下行→播放） | T1 | `audio_loop` demo | 无爆音；20ms 下行连续 30s 无欠载；AEC 开/关回声可辨（ADR-005） |
 | T3 | 后端 WS 服务 + 会话/心跳 | — | `/ws` 可连 | 设备掉线 30s 内重连 |
 | T4 | DeepSeek ASR/TTS 客户端 | T3 | `asr.py` / `tts.py` + 单测 | 3 秒中文识别正确；TTS 可播 |
-| T5 | 意图解析 + 待办/闹钟 CRUD | T4 | `llm.py` / `todos.py` | 20 条语句解析 ≥17 正确；闹钟增删后 `alarm.sync.version` 单调 +1，设备 NVS 与云端一致 |
+| T5 | 真实工具/完整待办/板级控制/本地闹钟 | T4 | `tool_contracts/agent_tools/todo_tools/device_tools/alarm_*` | 待办与MCP见ADR-017；闹钟20/21、版本/原子NVS、ACK/取消/防重/忙碌/首触停止软件回归通过，真实出声/断网/heap栈仍待负责人验机，见ADR-019 |
 | T6 | UI 五页 + 手势 | T1 | `ui/` | 与设计稿误差 ≤2px，滑动 ≥95% |
 | T7 | 表情动画接入（SD 素材 + PSRAM 热缓存） | T6 | `ui/pet.c`、`storage/assets.c` | 热状态 <100ms、冷状态首次 <400ms；SD 顺序读 ≥2MB/s；无白屏 |
 | T8 | 按键状态机 + PTT（Key3 主键，按下预热通道） | T2,T6 | `app/keys.c`（`PttController`） | Key3 长按 300ms 判定 ≥98%；短按不闪聆听界面 |
 | T9 | 天气/日程数据下发 | T3 | `weather.py` / `calendar.py` | 断网显示缓存 + 角标 |
-| T10 | 电源策略（熄屏/light sleep/低电） | T1 | `power/` | 熄屏一晚掉电 ≤12% |
-| T11 | 配网 + OTA | T1,T3 | 配网页 / OTA 流程 | 配网 ≤3min；升级可回滚 |
-| T12 | Hermes 桥接 | T5 | `hermes.py` | 复杂问题 60s 内有摘要 |
-| T13 | 稳定性测试 | 全部 | 测试报告 | 72h 无泄漏，重启自恢复 |
+| T10 | 电源策略（第一阶段显示策略已软件验证，后续light sleep/低电待做） | T1 | `app/night_display.h` + 自建UI + 板级适配；后续`power/` | 本阶段暗室无光、首触只唤醒/30秒回黑、超过5分钟不自动关机；最终熄屏一晚掉电 ≤12%仍待实测 |
+| T11 | 配网 + OTA（地址配置及长按入口已软件实施） | T1,T3 | 现有配网页 + `backend_config/backend_url/ctrl_client/boot_provisioning`；后续OTA | ADR-020/021回归；长按/首按/忙碌保护与手机配网≤3min、改地址/TLS待真机；Token/维护菜单/完整OTA与回滚后续 |
+| T12 | Flash 对话与有限历史（ADR-014，取代 Hermes） | T5 | `llm.py` / `conversation.py` | 真实接口推理与追问通过，语音验机待负责人 |
+| T13 | 稳定性测试（SQLite回收已修复，PC长稳观测已启动） | 全部 | 生命周期回归、`tools/observe_backend.py`与限量JSONL；后续真机长稳报告 | 全后端361例通过；真实一分钟PC基线和72h/600秒采样见HANDOFF §7.21，进程分段/错误不伪造0、5000点/8MiB上限。尚未跑满72h，不自动给无泄漏结论；ESP heap/stack和重启自恢复专项待验 |
 | T14 | 维护菜单自检页（触摸/显示/按键/传感器/SD/音频） | T1 | `ui/maintenance/` | 7 项全部可用、不依赖网络；兼作 H1–H8 验收工具 |
-| T15 | UI 主题（3 内置 + SD 自定义 + 设置浮层） | T6 | `ui/theme.c`、`ui/settings.c` | 切换 <300ms、5 页无残留旧色、重启保持（ADR-007） |
+| T15 | UI主题（本批软件完成、待真机） | T6 | `ui/theme_palette.h/settings_panel.h`、自建UI绑定 | 3内置＋最多8SD、NVS保留、控件复用；当前四页及浮层共享样式；KEY保留现状。切换<300ms和重启/SD兜底真机待验（ADR-007） |
 | T16 | 音乐播放器（第 5 页，Ogg Opus/SD） | T2,T6,T14 | `ui/music/`、`app/music.c` | 播放/暂停/切歌；PTT 与闹钟抢占正确；拔卡不崩（ADR-008） |
 
 **并行建议**：T0 是唯一硬门禁，必须先做；T3/T4/T5/T9 可在没有硬件时先做（用 Python 模拟客户端）；T1/T6/T7/T14 需要板子；T14 与 T1 同批做，因为 H1–H8 的验收就靠它；T10/T11 放后期。
@@ -480,7 +544,7 @@ async def run_hermes(prompt, device_id):
 2. **ASR 准确率**：20 条固定中文语句（含人名、时间表达），安静环境 1m，人工核对
 3. **延迟**：串口打时间戳（松手 t0、首包 t1、首字出声 t2），取 20 次 P95
 4. **功耗**：AXP2101 电量计记录，熄屏 9 小时前后差值
-5. **稳定性**：`esp_get_free_heap_size()` 每 10 分钟上报，72 小时曲线
+5. **稳定性**：最终需`esp_get_free_heap_size()`每10分钟的72小时曲线，以及后端真实资源曲线。当前PC工具`tools/observe_backend.py`只读监听所属PID/创建时间、工作集/私有提交量/句柄和已有health，默认600秒/72h、有界输出、不占串口、不触发模型；PID复用分段，缺口/离线保留，summary不判无泄漏。一次一分钟基线及后台运行见[观测手册](../../docs-impl/backend-observation.md)。这不代替ESP heap/largest/stack与真实语音/断网验收；固件未增加周期上报。
 6. **烧屏**：连续 8 小时静态界面，检查残影（人工）
 
 ## 11. 里程碑
@@ -492,4 +556,4 @@ async def run_hermes(prompt, device_id):
 | W3 | T6 + T7（UI 与表情） |
 | W4 | T8 + T9（交互与数据） |
 | W5 | T10 + T11（电源与 OTA） |
-| W6 | T12 + T13（Hermes 与稳定性） |
+| W6 | T12 + T13（Flash 对话与稳定性） |

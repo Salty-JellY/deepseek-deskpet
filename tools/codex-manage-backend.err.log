@@ -1,0 +1,22 @@
+INFO:     Started server process [46500]
+INFO:     Waiting for application startup.
+2026-11-22 01:32:54,237 INFO app.db: sqlite ready: C:\Users\LENOVO\Desktop\deepseek-deskpet\backend\data\deskpet.db
+2026-11-22 01:32:54,237 WARNING app.security: device auth: DISABLED (DESKPET_DEVICE_TOKEN is empty) - dev mode only
+2026-11-22 01:32:54,240 INFO app.main: 管理页 /manage 已启用；口令来源：C:\Users\LENOVO\Desktop\deepseek-deskpet\backend\data\manage-token.txt
+2026-11-22 01:32:54,240 INFO app.main: llm config: model=deepseek-flash intent_thinking=disabled answer_thinking=high
+2026-11-22 01:32:54,240 INFO app.main: deepseek key: set (sk-fa9...fd2b)
+2026-11-22 01:32:54,240 INFO app.main: dafeiyu-deskpet-backend 0.1.0 ready
+2026-11-22 01:32:54,254 INFO app.main: weather loop: ok (stale=False)
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     192.168.6.147:63166 - "WebSocket /api/v1/device/ctrl?device_id=44:bd:8d:79:b2:08" [accepted]
+INFO:     connection open
+2026-11-22 01:32:55,088 INFO app.ctrl: ctrl online: device=44:bd:8d:79:b2:08 fw=2.5.2 board=esp32-s3-touch-amoled-2.16 caps=['todo', 'weather', 'calendar', 'alarm', 'ptt'] tz=Asia/Shanghai
+2026-11-22 01:32:55,104 INFO app.snapshot: snapshot: device=44:bd:8d:79:b2:08 todos=12/12 open=6 events=0 weather_stale=False alarms=0 v2
+2026-11-22 01:33:24,858 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-22 01:33:27,698 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-22 01:34:27,169 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-22 01:34:30,969 INFO httpx: HTTP Request: POST https://api.deepseek.com/v1/tools/tts "HTTP/1.1 200 OK"
+2026-11-22 01:47:57,419 INFO httpx: HTTP Request: GET https://api.open-meteo.com/v1/forecast?latitude=30.5186&longitude=114.411&current=temperature_2m%2Capparent_temperature%2Cweather_code%2Crelative_humidity_2m%2Cwind_speed_10m%2Cwind_direction_10m&daily=weather_code%2Ctemperature_2m_max%2Ctemperature_2m_min%2Cprecipitation_probability_max%2Csunrise%2Csunset&timezone=Asia%2FShanghai&forecast_days=3 "HTTP/1.1 200 OK"
+2026-11-22 01:47:57,423 INFO app.weather: weather refreshed: 晴 9.2°
+2026-11-22 01:47:57,424 INFO app.main: weather loop: ok (stale=False)

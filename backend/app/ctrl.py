@@ -12,7 +12,7 @@ from typing import Any
 
 from fastapi import WebSocket, WebSocketDisconnect
 
-from . import protocol, snapshot, todos
+from . import alarm_sync, protocol, snapshot, todos
 from .config import settings
 from .hub import hub
 from .security import AuthError, check_bearer, require_device_id
@@ -74,7 +74,7 @@ async def handle_ctrl(ws: WebSocket) -> None:
 
         while True:
             msg = await _receive_json(ws, timeout_s=settings.ctrl_ping_idle_s * 4)
-            await _dispatch(device_id, msg)
+            await _dispatch(device_id, msg, ws)
     except WebSocketDisconnect:
         pass
     except TimeoutError:
@@ -87,11 +87,12 @@ async def handle_ctrl(ws: WebSocket) -> None:
             pass
     finally:
         if registered and device_id:
+            alarm_sync.disconnected(device_id, ws)
             await hub.unregister_control(device_id, ws)
             logger.info("ctrl offline: device=%s", device_id)
 
 
-async def _dispatch(device_id: str, msg: dict[str, Any]) -> None:
+async def _dispatch(device_id: str, msg: dict[str, Any], ws=None) -> None:
     mtype = msg.get("type")
     if mtype == "ping":
         ts = msg.get("ts")
@@ -104,7 +105,26 @@ async def _dispatch(device_id: str, msg: dict[str, Any]) -> None:
             rssi=_as_int(msg.get("rssi")),
             screen=_as_str(msg.get("screen")),
         )
+    elif mtype == "todo.set":
+        # 设备双击勾选/取消 → 写真源，然后把最新 ui.todo / ui.prompt 推回去。
+        # 这是"界面勾选状态"的唯一真源，避免本地勾选被下一次快照刷掉。
+        todo_id = _as_int(msg.get("id"))
+        done = msg.get("done")
+        if todo_id is None or not isinstance(done, bool):
+            logger.warning("device %s: bad todo.set %r", device_id, msg)
+            return
+        updated = todos.set_done(device_id, todo_id, done)
+        if updated is None:
+            logger.warning("device %s: todo.set id=%s not found", device_id, todo_id)
+            return
+        for message in snapshot.snapshot_messages(device_id):
+            if message["type"] in ("ui.todo", "ui.prompt"):
+                await hub.send_control(device_id, message)
+        logger.info("device %s: todo.set id=%s done=%s -> pushed ui.todo", device_id, todo_id, done)
     elif mtype == "ack":
+        if msg.get("id") in ("alarm.sync", "alarm.result"):
+            alarm_sync.receive(device_id, msg, ws)
+            return
         # 确认卡 5s 撤销：设备回 ack{ok:false} → 删掉刚写入的待办（03 §5.5 推荐方案）
         ack_id = msg.get("id")
         ok = msg.get("ok")

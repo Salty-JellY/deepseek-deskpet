@@ -10,9 +10,19 @@ import os
 import tempfile
 from pathlib import Path
 
+import pytest
+
 _TMP = Path(tempfile.mkdtemp(prefix="deskpet-test-"))
 
 # 必须先于 `import app.*` 执行（pytest 会先加载 conftest）
 os.environ["DESKPET_DB_PATH"] = str(_TMP / "deskpet.db")
 os.environ["DESKPET_DEVICE_TOKEN"] = ""
 os.environ["DESKPET_DEEPSEEK_KEY"] = ""   # 覆盖后 .env 不会再写入（已存在则跳过）
+
+
+@pytest.fixture(scope="session", autouse=True)
+def initialized_database():
+    # CRUD/pipeline 专项可单独运行，不再依赖先运行 HTTP 用例触发 lifespan 建表。
+    from app.db import init_db
+
+    init_db()

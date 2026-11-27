@@ -4,17 +4,18 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, closing
 from datetime import datetime, timedelta
 
-from fastapi import FastAPI, HTTPException, WebSocket
+from fastapi import FastAPI, HTTPException, Request, WebSocket
 from pydantic import BaseModel
 
-from . import calendar, db, security, todos, weather
+from . import calendar, db, security, todos, updates, weather
 from .config import settings
 from .ctrl import handle_ctrl
 from .hub import hub
 from .llm import TZ
+from .manage import admin_token, router as manage_router, token_path
 from .ws import handle_audio
 
 logging.basicConfig(
@@ -35,7 +36,7 @@ DEFAULT_DEVICE = "dafeiyu-001"
 async def _weather_loop(stop: asyncio.Event) -> None:
     while not stop.is_set():
         try:
-            payload, stale = await weather.refresh()
+            payload, stale = await updates.refresh_weather()
             logger.info("weather loop: %s (stale=%s)", "ok" if payload else "no data", stale)
         except Exception as exc:  # noqa: BLE001 - 后台任务不能因一次失败退出
             logger.warning("weather loop error: %s", exc)
@@ -60,19 +61,32 @@ async def _cleanup_loop(stop: asyncio.Event) -> None:
         except asyncio.TimeoutError:
             pass
         try:
-            with db.connect() as conn:
-                devices = [row["device_id"] for row in conn.execute("SELECT device_id FROM todos")]
-            for device_id in set(devices):
-                removed = todos.cleanup_daily(device_id)
-                logger.info("daily cleanup: %s removed=%d", device_id, removed)
+            await _cleanup_once()
         except Exception as exc:  # noqa: BLE001
             logger.warning("todo cleanup error: %s", exc)
+
+
+async def _cleanup_once() -> None:
+    from .todo_tools import prune
+    from .alarm_tools import prune as prune_alarm_undo
+    prune()
+    prune_alarm_undo()
+    with closing(db.connect()) as conn:
+        devices = [row["device_id"] for row in conn.execute("SELECT DISTINCT device_id FROM todos")]
+    for device_id in devices:
+        removed = todos.cleanup_daily(device_id)
+        logger.info("daily cleanup: %s removed=%d", device_id, removed)
+        if removed:
+            await updates.push_todos(device_id)
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     db.init_db()
     security.warn_if_open()
+    admin_token()
+    logger.info("管理页 /manage 已启用；口令来源：%s", "DESKPET_ADMIN_TOKEN" if settings.admin_token else token_path())
+    logger.info("llm config: model=%s intent_thinking=disabled answer_thinking=high", settings.deepseek_model)
     if settings.deepseek_api_key:
         key = settings.deepseek_api_key
         logger.info(
@@ -98,6 +112,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="DaFeiYu DeskPet Backend", version=VERSION, lifespan=lifespan)
+app.include_router(manage_router)
 
 
 @app.get("/health")
@@ -155,7 +170,7 @@ class IcsImport(BaseModel):
 
 @app.get("/api/v1/weather")
 async def get_weather(refresh: bool = False) -> dict:
-    payload, stale = await weather.refresh(force=refresh)
+    payload, stale = await updates.refresh_weather(force=refresh)
     if payload is None:
         raise HTTPException(status_code=503, detail="weather unavailable")
     return {"stale": stale, "weather": payload}
@@ -176,9 +191,46 @@ async def get_calendar(device_id: str = DEFAULT_DEVICE, month: str | None = None
 @app.post("/api/v1/calendar/import")
 async def import_calendar(body: IcsImport, device_id: str = DEFAULT_DEVICE) -> dict:
     added = calendar.import_ics(device_id, body.ics_text)
+    if added:
+        await updates.push_calendar(device_id)
     return {"added": added, "today": calendar.list_day(device_id, datetime.now(TZ).strftime("%Y-%m-%d"))}
 
 
 @app.get("/api/v1/todos")
 async def list_todos(device_id: str = DEFAULT_DEVICE) -> dict:
     return {"items": todos.list_all(device_id), "all": todos.list_all(device_id)}
+
+
+# ---------------- 设备引导（xiaozhi OTA 兼容端点）----------------
+#
+# 设备启动时 POST 到 `ota_url`（出厂默认 api.tenclass.net），从返回的 websocket 段
+# 读取 url/token 存进 NVS，然后连这条 WSS。返回我们自己的地址即可切换后端。
+# 注意：**这里不做固件升级**（那是 T11），firmware 段只是空壳。
+
+
+def _public_ws_url(request: Request) -> str:
+    host = settings.public_host.strip()
+    if not host:
+        host = request.headers.get("host") or f"127.0.0.1:{request.url.port or 8000}"
+    scheme = "wss" if request.url.scheme == "https" else "ws"
+    return f"{scheme}://{host}/ws"
+
+
+@app.api_route("/xiaozhi/ota/", methods=["GET", "POST"])
+async def xiaozhi_ota(request: Request) -> dict:
+    device_id = request.headers.get("device-id", "unknown")
+    logger.info(
+        "ota bootstrap: device=%s client=%s act_ver=%s",
+        device_id,
+        request.headers.get("client-id", ""),
+        request.headers.get("activation-version", "1"),
+    )
+    return {
+        "websocket": {
+            "url": _public_ws_url(request),
+            "token": settings.device_token or "deskpet-dev",
+            "version": 3,
+        },
+        "firmware": {"version": VERSION, "url": ""},
+        "server_time": {"timestamp": int(time.time() * 1000), "timezone_offset": 480},
+    }

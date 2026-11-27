@@ -1,0 +1,8 @@
+# Local credentials, user data and Python environments.
+backend/.env
+backend/.venv/
+backend/data/
+**/__pycache__/
+.pytest_cache/
+tools/manage-browser-profile/
+tools/manage-qa/
